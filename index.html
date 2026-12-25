@@ -26,6 +26,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0
 p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+.reviewhint{background:var(--pale);color:#4A1D39;font-size:13.5px;display:flex;justify-content:center;align-items:center;gap:10px;padding:9px 16px;flex-wrap:wrap;text-align:center}
+.reviewhint a{font-weight:600;color:#7A1150}
+.stoplist{display:grid;gap:12px;margin-top:18px}
+.stop{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stop .n{font-family:var(--serif);font-size:22px;color:var(--pink);min-width:22px;line-height:1.1}
+.stop h3{font-size:19px;margin-bottom:4px}
+.stop p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.stop a{font-size:13.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.stoplit{font-size:13px;color:var(--muted);background:var(--wash);border-radius:8px;padding:2px 8px;margin-left:6px;white-space:nowrap}
 /* review bar */
 .reviewbar{background:#2C1F2B;color:#F1DFE8;font-size:12.5px;line-height:1;display:flex;align-items:center;gap:16px;padding:0 20px;height:40px;overflow-x:auto;white-space:nowrap}
 body[data-view="app"] .reviewbar{position:sticky;top:0;z-index:60}
@@ -322,8 +331,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 1 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 1.1 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
+    <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Landing</a>
     <a href="#/apply" data-rv="apply">Apply</a>
     <a href="#/login" data-rv="login">Log in</a>
@@ -459,6 +469,7 @@ function homeView(){
   }).join('');
 
   return `
+  <div class="reviewhint"><span>You are looking at Prototype 1.1. Four screens are new since Sierra's V3 file.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <header class="nav">
     <a class="wordmark" href="#/">Buffalo <i>Besties.</i></a>
     <div class="nav-links">
@@ -832,7 +843,62 @@ function notesView(){
   + '</div>';
 }
 
-var VIEWS = {home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView};
+function startView(){
+  var stops = [
+    {n:'01', h:'Landing page', tag:'New', t:'The public page: real numbers from your community, how joining works, the meetup plan, pricing, and the FAQ from your answers.', l:'Open the landing', href:'#/'},
+    {n:'02', h:'Apply, then log in', tag:'New', t:'The application form and the confirmation email a new applicant would get, plus the login screen. Everyone applies from scratch.', l:'Open the application', href:'#/apply'},
+    {n:'03', h:'Checkout', tag:'New', t:'$5 seat deposit with phone number and optional SMS reminders, and the $0.99 Perfect Match beta tier. Tap Use test card. Nothing is charged.', l:'Open the $5 checkout', href:'#/checkout?type=deposit'},
+    {n:'04', h:'The member app', tag:'Yours, unchanged', t:'Your V3 community app exactly as you sent it. Use the role menu inside it to switch between Member, Moderator, Founder, and others.', l:'Open your V3 app', href:'#/app'},
+    {n:'05', h:'Support inbox', tag:'New', t:'Four sample support threads, including an incident report and a private moderator note.', l:'Open the inbox demo', href:'#/inbox'}
+  ];
+  var list = stops.map(function(st){
+    return '<div class="stop"><div class="n">' + st.n + '</div>'
+      + '<div><h3>' + st.h + '<span class="stoplit">' + st.tag + '</span></h3>'
+      + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
+  }).join('');
+
+  return ''
+  + '<div class="page wide">'
+  +   '<a class="back" href="#/">'+svg('back',16)+'Back to the landing page</a>'
+  +   '<h1>Start here</h1>'
+  +   '<p class="lede">Prototype 1.1, December 25. One link holds every piece of the club so far, plus the next steps. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>'
+  +   '<section id="stops" style="margin-top:36px">'
+  +     '<h2 class="band-head" style="display:block">Five stops</h2>'
+  +     '<div class="stoplist">' + list + '</div>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">What is new</div><h2>Since your V3 file</h2></div>'
+  +     '<ul class="checks" style="margin-top:14px">'
+  +       '<li>'+svg('check',18)+'Public landing page with real numbers: 9,492 in the Facebook group, 525 requests in the last 28 days, about 26,000 followers across socials</li>'
+  +       '<li>'+svg('check',18)+'Application form, confirmation email preview, and login screen</li>'
+  +       '<li>'+svg('check',18)+'$5 seat deposit checkout with phone and optional SMS reminders, starting February 2027</li>'
+  +       '<li>'+svg('check',18)+'Perfect Match beta tiers: first 100 free for life, next 100 at $0.99 a month</li>'
+  +       '<li>'+svg('check',18)+'Support inbox with an incident report thread and a private moderator note</li>'
+  +       '<li>'+svg('check',18)+'Owned, not rented section, and More than a feed: Discover Buffalo, exclusive offers, local sponsorships</li>'
+  +       '<li>'+svg('check',18)+'FAQ rewritten from your answers: who can join, the Facebook group, the women-only rule, the $5, app store question</li>'
+  +     '</ul>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Nothing here is overwhelming on purpose.</p></div>'
+  +     '<div class="steps">'
+  +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>New York legal review of membership eligibility and policies. LLC, business accounts, event insurance. Domain, hosting, email, and database in the club name. One week of decisions, not months.</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>Version 1, about 2 months</h3><p>Sign up, apply, approve, profile. Feed, friendship requests, announcements. Events, RSVPs, $5 payments, waitlists. Moderation, reporting, safety. Phone and optional SMS. Web only, works on a phone, built so native apps can come later.</p></div>'
+  +       '<div class="step"><div class="num">03</div><h3>Day 60 and after</h3><p>Perfect Match beta for the first 200 members. Then Discover Buffalo content, offers, and sponsorships. Goal at 90 days: 1,000 approved members, every official event in the app, revenue above costs.</p></div>'
+  +     '</div>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Three small asks</div><h2>What I need from you to write the build plan</h2></div>'
+  +     '<ol class="checks" style="margin-top:14px;list-style:none;padding:0">'
+  +       '<li>'+svg('check',18)+'Confirm the beta numbers on the pricing card: first 100 beta members free for life, next 100 at $0.99 a month</li>'
+  +       '<li>'+svg('check',18)+'Pick a domain name for the club, or say you want help choosing one</li>'
+  +       '<li>'+svg('check',18)+'Tell me whether to line up a New York attorney, or if you already have someone in mind</li>'
+  +     '</ol>'
+  +   '</section>'
+  +   '<p class="fineprint">No sign-in needed anywhere. Every member, event, and price is sample data.</p>'
+  + '</div>';
+}
+
+var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView};
 
 /* ---------- sierra bundle ---------- */
 var sierraBlob = null;
