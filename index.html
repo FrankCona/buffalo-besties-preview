@@ -262,15 +262,19 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 /* notes */
 .notes{display:grid;gap:22px}
 .note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.note{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
-.note h2{font-size:22px;margin-bottom:4px}
-.note .src{font-size:12.5px;color:var(--muted);margin-bottom:12px}
-.note ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px;color:#54424F}
-.note li{display:flex;gap:10px;align-items:flex-start}
-.note li svg{flex:none;margin-top:3px;color:var(--deep)}
-.note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--wash);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.notecard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.notecard h2{font-size:22px;margin-bottom:4px}
+.notecard .src{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.notecard ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px;color:#54424F}
+.notecard li{display:flex;gap:10px;align-items:flex-start}
+.notecard li svg{flex:none;margin-top:3px;color:var(--deep)}
+.notecard code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--wash);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 .notes h1{font-size:38px;margin-bottom:8px}
 .notes .lede{color:#54424F;max-width:760px;font-size:16px}
+.statband{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.statband .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.statband .stat{min-width:0}
+@media (max-width:760px){.statband .statrow{grid-template-columns:repeat(2,1fr)}}
 .statrow{display:flex;flex-wrap:wrap;gap:12px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:160px}
 .stat strong{display:block;font-family:var(--serif);font-size:26px;font-weight:400}
@@ -374,9 +378,9 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ document
 
 /* ---------- data ---------- */
 var EVENTS = [
-  {id:'coffee', name:'Coffee & Connections', date:'Sat, Feb 6 · 10:00 AM', place:'Buffalo area', price:5, going:14, left:6},
-  {id:'book', name:'February Book Club', date:'Sat, Feb 13 · 2:00 PM', place:'Clarence area', price:5, going:18, left:6},
-  {id:'walk', name:'Winter Walk & Talk', date:'Sat, Feb 20 · 11:00 AM', place:'Amherst area', price:0, going:30, left:0}
+  {id:'coffee', name:'Coffee & Connections', date:'Sat, Feb 6, 2027 · 10:00 AM', day:'6', month:'FEB', place:'Buffalo area', price:5, going:14, left:6},
+  {id:'book', name:'February Book Club', date:'Sat, Feb 13, 2027 · 2:00 PM', day:'13', month:'FEB', place:'Clarence area', price:5, going:18, left:6},
+  {id:'walk', name:'Winter Walk & Talk', date:'Sat, Feb 20, 2027 · 11:00 AM', day:'20', month:'FEB', place:'Amherst area', price:0, going:30, left:0}
 ];
 var THREADS = [
   {id:'t1', who:'Dana R.', time:'9:12 AM', subject:'Application question', unread:true, messages:[
@@ -389,6 +393,10 @@ var THREADS = [
   {id:'t3', who:'Emma R.', time:'Mon', subject:'Perfect Match billing', unread:false, messages:[
     {me:false, text:'Could you remind me how to cancel before the next month?', at:'Mon, 11:02 AM'},
     {me:true, text:'Of course. In the app: Profile, then Membership, then Manage billing. It takes two clicks and you keep community access until the end of the month.', at:'Mon, 11:20 AM'}
+  ]},
+  {id:'t4', who:'Lauren M.', time:'Tue', subject:'Incident report', unread:false, messages:[
+    {me:false, text:'I want to report a member who kept messaging me after I asked her to stop. Can a moderator step in?', at:'Tue, 8:15 PM'},
+    {me:true, text:'Thank you for reporting it. I logged it against her account and added a private moderator note. She cannot see the report.', at:'Tue, 8:41 PM'}
   ]}
 ];
 
@@ -420,157 +428,209 @@ function parseRoute(){
 }
 
 function homeView(){
-  return ''
-  + '<header class="nav">'
-  +   '<a class="wordmark" href="#/">Buffalo <i>Besties.</i></a>'
-  +   '<div class="nav-links">'
-  +     '<a href="#/" data-scroll="how">How it works</a>'
-  +     '<a href="#/" data-scroll="meetups">Meetups</a>'
-  +     '<a href="#/" data-scroll="match">Perfect Match</a>'
-  +     '<a href="#/" data-scroll="pricing">Pricing</a>'
-  +   '</div>'
-  +   '<div class="nav-cta">'
-  +     '<a class="btn quiet sm" href="#/login">Log in</a>'
-  +     '<a class="btn primary sm" href="#/apply">Apply to join</a>'
-  +   '</div>'
-  + '</header>'
+  var ticket = `
+    <div class="hero-art" aria-label="Sample meetup ticket and match note">
+      <article class="ticket">
+        <div class="ticket-head"><span class="pill">Official meetup</span><span>Sat, Feb 6, 2027 · 10:00 AM</span></div>
+        <h3>Coffee &amp; Connections</h3>
+        <p class="ticket-place">Buffalo area <span class="ticket-price">$5 seat</span></p>
+        <div class="ticket-perf"></div>
+        <div class="ticket-foot">
+          <span class="going"><strong>14 going</strong> · 6 spots left</span>
+        </div>
+      </article>
+      <article class="matchcard">
+        <div class="mc-label">Bestie match</div>
+        <div class="mc-score"><strong>92%</strong><span>compatibility</span></div>
+        <div class="matchpair"><span class="avatar a">ER</span><span class="plus">and</span><span class="avatar b">You</span></div>
+        <div class="mc-foot">Shared: reading, coffee, walking</div>
+      </article>
+      <span class="art-caption">Sample data from the demo</span>
+    </div>`;
 
-  + '<section class="hero">'
-  +   '<div>'
-  +     '<span class="eyebrow"><span class="dot"></span>Buffalo and Western New York</span>'
-  +     '<h1>Find your people.<br>Make <i>real</i> connections.</h1>'
-  +     '<p class="hero-sub">A private friendship club for women in Western New York. Apply to join, meet up in person, and find your kind of Bestie.</p>'
-  +     '<div class="hero-actions">'
-  +       '<a class="btn primary" href="#/apply">Apply to join</a>'
-  +       '<a class="btn secondary" href="#/app">See the community demo '+svg('arrow',16)+'</a>'
-  +     '</div>'
-  +     '<div class="hero-facts">'
-  +       '<span>'+svg('users',16)+'Every application read by a person</span>'
-  +       '<span>'+svg('pin',16)+'In-person meetups around Buffalo</span>'
-  +       '<span>'+svg('shield',16)+'$5 seats keep the guest list honest</span>'
-  +     '</div>'
-  +   '</div>'
-  +   '<div class="hero-art" aria-label="Sample meetup ticket and match note">'
-  +     '<article class="ticket">'
-  +       '<div class="ticket-head"><span class="pill">Official meetup</span><span>Sat, Feb 6 · 10:00 AM</span></div>'
-  +       '<h3>Coffee &amp; Connections</h3>'
-  +       '<p class="ticket-place">Buffalo area <span class="ticket-price">$5 seat</span></p>'
-  +       '<div class="ticket-perf"></div>'
-  +       '<div class="ticket-foot">'
-  +         '<span class="going"><strong>14 going</strong> · 6 spots left</span>'
-  +       '</div>'
-  +     '</article>'
-  +     '<article class="matchcard">'
-  +       '<div class="mc-label">Bestie match</div>'
-  +       '<div class="mc-score"><strong>92%</strong><span>compatibility</span></div>'
-  +       '<div class="matchpair"><span class="avatar a">ER</span><span class="plus">and</span><span class="avatar b">You</span></div>'
-  +       '<div class="mc-foot">Shared: reading, coffee, walking</div>'
-  +     '</article>'
-  +     '<span class="art-caption">Sample data from the demo</span>'
-  +   '</div>'
-  + '</section>'
+  var events = EVENTS.map(function(ev){
+    var side = ev.price
+      ? '<div class="event-side"><div class="price">$' + ev.price + '<small>seat deposit</small></div><a class="btn primary sm" href="#/checkout?type=deposit&event=' + ev.id + '">Reserve a seat</a></div>'
+      : '<div class="event-side"><div class="price">Free<small>waitlist only</small></div><button class="btn secondary sm" type="button" data-waitlist="1">Join waitlist</button></div>';
+    return '<article class="event">'
+      + '<div class="datebox"><span class="m">' + ev.month + '</span><span class="d">' + ev.day + '</span></div>'
+      + '<div><h3>' + esc(ev.name) + '</h3><div class="meta">' + esc(ev.date) + ' · ' + esc(ev.place) + '</div><div class="spots">' + (ev.left > 0 ? esc(ev.going + ' going · ' + ev.left + ' spots left') : esc(ev.going + ' going · waitlist open')) + '</div></div>'
+      + side + '</article>';
+  }).join('');
 
-  + '<section class="band" id="how">'
-  +   '<div class="band-head"><div class="kicker">How it works</div><h2>A club, not a feed.</h2><p>Three steps from application to the first coffee.</p></div>'
-  +   '<div class="steps">'
-  +     '<div class="step"><div class="num">01</div><h3>Apply</h3><p>Tell us where you live in Western New York and what you are looking for. A community team member reads every application.</p></div>'
-  +     '<div class="step"><div class="num">02</div><h3>Meet the group</h3><p>Approved Besties get the community feed, the member directory, and every official meetup.</p></div>'
-  +     '<div class="step"><div class="num">03</div><h3>Show up</h3><p>Reserve a $5 seat at each meetup so the guest list stays honest. Add Perfect Match when you want a shorter list of people who fit.</p></div>'
-  +   '</div>'
-  + '</section>'
+  return `
+  <header class="nav">
+    <a class="wordmark" href="#/">Buffalo <i>Besties.</i></a>
+    <div class="nav-links">
+      <a href="#/" data-scroll="how">How it works</a>
+      <a href="#/" data-scroll="meetups">Meetups</a>
+      <a href="#/" data-scroll="match">Perfect Match</a>
+      <a href="#/" data-scroll="pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn quiet sm" href="#/login">Log in</a>
+      <a class="btn primary sm" href="#/apply">Apply to join</a>
+    </div>
+  </header>
 
-  + '<section class="band" id="meetups">'
-  +   '<div class="band-head"><div class="kicker">Official meetups</div><h2>Small, capped, and easy to walk into.</h2><p>Coffee, book clubs, walks, and more across Buffalo and the surrounding towns. Every seat is held with a $5 deposit.</p></div>'
-  +   '<div class="events">'
-  +     EVENTS.map(function(ev){
-          var side = ev.price
-            ? '<div class="event-side"><div class="price">$'+ev.price+'<small>seat deposit</small></div><a class="btn primary sm" href="#/checkout?type=deposit&event='+ev.id+'">Reserve a seat</a></div>'
-            : '<div class="event-side"><div class="price">Free<small>waitlist only</small></div><button class="btn secondary sm" type="button" data-waitlist="1">Join waitlist</button></div>';
-          return '<article class="event">'
-            + '<div class="datebox"><span class="m">'+(ev.id==='coffee'?'FEB':ev.id==='book'?'FEB':'FEB')+'</span><span class="d">'+(ev.id==='coffee'?'6':ev.id==='book'?'13':'20')+'</span></div>'
-            + '<div><h3>'+esc(ev.name)+'</h3><div class="meta">'+esc(ev.date)+' · '+esc(ev.place)+'</div><div class="spots">'+(ev.left > 0 ? esc(ev.going+' going · '+ev.left+' spots left') : esc(ev.going+' going · waitlist open'))+'</div></div>'
-            + side + '</article>';
-        }).join('')
-  +   '</div>'
-  +   '<div class="event-note">'
-  +     '<span>Deposits are refunded in full if Buffalo Besties cancels the meetup.</span>'
-  +     '<span>Cancelling or not showing keeps the deposit unless Buffalo Besties approves otherwise or the law requires a refund.</span>'
-  +     '<span>When a seat frees up it is held for the next person on the waitlist for 2 hours.</span>'
-  +   '</div>'
-  + '</section>'
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Buffalo and Western New York</span>
+      <h1>Find your people.<br>Make <i>real</i> connections.</h1>
+      <p class="hero-sub">A private friendship club for women in Western New York, with 9,492 members in its Facebook group alone. Apply to join, meet up in person, and find your kind of Bestie.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#/apply">Apply to join</a>
+        <a class="btn secondary" href="#/app">See the community demo ${svg('arrow',16)}</a>
+      </div>
+      <div class="hero-facts">
+        <span>${svg('users',16)}Every application read by a person</span>
+        <span>${svg('pin',16)}In-person meetups around Buffalo</span>
+        <span>${svg('shield',16)}$5 seats keep the guest list honest</span>
+      </div>
+    </div>
+    ${ticket}
+  </section>
 
-  + '<section class="band" id="match">'
-  +   '<div class="split">'
-  +     '<div class="prose">'
-  +       '<div class="kicker">The Perfect Match</div>'
-  +       '<h2>Friendship compatibility, without the guessing.</h2>'
-  +       '<p>A 35-question questionnaire, scored on 100 points. You see your own score band first, free. Paying members see a ranked list of members who also pay and who fit.</p>'
-  +       '<ul class="checks">'
-  +         '<li>'+svg('check',18)+'Dealbreakers are honored, not averaged away</li>'
-  +         '<li>'+svg('check',18)+'You weight what matters more: not important, somewhat, very, dealbreaker</li>'
-  +         '<li>'+svg('check',18)+'No names, photos or hints in the free preview. Matches appear only when both of you are paid</li>'
-  +       '</ul>'
-  +       '<a class="btn primary" href="#/checkout?type=match">Start Perfect Match · $4.99/mo</a>'
-  +     '</div>'
-  +     '<div class="panel">'
-  +       '<div class="tight">Your free preview</div>'
-  +       '<div class="bandrows">'
-  +         '<div class="bandrow hi"><span>90 to 100</span><div class="bar"><i style="width:86%"></i></div><span>You</span></div>'
-  +         '<div class="bandrow"><span>75 to 89</span><div class="bar"><i style="width:64%"></i></div><span>2</span></div>'
-  +         '<div class="bandrow"><span>60 to 74</span><div class="bar"><i style="width:42%"></i></div><span>6</span></div>'
-  +         '<div class="bandrow"><span>Under 60</span><div class="bar"><i style="width:22%"></i></div><span>9</span></div>'
-  +       '</div>'
-  +       '<div class="anon-note">'+svg('info',16)+'An example preview. In the real app the counts come from members who finished the questionnaire. A small pool shows a quiet message instead of made-up numbers.</div>'
-  +     '</div>'
-  +   '</div>'
-  + '</section>'
+  <section class="statband" aria-label="Buffalo Besties by the numbers">
+    <div class="statrow">
+      <div class="stat"><strong>9,492</strong><span>members in the Facebook group</span></div>
+      <div class="stat"><strong>525</strong><span>membership requests in the last 28 days</span></div>
+      <div class="stat"><strong>26,000</strong><span>followers across Buffalo Besties socials</span></div>
+      <div class="stat"><strong>2 a month</strong><span>official meetups, 10 to 40 people each</span></div>
+    </div>
+  </section>
 
-  + '<section class="band" id="pricing">'
-  +   '<div class="band-head"><div class="kicker">Pricing</div><h2>Two prices. No platform subscription.</h2><p>Sample numbers for this prototype, open to change with Sierra.</p></div>'
-  +   '<div class="plans">'
-  +     '<div class="plan">'
-  +       '<h3>Meetups</h3>'
-  +       '<div class="price">$5 <span>per seat</span></div>'
-  +       '<div class="note">Held as a deposit, and it keeps the guest list honest</div>'
-  +       '<ul>'
-  +         '<li>'+svg('check',18)+'Any official Buffalo Besties meetup</li>'
-  +         '<li>'+svg('check',18)+'Your seat is held as soon as the deposit clears</li>'
-  +         '<li>'+svg('check',18)+'Reminders at one week, 24 hours, and 2 hours before</li>'
-  +         '<li>'+svg('check',18)+'Waitlist opens automatically when the meetup is full</li>'
-  +       '</ul>'
-  +       '<a class="btn secondary wide" href="#/checkout?type=deposit">Reserve a seat · $5</a>'
-  +     '</div>'
-  +     '<div class="plan focus">'
-  +       '<h3>Perfect Match</h3>'
-  +       '<div class="price">$4.99 <span>/ month</span></div>'
-  +       '<div class="note">Free for the first beta group. Cancel any time</div>'
-  +       '<ul>'
-  +         '<li>'+svg('check',18)+'35-question compatibility profile, scored on 100 points</li>'
-  +         '<li>'+svg('check',18)+'Ranked list of paying members who fit, with your dealbreakers applied</li>'
-  +         '<li>'+svg('check',18)+'Favorites and a short note when a match is mutual</li>'
-  +         '<li>'+svg('check',18)+'Cancel any time. Community access stays</li>'
-  +       '</ul>'
-  +       '<a class="btn primary wide" href="#/checkout?type=match">Start Perfect Match · $4.99</a>'
-  +     '</div>'
-  +   '</div>'
-  +   '<p class="fineprint">A first draft priced Perfect Match at $0.99 a month. Stripe takes 2.9% plus 30 cents per charge, which eats about 34% of a $0.99 payment. At $4.99 it takes about 48 cents. On a $5 seat deposit, $4.55 reaches the club.</p>'
-  + '</section>'
+  <section class="band" id="how">
+    <div class="band-head"><div class="kicker">How it works</div><h2>A club, not a feed.</h2><p>Three steps from application to the first coffee.</p></div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Apply</h3><p>Tell us where you live in Western New York and what you are looking for. Everyone applies from scratch, including women already in the Facebook group. A community team member reads every application.</p></div>
+      <div class="step"><div class="num">02</div><h3>Meet the group</h3><p>Approved Besties get the community feed, the member directory, and every official meetup. Until approval, an applicant sees nothing inside the private community.</p></div>
+      <div class="step"><div class="num">03</div><h3>Show up</h3><p>Reserve a $5 seat at each capped meetup so the guest list stays honest. The deposit starts February 2027. Add Perfect Match when you want a shorter list of people who fit.</p></div>
+    </div>
+  </section>
 
-  + '<section class="band" id="faq">'
-  +   '<div class="band-head"><div class="kicker">Questions</div><h2>Before you apply</h2></div>'
-  +   '<div class="faq">'
-  +     '<details><summary>Who can join?</summary><p>Women in Buffalo and Western New York. Every application is reviewed by a member of the community team before access is given.</p></details>'
-  +     '<details><summary>Is the women-only rule final?</summary><p>It is how the club runs today. It is also under review by a New York attorney before launch, because New York public accommodation law is strict about clubs that look public. The answer to that review decides the wording on this page.</p></details>'
-  +     '<details><summary>What happens to my $5 if I cancel?</summary><p>The seat deposit is non-refundable if you cancel or do not show up, unless Buffalo Besties approves otherwise or the law requires a refund. If the club cancels the meetup, you get the full $5 back.</p></details>'
-  +     '<details><summary>Is this the real app?</summary><p>No. This is prototype 1 for review. Members, events, and prices are sample data. No accounts, payments, or emails are connected.</p></details>'
-  +   '</div>'
-  + '</section>'
+  <section class="band" id="meetups">
+    <div class="band-head"><div class="kicker">Official meetups</div><h2>Small, capped, and easy to walk into.</h2><p>About two official meetups a month, 10 to 40 people each. Coffee, book clubs, walks, and more across Buffalo and the surrounding towns. Only about half of old RSVPs showed up, so capped events take a $5 reservation deposit starting February 2027.</p></div>
+    <div class="events">${events}</div>
+    <div class="event-note">
+      <span>About 50% of old RSVPs showed up. The $5 reservation deposit starts February 2027 for capped events.</span>
+      <span>Card fees are absorbed by Buffalo Besties, so a seat stays $5 for members.</span>
+      <span>Full refund if the club cancels. A member cancel or no-show keeps the deposit unless the club approves otherwise or the law requires a refund.</span>
+      <span>When a seat frees up it is held for the next person on the waitlist for 2 hours.</span>
+    </div>
+  </section>
 
-  + '<footer><div class="wrap" style="padding:0"><div class="foot">'
-  +   '<div><div class="wordmark">Buffalo <i>Besties.</i></div><div class="tag">MEET. CONNECT. BELONG.</div></div>'
-  +   '<p>Prototype 1, December 25, 2026. Sample members, events, and prices are fictional. No real accounts, payments, or email are connected.</p>'
-  +   '<div class="foot-links"><a href="#/notes">Build notes</a><a href="#/inbox">Support inbox demo</a><a href="#/app">Community app</a></div>'
-  + '</div></div></footer>';
+  <section class="band" id="match">
+    <div class="split">
+      <div class="prose">
+        <div class="kicker">The Perfect Match</div>
+        <h2>Friendship compatibility, without the guessing.</h2>
+        <p>A 35-question questionnaire, scored on 100 points, with the scoring details kept internal. Beta opens about 60 days after launch, once the core community is running reliably.</p>
+        <ul class="checks">
+          <li>${svg('check',18)}Dealbreakers are honored, not averaged away</li>
+          <li>${svg('check',18)}You choose how much each answer matters to you. Default point values stay hidden</li>
+          <li>${svg('check',18)}First 100 beta members free for life. The next 100 pay $0.99 a month, locked in</li>
+          <li>${svg('check',18)}Charging starts only when there is a large enough pool of compatible members</li>
+        </ul>
+        <a class="btn primary" href="#/checkout?type=match">Reserve a beta spot</a>
+      </div>
+      <div class="panel">
+        <div class="tight">Your free preview (sample)</div>
+        <div class="bandrows">
+          <div class="bandrow hi"><span>90 to 100</span><div class="bar"><i style="width:86%"></i></div><span>You</span></div>
+          <div class="bandrow"><span>75 to 89</span><div class="bar"><i style="width:64%"></i></div><span>2</span></div>
+          <div class="bandrow"><span>60 to 74</span><div class="bar"><i style="width:42%"></i></div><span>6</span></div>
+          <div class="bandrow"><span>Under 60</span><div class="bar"><i style="width:22%"></i></div><span>9</span></div>
+        </div>
+        <div class="anon-note">${svg('info',16)}An example preview. Members see their own band and the ranked list. Default point values and scoring math stay internal.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pricing">
+    <div class="band-head"><div class="kicker">Pricing</div><h2>Free to belong. Two ways to pay.</h2><p>Sample numbers from the plan. Members never pay for community access.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Meetups</h3>
+        <div class="price">$5 <span>per seat</span></div>
+        <div class="note">Reservation deposit on capped events, starting February 2027</div>
+        <ul>
+          <li>${svg('check',18)}Any official Buffalo Besties meetup</li>
+          <li>${svg('check',18)}Your seat is held as soon as the deposit clears</li>
+          <li>${svg('check',18)}Reminders by email at one week, 24 hours, and 2 hours before. Texts are optional</li>
+          <li>${svg('check',18)}Waitlist opens automatically when the meetup is full</li>
+          <li>${svg('check',18)}Card fees absorbed by the club</li>
+        </ul>
+        <a class="btn secondary wide" href="#/checkout?type=deposit">Reserve a seat · $5</a>
+      </div>
+      <div class="plan focus">
+        <h3>Perfect Match</h3>
+        <div class="price">Free <span>first 100 beta members, for life</span></div>
+        <div class="note">Then $0.99 a month for the next 100 members, locked in. Beta opens about 60 days after launch</div>
+        <ul>
+          <li>${svg('check',18)}35-question profile, 100-point score, scoring details kept internal</li>
+          <li>${svg('check',18)}You set how much each answer matters. Dealbreakers are always honored</li>
+          <li>${svg('check',18)}Ranked matches from members who also finished the questionnaire</li>
+          <li>${svg('check',18)}Cancel any time. Community access stays free</li>
+        </ul>
+        <a class="btn primary wide" href="#/checkout?type=match">Reserve a beta spot</a>
+      </div>
+    </div>
+    <p class="fineprint">Card processing is 2.9% plus 30 cents per charge, plus 0.7% for Stripe Billing on subscriptions. Buffalo Besties absorbs the fee, so a $5 seat stays $5 for members. On a $0.99 subscription the fee takes about 34%, which is part of why pricing after the first 200 beta spots is still open.</p>
+  </section>
+
+  <section class="band" id="owned">
+    <div class="split">
+      <div class="prose">
+        <div class="kicker">Why build it</div>
+        <h2>Owned, not rented.</h2>
+        <p>Buffalo Besties is an established local community and media brand moving onto a platform it controls. The point is not to trade one subscription for another.</p>
+        <ul class="checks">
+          <li>${svg('check',18)}The club owns the code, hosting, database, domain, and business accounts</li>
+          <li>${svg('check',18)}Member data can be exported in full, any time</li>
+          <li>${svg('check',18)}Web first. Native iPhone and Android apps can come later without anyone re-creating an account or losing data</li>
+          <li>${svg('check',18)}Backups, recovery, and an emergency plan are part of the build</li>
+          <li>${svg('check',18)}No advertiser ever gets access to private member information</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="tight">Set up before launch</div>
+        <ul class="checks" style="margin:14px 0 0">
+          <li>${svg('check',18)}New York legal review of membership eligibility and policies</li>
+          <li>${svg('check',18)}LLC, business accounts, and event insurance</li>
+          <li>${svg('check',18)}Domain, hosting, email, and database in the club name</li>
+          <li>${svg('check',18)}Backup and recovery plan, with an emergency contact</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="more">
+    <div class="band-head"><div class="kicker">What comes next</div><h2>More than a feed.</h2><p>The brand already runs on content, local offers, and sponsorships. These are later phases, after the core community works.</p></div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Discover Buffalo</h3><p>Weekend event guides, seasonal bucket lists, Buffalo Hot Takes, restaurant and coffee shop guides, discussion prompts, and support-local-business features.</p></div>
+      <div class="step"><div class="num">02</div><h3>Exclusive offers</h3><p>Discounts from restaurants, coffee shops, boutiques, and beauty, wellness and fitness businesses, plus sponsored placements and affiliate picks.</p></div>
+      <div class="step"><div class="num">03</div><h3>For local businesses</h3><p>Sponsored posts, featured weekend events, local business spotlights, sponsored reels, and custom campaigns. Advertisers never see private member information.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="band-head"><div class="kicker">Questions</div><h2>Before you apply</h2></div>
+    <div class="faq">
+      <details><summary>Who can join?</summary><p>Women in Buffalo and Western New York. Everyone applies from scratch, including women already in the Facebook group. Until an application is approved, an applicant sees nothing inside the private community.</p></details>
+      <details><summary>What happens to the Facebook group?</summary><p>It stays as the recruitment channel. Buffalo Besties keeps approving Facebook members but stops approving member-generated posts once the app is live. Community posts, friendship applications, and official events move into the app.</p></details>
+      <details><summary>Is the women-only rule final?</summary><p>Buffalo Besties will follow legal advice on membership eligibility and will change restrictions if a New York attorney says it should. Legal review, business formation, and event insurance come before launch.</p></details>
+      <details><summary>What happens to my $5 if I cancel?</summary><p>The $5 reservation deposit starts February 2027 for capped events. It is non-refundable if you cancel or do not show up, unless Buffalo Besties approves otherwise or the law requires a refund. If the club cancels, you get the full $5 back. Card fees are absorbed by the club.</p></details>
+      <details><summary>Do I need an app store app?</summary><p>No. The website works on a phone. It is built so iPhone and Android apps can come later without anyone re-creating an account or losing data.</p></details>
+      <details><summary>Is this the real app?</summary><p>No. This is the review prototype. Members, events, and prices are sample data. No accounts, payments, or emails are connected.</p></details>
+    </div>
+  </section>
+
+  <footer><div class="wrap" style="padding:0"><div class="foot">
+    <div><div class="wordmark">Buffalo <i>Besties.</i></div><div class="tag">MEET. CONNECT. BELONG.</div></div>
+    <p>Prototype 1.1, December 25, 2026. Sample members, events, and prices are fictional. No real accounts, payments, or email are connected.</p>
+    <div class="foot-links"><a href="#/notes">Build notes</a><a href="#/inbox">Support inbox demo</a><a href="#/app">Community app</a></div>
+  </div></div></footer>`;
 }
 
 function applyView(){
@@ -578,12 +638,12 @@ function applyView(){
   + '<div class="page">'
   +   '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
   +   '<h1>Apply to join</h1>'
-  +   '<p class="lede">A few details so the community team can get to know you. Applications are read by a person, not scored by a bot.</p>'
+  +   '<p class="lede">A few details so the community team can get to know you. Every member applies from scratch, including women already in the Facebook group. Pending applicants see nothing inside the private community until approval.</p>'
   +   '<div id="applySlot">'
   +     '<form class="formcard" data-form="apply" novalidate>'
   +       '<div class="row2">'
   +         '<div class="field"><label for="apName">First name</label><input id="apName" name="name" type="text" autocomplete="given-name" required></div>'
-  +         '<div class="field"><label for="apAge">Age <span class="hint">21 and over</span></label><input id="apAge" name="age" type="number" min="21" inputmode="numeric" required></div>'
+  +         '<div class="field"><label for="apAge">Age</label><input id="apAge" name="age" type="number" inputmode="numeric" required></div>'
   +       '</div>'
   +       '<div class="field"><label for="apEmail">Email</label><input id="apEmail" name="email" type="email" autocomplete="email" required></div>'
   +       '<div class="field"><label for="apArea">Where do you live?</label>'
@@ -595,7 +655,7 @@ function applyView(){
   +       '<div class="field"><label for="apWhy">What are you looking for in a friend?</label><textarea id="apWhy" name="why" required placeholder="Coffee on a Saturday, a book club, someone to walk with"></textarea></div>'
   +       '<label class="checkline"><input type="checkbox" name="rules" required><span>I have read the <button class="link" type="button" data-policies="1">community rules</button> and agree to treat other members with respect.</span></label>'
   +       '<button class="btn primary wide" type="submit">Send application</button>'
-  +       '<div class="demo-note">'+svg('info',15)+'<span>Demo form. Nothing is sent or stored. In the real app this creates an application and emails you a confirmation.</span></div>'
+  +       '<div class="demo-note">'+svg('info',15)+'<span>Demo form. Nothing is sent or stored. In the real app this creates an application and emails you a confirmation. Application questions can be customized by the community team.</span></div>'
   +     '</form>'
   +   '</div>'
   + '</div>';
@@ -623,23 +683,27 @@ function loginView(){
 function checkoutData(query){
   if(query.type === 'match'){
     return {
-      kind:'match', title:'Perfect Match', sub:'Monthly membership',
-      price:4.99, label:'$4.99 / month', button:'Subscribe · $4.99',
-      lines:[['Perfect Match, monthly','$4.99'],['Stripe fee (2.9% + 30¢ + 0.7% Billing)','−$0.48'],['Club receives','$4.51']],
-      policy:'Renews every month until you cancel. Cancel any time before the next billing date and keep community access until the end of the period.'
+      kind:'match', title:'Perfect Match beta', sub:'Members 101 to 200 · price locked at $0.99',
+      price:0.99, label:'$0.99 / month', button:'Reserve a beta spot',
+      lines:[['Perfect Match beta, monthly','$0.99'],['Stripe fee (2.9% + 30¢ + 0.7% Billing)','−$0.34'],['Club receives','$0.65']],
+      policy:'The first 100 beta members are free for life. This reserves one of the next 100 spots at $0.99 a month, locked in. Beta opens about 60 days after launch. Cancel any time and keep community access.'
     };
   }
   var ev = EVENTS.filter(function(x){ return x.id === query.event; })[0] || EVENTS[0];
   return {
     kind:'deposit', event:ev, title:ev.name, sub:ev.date + ' · ' + ev.place,
     price:ev.price || 5, label:'$' + (ev.price || 5) + ' seat deposit', button:'Pay $' + (ev.price || 5) + ' and reserve',
-    lines:[['Seat deposit, ' + ev.name,'$' + (ev.price || 5)],['Stripe fee (2.9% + 30¢)','−$0.45'],['Club receives','$4.55']],
-    policy:'Non-refundable if you cancel or do not show up, unless Buffalo Besties approves otherwise or the law requires a refund. Full refund if the club cancels. Your seat is not confirmed until payment clears.'
+    lines:[['Seat deposit, ' + ev.name,'$' + (ev.price || 5)],['Stripe fee (2.9% + 30¢), absorbed by the club','−$0.45'],['Club receives','$4.55']],
+    policy:'The $5 reservation deposit starts February 2027 for capped events. Non-refundable if you cancel or do not show up, unless Buffalo Besties approves otherwise or the law requires a refund. Full refund if the club cancels. Your seat is confirmed once payment clears.'
   };
 }
 
 function checkoutView(query){
   var d = checkoutData(query || {});
+  var phone = d.kind === 'deposit'
+    ? '<div class="field"><label for="coPhone">Phone number <span class="hint">required for event registration</span></label><input id="coPhone" name="phone" type="tel" autocomplete="tel" placeholder="(716) 555-0100" required></div>'
+      + '<label class="checkline"><input type="checkbox" name="sms" value="yes"><span>Text me event reminders at 24 hours and 2 hours before. Optional.</span></label>'
+    : '';
   return ''
   + '<div class="page wide">'
   +   '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
@@ -650,6 +714,7 @@ function checkoutView(query){
   +       '<form class="paybox" data-form="checkout" data-kind="'+d.kind+'" novalidate>'
   +         '<h3>Contact and payment</h3>'
   +         '<div class="field"><label for="coEmail">Email</label><input id="coEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>'
+  +         phone
   +         '<div class="field"><label for="coCard">Card number</label><input id="coCard" name="card" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required></div>'
   +         '<div class="row2">'
   +           '<div class="field"><label for="coExp">Expiry</label><input id="coExp" name="exp" type="text" inputmode="numeric" autocomplete="off" placeholder="MM / YY" required></div>'
@@ -700,17 +765,29 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 1</h1>'
-  +     '<p class="lede">Sierra\'s V3 community app, wrapped in the reusable shell from the TalkToTV web app. Static only: no server, no database, no payments, no email. Built for review on December 25, 2026.</p>'
+  +     '<h1>What is in prototype 1.1</h1>'
+  +     '<p class="lede">Sierra\'s V3 community app, wrapped in the reusable shell from the TalkToTV web app, and updated with her answers from December 25 at 4:22 PM ET. Static only: no server, no database, no payments, no email.</p>'
   +   '</div>'
   +   '<div class="statrow">'
-  +     '<div class="stat"><strong>6</strong><span>views in this build</span></div>'
-  +     '<div class="stat"><strong>5</strong><span>tabs in Sierra\'s app</span></div>'
-  +     '<div class="stat"><strong>35</strong><span>Perfect Match questions</span></div>'
-  +     '<div class="stat"><strong>0</strong><span>servers, accounts, or charges</span></div>'
+  +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
+  +     '<div class="stat"><strong>525</strong><span>membership requests in 28 days</span></div>'
+  +     '<div class="stat"><strong>2 a month</strong><span>official meetups</span></div>'
+  +     '<div class="stat"><strong>60 days</strong><span>from launch to Perfect Match beta</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
-  +     '<section class="note">'
+  +     '<section class="notecard">'
+  +       '<h2>Wired in from her answers</h2><div class="src">Changed in this build after her reply</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Real numbers on the landing page: 9,492 in the Facebook group, 525 requests in 28 days, about 26,000 followers across socials</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Meetup truth: 2 a month, 10 to 40 people, about 50% RSVP attendance, $5 deposits starting February 2027</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Facebook stays the recruitment channel. Everyone applies from scratch and pending applicants see nothing private</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Perfect Match tiers: first 100 free for life, next 100 at $0.99 a month locked, beta about 60 days after launch</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Card fees absorbed by the club. Phone required for event registration, SMS reminders optional</span></li>'
+  +         '<li>'+svg('check',17)+'<span>New Owned, not rented and More than a feed sections: Discover Buffalo, exclusive offers, local sponsorships</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Moderation asks recorded for the build: custom application questions, private mod notes, incident reports, banned member block</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
   +       '<h2>From Sierra\'s handoff</h2><div class="src">Copied byte for byte from the December 25 email attachment</div>'
   +       '<ul>'
   +         '<li>'+svg('check',17)+'<span>The five-tab community app: Community, Events, Match, Messages, Profile</span></li>'
@@ -719,28 +796,18 @@ function notesView(){
   +         '<li>'+svg('check',17)+'<span><code>sierra/prototype/app.js</code> (78,465 bytes), <code>styles.css</code> (23,868), <code>policies.js</code> (26,729), <code>questions.js</code> (7,868)</span></li>'
   +       '</ul>'
   +     '</section>'
-  +     '<section class="note">'
-  +       '<h2>From the TalkToTV web app</h2><div class="src">Same patterns, new brand and copy. Source: /home/ubuntu/trading-companion-ai at b922232</div>'
+  +     '<section class="notecard">'
+  +       '<h2>From the TalkToTV web app</h2><div class="src">Same patterns, new brand and copy</div>'
   +       '<ul>'
-  +         '<li>'+svg('check',17)+'<span>Landing page architecture: quiet nav, headline, single price card, login link, legal footer (<code>LandingPage.tsx</code>)</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Login form: email, password, forgot password (<code>LoginView.tsx</code>)</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Stripe checkout shell: payment form, order summary, success receipt (<code>SubscribeView.tsx</code>)</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Confirmation email card on the apply screen (<code>postmarkEmailService.ts</code>)</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Support inbox layout (<code>AdminEmailDashboard.tsx</code>)</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Landing page architecture: quiet nav, headline, price cards, login link, legal footer</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Login form: email, password, forgot password</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Stripe checkout shell: payment form, order summary, success receipt</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Confirmation email card on the apply screen (Postmark pattern)</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Support inbox layout with demo threads, now including an incident report</span></li>'
   +         '<li>'+svg('check',17)+'<span>Stack to copy for the real build: React, Vite, Express, Postgres, Supabase Auth, Stripe, Postmark, Railway</span></li>'
   +       '</ul>'
   +     '</section>'
-  +     '<section class="note">'
-  +       '<h2>New in prototype 1</h2><div class="src">Added for this review</div>'
-  +       '<ul>'
-  +         '<li>'+svg('check',17)+'<span>The public front door in Buffalo Besties colors and type</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Sample pricing for the $5 seat deposit and the $4.99 Perfect Match plan</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Apply screen with a confirmation email preview</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Demo checkout for both prices, with the Stripe fee shown</span></li>'
-  +         '<li>'+svg('check',17)+'<span>This build sheet and the support inbox demo</span></li>'
-  +       '</ul>'
-  +     '</section>'
-  +     '<section class="note">'
+  +     '<section class="notecard">'
   +       '<h2>Still mocked</h2><div class="src">Read this before judging the flows</div>'
   +       '<ul>'
   +         '<li>'+svg('info',17)+'<span>No accounts, passwords, or email delivery</span></li>'
@@ -751,7 +818,17 @@ function notesView(){
   +       '</ul>'
   +     '</section>'
   +   '</div>'
-  +   '<p class="fineprint">Next step, once Sierra answers the 16 questions: extract the TalkToTV slice into a clean Buffalo Besties repo with new accounts in her name, then build Phase 1 around applications and events.</p>'
+  +   '<section class="notecard">'
+  +     '<h2>Where the build goes next</h2><div class="src">From her answers on priorities, timeline, and ownership</div>'
+  +     '<ul>'
+  +       '<li>'+svg('check',17)+'<span>Before launch: New York legal review, LLC and business accounts, event insurance, domain and hosting in the club name</span></li>'
+  +       '<li>'+svg('check',17)+'<span>First release, target about two months: registration, approval, profiles; feed, friendship applications, announcements; events, RSVPs, $5 payments, waitlists; moderation, reporting, safety; phone and optional SMS</span></li>'
+  +       '<li>'+svg('check',17)+'<span>About day 60: Perfect Match beta. First 100 members free for life, next 100 at $0.99 a month, then pricing set from feedback</span></li>'
+  +       '<li>'+svg('check',17)+'<span>After that: Discover Buffalo content, exclusive offers, and local sponsorships, with no advertiser access to private member data</span></li>'
+  +       '<li>'+svg('check',17)+'<span>90-day goals she set: 1,000 approved members, every official event run in the app, revenue above operating cost</span></li>'
+  +     '</ul>'
+  +   '</section>'
+  +   '<p class="fineprint">Next step: a written build plan with the Phase 1 scope, cost estimate, and the three questions still open for an attorney and an accountant.</p>'
   + '</div>';
 }
 
@@ -836,13 +913,17 @@ function handleCheckout(form){
   var fe = form.elements;
   var email = fe['email'].value.trim();
   var card = fe['card'].value.replace(/\s/g,'');
-  if(!email || card.length < 12 || !fe['exp'].value.trim() || !fe['cvc'].value.trim() || !fe['zip'].value.trim()){
+  var kind = form.getAttribute('data-kind');
+  var phoneOk = kind !== 'deposit' || (fe['phone'] && fe['phone'].value.trim().length >= 7);
+  if(!email || card.length < 12 || !fe['exp'].value.trim() || !fe['cvc'].value.trim() || !fe['zip'].value.trim() || !phoneOk){
     toast('Fill in the contact and card fields, or use the test card'); return;
   }
   var d = checkoutData(parseRoute().query);
   var isMatch = d.kind === 'match';
-  var title = isMatch ? 'You are in Perfect Match' : 'Seat reserved';
-  var line1 = isMatch ? 'Your membership starts now. In production, Stripe Billing would charge $4.99 monthly until you cancel.' : 'Your seat at '+d.event.name+' is held. In production, Stripe would send a receipt and start the reminder emails: one week, 24 hours, and 2 hours before.';
+  var title = isMatch ? 'Beta spot reserved' : 'Seat reserved';
+  var line1 = isMatch
+    ? 'Your spot on the Perfect Match beta list is held, at $0.99 a month locked in. The first 100 beta members are free for life. In production, Stripe Billing would start the subscription when the beta opens, about 60 days after launch.'
+    : 'Your seat at '+d.event.name+' is held. In production, Stripe would send a receipt and start the reminder emails: one week, 24 hours, and 2 hours before' + ((fe['sms'] && fe['sms'].checked) ? ', and the text reminders you opted into.' : '.');
   document.getElementById('checkoutSlot').innerHTML = ''
     + '<div class="success">'
     +   '<div class="big">'+svg('check',26)+esc(title)+'</div>'
@@ -894,6 +975,7 @@ document.addEventListener('click', function(e){
       e2['cvc'].value = '123';
       e2['zip'].value = '14201';
       if(!e2['email'].value) e2['email'].value = 'sierra@example.com';
+      if(e2['phone'] && !e2['phone'].value) e2['phone'].value = '(716) 555-0100';
       toast('Test card filled in');
     }
     return;
