@@ -341,6 +341,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
     <a href="#/checkout?type=match" data-rv="checkout">Checkout Match</a>
     <a href="#/app" data-rv="app">Community app (Sierra V3)</a>
     <a href="#/inbox" data-rv="inbox">Support inbox</a>
+    <a href="#/accounts" data-rv="accounts">What to sign up for</a>
     <a href="#/notes" data-rv="notes">Build notes</a>
   </nav>
 </div>
@@ -833,8 +834,8 @@ function notesView(){
   +     '<h2>Where the build goes next</h2><div class="src">From her answers on priorities, timeline, and ownership</div>'
   +     '<ul>'
   +       '<li>'+svg('check',17)+'<span>Before launch: New York legal review, LLC and business accounts, event insurance, domain and hosting in the club name</span></li>'
-  +       '<li>'+svg('check',17)+'<span>First release, target about two months: registration, approval, profiles; feed, friendship applications, announcements; events, RSVPs, $5 payments, waitlists; moderation, reporting, safety; phone and optional SMS</span></li>'
-  +       '<li>'+svg('check',17)+'<span>About day 60: Perfect Match beta. First 100 members free for life, next 100 at $0.99 a month, then pricing set from feedback</span></li>'
+  +       '<li>'+svg('check',17)+'<span>First release: registration, approval, profiles; feed, friendship applications, announcements; events, RSVPs, $5 payments, waitlists; moderation, reporting, safety; phone and optional SMS</span></li>'
+  +       '<li>'+svg('check',17)+'<span>Perfect Match beta, after the core community is running: first 100 members free for life, next 100 at $0.99 a month, then pricing set from feedback</span></li>'
   +       '<li>'+svg('check',17)+'<span>After that: Discover Buffalo content, exclusive offers, and local sponsorships, with no advertiser access to private member data</span></li>'
   +       '<li>'+svg('check',17)+'<span>90-day goals she set: 1,000 approved members, every official event run in the app, revenue above operating cost</span></li>'
   +     '</ul>'
@@ -881,10 +882,13 @@ function startView(){
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Nothing here is overwhelming on purpose.</p></div>'
   +     '<div class="steps">'
-  +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>New York legal review of membership eligibility and policies. LLC, business accounts, event insurance. Domain, hosting, email, and database in the club name. One week of decisions, not months.</p></div>'
-  +       '<div class="step"><div class="num">02</div><h3>Version 1, about 2 months</h3><p>Sign up, apply, approve, profile. Feed, friendship requests, announcements. Events, RSVPs, $5 payments, waitlists. Moderation, reporting, safety. Phone and optional SMS. Web only, works on a phone, built so native apps can come later.</p></div>'
-  +       '<div class="step"><div class="num">03</div><h3>Day 60 and after</h3><p>Perfect Match beta for the first 200 members. Then Discover Buffalo content, offers, and sponsorships. Goal at 90 days: 1,000 approved members, every official event in the app, revenue above costs.</p></div>'
+  +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>New York legal review of membership eligibility and policies. LLC, business accounts, event insurance. Domain, hosting, email, and database in the club name. A short list of decisions.</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>Version 1</h3><p>Sign up, apply, approve, profile. Feed, friendship requests, announcements. Events, RSVPs, $5 payments, waitlists. Moderation, reporting, safety. Phone and optional SMS. Web only, works on a phone, built so native apps can come later.</p></div>'
+  +       '<div class="step"><div class="num">03</div><h3>Perfect Match and after</h3><p>Perfect Match beta for the first 200 members. Then Discover Buffalo content, offers, and sponsorships. Goal at 90 days: 1,000 approved members, every official event in the app, revenue above costs.</p></div>'
   +     '</div>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Accounts</div><h2>Three accounts to open, the rest I set up</h2><p>All in the club name. Nothing to install. You own every login.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the sign-up list ' + svg('arrow',16) + '</a></p></div>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">Three small asks</div><h2>What I need from you to write the build plan</h2></div>'
@@ -898,7 +902,53 @@ function startView(){
   + '</div>';
 }
 
-var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView};
+function accountsView(){
+  return ''
+  + '<div class="page wide">'
+  +   '<a class="back" href="#/start">'+svg('back',16)+'Back to Start here</a>'
+  +   '<h1>What to sign up for</h1>'
+  +   '<p class="lede">The short list. Three accounts are yours to open. The rest I set up and send you a quick invite to approve. Everything lands in the club name and you own every login. Nothing to install, and I can walk through any of it with you on a call.</p>'
+  +   '<div class="note-grid" style="margin-top:24px">'
+  +     '<section class="notecard">'
+  +       '<h2>You create these three</h2><div class="src">About 30 minutes total, in one sitting</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span><strong>Club email.</strong> A free Gmail address for Buffalo Besties, or a hello@ address once the domain is picked. Use it for every other account. Free.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Domain name.</strong> One purchase, for example buffalobesties.com. Around $10 to $25 a year. Tell me the name, I will check if it is free.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Stripe.</strong> The payment account for the $5 seat deposits and the $0.99 Perfect Match tier. Free to open. It only takes a small fee when someone pays, 2.9% plus 30 cents. You connect your bank and keep the login.</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>I set up, you approve</h2><div class="src">You click Accept on an invite. No setup work on your end.</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span><strong>Hosting.</strong> Where the site and app live.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Email sender.</strong> Sends the application confirmation and meetup reminders.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Database and sign in.</strong> Keeps member profiles and logins private and safe.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Code account.</strong> Where the app code lives, in the club name.</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>Nothing to do</h2><div class="src">Already yours or not needed</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Facebook, Instagram, and TikTok stay exactly as they are</span></li>'
+  +         '<li>'+svg('check',17)+'<span>No other subscriptions, no hardware, nothing to install</span></li>'
+  +         '<li>'+svg('check',17)+'<span>No advertiser gets access to member information</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>What it costs at the start</h2><div class="src">Planning numbers</div>'
+  +       '<ul>'
+  +         '<li>'+svg('info',17)+'<span>Domain: about $10 to $25 a year</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Email, Stripe, and hosting at club size: free or a few dollars a month</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Stripe charges only when a member pays: 2.9% plus 30 cents, absorbed by the club</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Anything else: I will always tell you the price before you sign up</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +   '</div>'
+  +   '<p class="fineprint">Start with the three in the first box. When those exist, I take it from there.</p>'
+  + '</div>';
+}
+
+var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView};
 
 /* ---------- sierra bundle ---------- */
 var sierraBlob = null;
