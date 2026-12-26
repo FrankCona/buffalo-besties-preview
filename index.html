@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 1</title>
+<title>Buffalo Besties · Prototype 1.2</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -331,7 +331,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 1.1 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 1.2 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Landing</a>
@@ -470,7 +470,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>You are looking at Prototype 1.1. Four screens are new since Sierra's V3 file.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 1.2, December 26. New in this build: Sierra's Dec 26 community app (Discover Buffalo, Bestie businesses, friend applications, calendar buttons, co-hosts).</span><a href="#/start">Start here: what changed and where to click</a></div>
   <header class="nav">
     <a class="wordmark" href="#/">Buffalo <i>Besties.</i></a>
     <div class="nav-links">
@@ -640,7 +640,7 @@ function homeView(){
 
   <footer><div class="wrap" style="padding:0"><div class="foot">
     <div><div class="wordmark">Buffalo <i>Besties.</i></div><div class="tag">MEET. CONNECT. BELONG.</div></div>
-    <p>Prototype 1.1, December 25, 2026. Sample members, events, and prices are fictional. No real accounts, payments, or email are connected.</p>
+    <p>Prototype 1.2, December 26, 2026. Sample members, events, and prices are fictional. No real accounts, payments, or email are connected.</p>
     <div class="foot-links"><a href="#/notes">Build notes</a><a href="#/inbox">Support inbox demo</a><a href="#/app">Community app</a></div>
   </div></div></footer>`;
 }
@@ -777,7 +777,7 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 1.1</h1>'
+  +     '<h1>What is in prototype 1.2</h1>'
   +     '<p class="lede">Sierra\'s Dec 26 community app update, wrapped in the reusable shell from the TalkToTV web app, and wired with her answers from December 25 at 4:22 PM ET. Static only: no server, no database, no payments, no email.</p>'
   +   '</div>'
   +   '<div class="statrow">'
@@ -788,7 +788,7 @@ function notesView(){
   +   '</div>'
   +   '<div class="note-grid">'
   +     '<section class="notecard">'
-  +       '<h2>Wired in from her answers</h2><div class="src">Changed in this build after her reply</div>'
+  +       '<h2>Wired in from her answers</h2><div class="src">Changed after her December 25 reply, carried into 1.2</div>'
   +       '<ul>'
   +         '<li>'+svg('check',17)+'<span>Real numbers on the landing page: 9,492 in the Facebook group, 525 requests in 28 days, about 26,000 followers across socials</span></li>'
   +         '<li>'+svg('check',17)+'<span>Meetup truth: 2 a month, 10 to 40 people, about 50% RSVP attendance, $5 deposits starting February 2027</span></li>'
@@ -800,12 +800,16 @@ function notesView(){
   +       '</ul>'
   +     '</section>'
   +     '<section class="notecard">'
-  +       '<h2>From Sierra\'s handoff</h2><div class="src">Copied byte for byte from the December 25 email attachment</div>'
+  +       '<h2>From Sierra\'s Dec 26 update</h2><div class="src">Copied byte for byte from her December 26 email</div>'
   +       '<ul>'
-  +         '<li>'+svg('check',17)+'<span>The five-tab community app: Community, Events, Match, Messages, Profile</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Application flow, directory, admin and moderator views, and the 35-question quiz</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Draft policies and sample members, posts, and events</span></li>'
-  +         '<li>'+svg('check',17)+'<span><code>sierra/prototype/app.js</code> (78,465 bytes), <code>styles.css</code> (23,868), <code>policies.js</code> (26,729), <code>questions.js</code> (7,868)</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Discover Buffalo page with four tabs: Guides, Recommendations, Exclusive deals, Bestie-owned businesses</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Bestie-owned business listings: member submission, moderator approval, business page with an optional deal, and admin editing</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Discover admin for articles and offers, with Draft, Scheduled, and Published states</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Friend applications: send, withdraw, and accept or decline incoming requests</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Add to calendar on events: Google Calendar link plus an Apple Calendar .ics download</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Event co-hosts managed by the founder, shown on the event host line</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Admin can edit membership application questions, keep private member notes, and flag an account for review</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Brand logo, portraits, and local photos now in the app: <code>app.js</code> (97,357 bytes), <code>styles.css</code> (30,595), <code>policies.js</code> (26,729), <code>questions.js</code> (7,868)</span></li>'
   +       '</ul>'
   +     '</section>'
   +     '<section class="notecard">'
@@ -862,7 +866,7 @@ function startView(){
   + '<div class="page wide">'
   +   '<a class="back" href="#/">'+svg('back',16)+'Back to the landing page</a>'
   +   '<h1>Start here</h1>'
-  +   '<p class="lede">Prototype 1.1, December 25. One link holds every piece of the club so far, plus the next steps. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>'
+  +   '<p class="lede">Prototype 1.2, December 26. One link holds every piece of the club so far, plus the next steps, and now carries your Dec 26 community app update. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>'
   +   '<section id="stops" style="margin-top:36px">'
   +     '<h2 class="band-head" style="display:block">Five stops</h2>'
   +     '<div class="stoplist">' + list + '</div>'
@@ -870,6 +874,7 @@ function startView(){
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">What is new</div><h2>Since your V3 file</h2></div>'
   +     '<ul class="checks" style="margin-top:14px">'
+  +       '<li>'+svg('check',18)+'Your Dec 26 community app update is now the app in stop 04, copied in full: Discover Buffalo with Bestie-owned businesses, friend applications, Add to calendar, and event co-hosts</li>'
   +       '<li>'+svg('check',18)+'Public landing page with real numbers: 9,492 in the Facebook group, 525 requests in the last 28 days, about 26,000 followers across socials</li>'
   +       '<li>'+svg('check',18)+'Application form, confirmation email preview, and login screen</li>'
   +       '<li>'+svg('check',18)+'$5 seat deposit checkout with phone and optional SMS reminders, starting February 2027</li>'
