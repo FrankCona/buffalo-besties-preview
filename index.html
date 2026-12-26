@@ -327,6 +327,39 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
   .art-caption{margin-top:10px}
   .reviewbar{gap:10px;padding:0 12px}
 }
+
+/* Welcome view, matching Sierra's V5 public entrance */
+.wv{padding:0 24px 40px}
+.wv-head{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 14px;flex-wrap:wrap}
+.wv-brand{display:flex;align-items:center;gap:16px}
+.wv-logo{width:76px;height:76px;object-fit:contain;border-radius:14px;background:var(--pale)}
+.wv-tag{font-size:11px;letter-spacing:.09em;color:#9D627F}
+.wv-actions{display:flex;gap:10px;flex-wrap:wrap}
+.wv-shell{max-width:1020px;margin:0 auto;display:grid;gap:20px}
+.wv-hero{padding:44px;border-radius:24px;background:linear-gradient(130deg,#FCE1ED,#FFD5E4);min-height:300px;display:flex;align-items:center;position:relative;overflow:hidden}
+.wv-hero:after{content:"";position:absolute;right:-65px;bottom:-120px;width:360px;height:360px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 35px #fff4,0 0 0 70px #fff3}
+.wv-hero>div{z-index:1;max-width:620px}
+.wv-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,55px);line-height:1.03;letter-spacing:-1.4px;color:#711D4A;margin:0 0 15px}
+.wv-hero p{font-size:17px;line-height:1.55;color:#854361;margin:0 0 22px}
+.wv-cta{display:flex;gap:12px;flex-wrap:wrap}
+.wv-cta .btn{padding:0 20px}
+.wv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wv-card{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.wv-icon{width:44px;height:44px;flex:none;border-radius:13px;background:var(--wash);color:var(--deep);font-size:22px;display:grid;place-items:center}
+.wv-card h3{font-size:17px;margin:2px 0 6px}
+.wv-card p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.wv-foot{text-align:center;padding:10px 0 0;font-size:12.5px;color:var(--muted)}
+.wv-foot p{margin:0 0 8px}
+.wv-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.wv-links a{color:var(--deep);text-decoration:none}
+.wv-links a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .wv{padding:0 16px 30px}
+  .wv-logo{width:60px;height:60px}
+  .wv-hero{padding:24px 20px;min-height:260px}
+  .wv-hero p{font-size:15px}
+  .wv-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body data-view="home">
@@ -334,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
   <span class="rb-label"><span class="rb-dot"></span>Prototype 1.2 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
-    <a href="#/" data-rv="home">Landing</a>
+    <a href="#/" data-rv="home">Welcome</a>
     <a href="#/apply" data-rv="apply">Apply</a>
     <a href="#/login" data-rv="login">Log in</a>
     <a href="#/checkout?type=deposit" data-rv="checkout">Checkout $5</a>
@@ -439,210 +472,51 @@ function parseRoute(){
 }
 
 function homeView(){
-  var ticket = `
-    <div class="hero-art" aria-label="Sample meetup ticket and match note">
-      <article class="ticket">
-        <div class="ticket-head"><span class="pill">Official meetup</span><span>Sat, Feb 6, 2027 · 10:00 AM</span></div>
-        <h3>Coffee &amp; Connections</h3>
-        <p class="ticket-place">Buffalo area <span class="ticket-price">$5 seat</span></p>
-        <div class="ticket-perf"></div>
-        <div class="ticket-foot">
-          <span class="going"><strong>14 going</strong> · 6 spots left</span>
-        </div>
-      </article>
-      <article class="matchcard">
-        <div class="mc-label">Bestie match</div>
-        <div class="mc-score"><strong>92%</strong><span>compatibility</span></div>
-        <div class="matchpair"><span class="avatar a">ER</span><span class="plus">and</span><span class="avatar b">You</span></div>
-        <div class="mc-foot">Shared: reading, coffee, walking</div>
-      </article>
-      <span class="art-caption">Sample data from the demo</span>
-    </div>`;
-
-  var events = EVENTS.map(function(ev){
-    var side = ev.price
-      ? '<div class="event-side"><div class="price">$' + ev.price + '<small>seat deposit</small></div><a class="btn primary sm" href="#/checkout?type=deposit&event=' + ev.id + '">Reserve a seat</a></div>'
-      : '<div class="event-side"><div class="price">Free<small>waitlist only</small></div><button class="btn secondary sm" type="button" data-waitlist="1">Join waitlist</button></div>';
-    return '<article class="event">'
-      + '<div class="datebox"><span class="m">' + ev.month + '</span><span class="d">' + ev.day + '</span></div>'
-      + '<div><h3>' + esc(ev.name) + '</h3><div class="meta">' + esc(ev.date) + ' · ' + esc(ev.place) + '</div><div class="spots">' + (ev.left > 0 ? esc(ev.going + ' going · ' + ev.left + ' spots left') : esc(ev.going + ' going · waitlist open')) + '</div></div>'
-      + side + '</article>';
+  var benefits = [
+    ['♡', 'Friendship applications', 'Meet new people and introduce yourself in our community.'],
+    ['▦', 'Official meetups', 'Find planned Buffalo Besties events and RSVP in one place.'],
+    ['✦', 'The Perfect Match', 'Discover your friendship compatibility and connect with like-minded members.'],
+    ['⌖', 'Discover Buffalo', 'Local guides, recommendations, exclusive deals and Bestie-owned businesses.']
+  ];
+  var cards = benefits.map(function(b){
+    return '<article class="wv-card"><div class="wv-icon" aria-hidden="true">' + b[0] + '</div><div class="wv-body"><h3>' + b[1] + '</h3><p>' + b[2] + '</p></div></article>';
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 1.2, December 26. New in this build: Sierra's Dec 26 community app (Discover Buffalo, Bestie businesses, friend applications, calendar buttons, co-hosts).</span><a href="#/start">Start here: what changed and where to click</a></div>
-  <header class="nav">
-    <a class="wordmark" href="#/">Buffalo <i>Besties.</i></a>
-    <div class="nav-links">
-      <a href="#/" data-scroll="how">How it works</a>
-      <a href="#/" data-scroll="meetups">Meetups</a>
-      <a href="#/" data-scroll="match">Perfect Match</a>
-      <a href="#/" data-scroll="pricing">Pricing</a>
-    </div>
-    <div class="nav-cta">
-      <a class="btn quiet sm" href="#/login">Log in</a>
-      <a class="btn primary sm" href="#/apply">Apply to join</a>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>Buffalo and Western New York</span>
-      <h1>Find your people.<br>Make <i>real</i> connections.</h1>
-      <p class="hero-sub">A private friendship club for women in Western New York, with 9,492 members in its Facebook group alone. Apply to join, meet up in person, and find your kind of Bestie.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#/apply">Apply to join</a>
-        <a class="btn secondary" href="#/app">See the community demo ${svg('arrow',16)}</a>
+  <div class="reviewhint"><span>Prototype 1.2, December 26. New in this build: this welcome page is now the entrance, matching Sierra's V5 design, and her Dec 26 community app is in the app tab.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="wv">
+    <header class="wv-head">
+      <div class="wv-brand">
+        <img src="data:image/webp;base64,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" alt="Buffalo Besties Girls Club" class="wv-logo">
+        <div class="wv-tag">MEET. CONNECT. BELONG.</div>
       </div>
-      <div class="hero-facts">
-        <span>${svg('users',16)}Every application read by a person</span>
-        <span>${svg('pin',16)}In-person meetups around Buffalo</span>
-        <span>${svg('shield',16)}$5 seats keep the guest list honest</span>
+      <div class="wv-actions">
+        <a class="btn secondary sm" href="#/login">Log in</a>
+        <a class="btn primary sm" href="#/apply">Apply to join</a>
       </div>
-    </div>
-    ${ticket}
-  </section>
-
-  <section class="statband" aria-label="Buffalo Besties by the numbers">
-    <div class="statrow">
-      <div class="stat"><strong>9,492</strong><span>members in the Facebook group</span></div>
-      <div class="stat"><strong>525</strong><span>membership requests in the last 28 days</span></div>
-      <div class="stat"><strong>26,000</strong><span>followers across Buffalo Besties socials</span></div>
-      <div class="stat"><strong>2 a month</strong><span>official meetups, 10 to 40 people each</span></div>
-    </div>
-  </section>
-
-  <section class="band" id="how">
-    <div class="band-head"><div class="kicker">How it works</div><h2>A club, not a feed.</h2><p>Three steps from application to the first coffee.</p></div>
-    <div class="steps">
-      <div class="step"><div class="num">01</div><h3>Apply</h3><p>Tell us where you live in Western New York and what you are looking for. Everyone applies from scratch, including women already in the Facebook group. A community team member reads every application.</p></div>
-      <div class="step"><div class="num">02</div><h3>Meet the group</h3><p>Approved Besties get the community feed, the member directory, and every official meetup. Until approval, an applicant sees nothing inside the private community.</p></div>
-      <div class="step"><div class="num">03</div><h3>Show up</h3><p>Reserve a $5 seat at each capped meetup so the guest list stays honest. The deposit starts February 2027. Add Perfect Match when you want a shorter list of people who fit.</p></div>
-    </div>
-  </section>
-
-  <section class="band" id="meetups">
-    <div class="band-head"><div class="kicker">Official meetups</div><h2>Small, capped, and easy to walk into.</h2><p>About two official meetups a month, 10 to 40 people each. Coffee, book clubs, walks, and more across Buffalo and the surrounding towns. Only about half of old RSVPs showed up, so capped events take a $5 reservation deposit starting February 2027.</p></div>
-    <div class="events">${events}</div>
-    <div class="event-note">
-      <span>About 50% of old RSVPs showed up. The $5 reservation deposit starts February 2027 for capped events.</span>
-      <span>Card fees are absorbed by Buffalo Besties, so a seat stays $5 for members.</span>
-      <span>Full refund if the club cancels. A member cancel or no-show keeps the deposit unless the club approves otherwise or the law requires a refund.</span>
-      <span>When a seat frees up it is held for the next person on the waitlist for 2 hours.</span>
-    </div>
-  </section>
-
-  <section class="band" id="match">
-    <div class="split">
-      <div class="prose">
-        <div class="kicker">The Perfect Match</div>
-        <h2>Friendship compatibility, without the guessing.</h2>
-        <p>A 35-question questionnaire, scored on 100 points, with the scoring details kept internal. Beta opens about 60 days after launch, once the core community is running reliably.</p>
-        <ul class="checks">
-          <li>${svg('check',18)}Dealbreakers are honored, not averaged away</li>
-          <li>${svg('check',18)}You choose how much each answer matters to you. Default point values stay hidden</li>
-          <li>${svg('check',18)}First 100 beta members free for life. The next 100 pay $0.99 a month, locked in</li>
-          <li>${svg('check',18)}Charging starts only when there is a large enough pool of compatible members</li>
-        </ul>
-        <a class="btn primary" href="#/checkout?type=match">Reserve a beta spot</a>
-      </div>
-      <div class="panel">
-        <div class="tight">Your free preview (sample)</div>
-        <div class="bandrows">
-          <div class="bandrow hi"><span>90 to 100</span><div class="bar"><i style="width:86%"></i></div><span>You</span></div>
-          <div class="bandrow"><span>75 to 89</span><div class="bar"><i style="width:64%"></i></div><span>2</span></div>
-          <div class="bandrow"><span>60 to 74</span><div class="bar"><i style="width:42%"></i></div><span>6</span></div>
-          <div class="bandrow"><span>Under 60</span><div class="bar"><i style="width:22%"></i></div><span>9</span></div>
+    </header>
+    <main class="wv-shell">
+      <section class="wv-hero">
+        <div>
+          <h1>Find your people.</h1>
+          <p>A little corner of Buffalo to make real friendships, try new things and show up for each other.</p>
+          <div class="wv-cta">
+            <a class="btn primary" href="#/apply">Apply to join</a>
+            <a class="btn secondary" href="#/login">Log in</a>
+          </div>
         </div>
-        <div class="anon-note">${svg('info',16)}An example preview. Members see their own band and the ranked list. Default point values and scoring math stay internal.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="pricing">
-    <div class="band-head"><div class="kicker">Pricing</div><h2>Free to belong. Two ways to pay.</h2><p>Sample numbers from the plan. Members never pay for community access.</p></div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Meetups</h3>
-        <div class="price">$5 <span>per seat</span></div>
-        <div class="note">Reservation deposit on capped events, starting February 2027</div>
-        <ul>
-          <li>${svg('check',18)}Any official Buffalo Besties meetup</li>
-          <li>${svg('check',18)}Your seat is held as soon as the deposit clears</li>
-          <li>${svg('check',18)}Reminders by email at one week, 24 hours, and 2 hours before. Texts are optional</li>
-          <li>${svg('check',18)}Waitlist opens automatically when the meetup is full</li>
-          <li>${svg('check',18)}Card fees absorbed by the club</li>
-        </ul>
-        <a class="btn secondary wide" href="#/checkout?type=deposit">Reserve a seat · $5</a>
-      </div>
-      <div class="plan focus">
-        <h3>Perfect Match</h3>
-        <div class="price">Free <span>first 100 beta members, for life</span></div>
-        <div class="note">Then $0.99 a month for the next 100 members, locked in. Beta opens about 60 days after launch</div>
-        <ul>
-          <li>${svg('check',18)}35-question profile, 100-point score, scoring details kept internal</li>
-          <li>${svg('check',18)}You set how much each answer matters. Dealbreakers are always honored</li>
-          <li>${svg('check',18)}Ranked matches from members who also finished the questionnaire</li>
-          <li>${svg('check',18)}Cancel any time. Community access stays free</li>
-        </ul>
-        <a class="btn primary wide" href="#/checkout?type=match">Reserve a beta spot</a>
-      </div>
-    </div>
-    <p class="fineprint">Card processing is 2.9% plus 30 cents per charge, plus 0.7% for Stripe Billing on subscriptions. Buffalo Besties absorbs the fee, so a $5 seat stays $5 for members. On a $0.99 subscription the fee takes about 34%, which is part of why pricing after the first 200 beta spots is still open.</p>
-  </section>
-
-  <section class="band" id="owned">
-    <div class="split">
-      <div class="prose">
-        <div class="kicker">Why build it</div>
-        <h2>Owned, not rented.</h2>
-        <p>Buffalo Besties is an established local community and media brand moving onto a platform it controls. The point is not to trade one subscription for another.</p>
-        <ul class="checks">
-          <li>${svg('check',18)}The club owns the code, hosting, database, domain, and business accounts</li>
-          <li>${svg('check',18)}Member data can be exported in full, any time</li>
-          <li>${svg('check',18)}Web first. Native iPhone and Android apps can come later without anyone re-creating an account or losing data</li>
-          <li>${svg('check',18)}Backups, recovery, and an emergency plan are part of the build</li>
-          <li>${svg('check',18)}No advertiser ever gets access to private member information</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <div class="tight">Set up before launch</div>
-        <ul class="checks" style="margin:14px 0 0">
-          <li>${svg('check',18)}New York legal review of membership eligibility and policies</li>
-          <li>${svg('check',18)}LLC, business accounts, and event insurance</li>
-          <li>${svg('check',18)}Domain, hosting, email, and database in the club name</li>
-          <li>${svg('check',18)}Backup and recovery plan, with an emergency contact</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="more">
-    <div class="band-head"><div class="kicker">What comes next</div><h2>More than a feed.</h2><p>The brand already runs on content, local offers, and sponsorships. These are later phases, after the core community works.</p></div>
-    <div class="steps">
-      <div class="step"><div class="num">01</div><h3>Discover Buffalo</h3><p>Weekend event guides, seasonal bucket lists, Buffalo Hot Takes, restaurant and coffee shop guides, discussion prompts, and support-local-business features.</p></div>
-      <div class="step"><div class="num">02</div><h3>Exclusive offers</h3><p>Discounts from restaurants, coffee shops, boutiques, and beauty, wellness and fitness businesses, plus sponsored placements and affiliate picks.</p></div>
-      <div class="step"><div class="num">03</div><h3>For local businesses</h3><p>Sponsored posts, featured weekend events, local business spotlights, sponsored reels, and custom campaigns. Advertisers never see private member information.</p></div>
-    </div>
-  </section>
-
-  <section class="band" id="faq">
-    <div class="band-head"><div class="kicker">Questions</div><h2>Before you apply</h2></div>
-    <div class="faq">
-      <details><summary>Who can join?</summary><p>Women in Buffalo and Western New York. Everyone applies from scratch, including women already in the Facebook group. Until an application is approved, an applicant sees nothing inside the private community.</p></details>
-      <details><summary>What happens to the Facebook group?</summary><p>It stays as the recruitment channel. Buffalo Besties keeps approving Facebook members but stops approving member-generated posts once the app is live. Community posts, friendship applications, and official events move into the app.</p></details>
-      <details><summary>Is the women-only rule final?</summary><p>Buffalo Besties will follow legal advice on membership eligibility and will change restrictions if a New York attorney says it should. Legal review, business formation, and event insurance come before launch.</p></details>
-      <details><summary>What happens to my $5 if I cancel?</summary><p>The $5 reservation deposit starts February 2027 for capped events. It is non-refundable if you cancel or do not show up, unless Buffalo Besties approves otherwise or the law requires a refund. If the club cancels, you get the full $5 back. Card fees are absorbed by the club.</p></details>
-      <details><summary>Do I need an app store app?</summary><p>No. The website works on a phone. It is built so iPhone and Android apps can come later without anyone re-creating an account or losing data.</p></details>
-      <details><summary>Is this the real app?</summary><p>No. This is the review prototype. Members, events, and prices are sample data. No accounts, payments, or emails are connected.</p></details>
-    </div>
-  </section>
-
-  <footer><div class="wrap" style="padding:0"><div class="foot">
-    <div><div class="wordmark">Buffalo <i>Besties.</i></div><div class="tag">MEET. CONNECT. BELONG.</div></div>
-    <p>Prototype 1.2, December 26, 2026. Sample members, events, and prices are fictional. No real accounts, payments, or email are connected.</p>
-    <div class="foot-links"><a href="#/notes">Build notes</a><a href="#/inbox">Support inbox demo</a><a href="#/app">Community app</a></div>
-  </div></div></footer>`;
+      </section>
+      <section class="wv-grid" aria-label="What you get inside">${cards}</section>
+      <footer class="wv-foot">
+        <p>This publicly shareable prototype uses fictional member and event information.</p>
+        <div class="wv-links">
+          <button class="link" type="button" data-policies="1">Read draft community policies</button>
+          <a href="#/notes">Build notes</a>
+          <a href="#/app">Community app</a>
+        </div>
+      </footer>
+    </main>
+  </div>`;
 }
 
 function applyView(){
@@ -788,14 +662,13 @@ function notesView(){
   +   '</div>'
   +   '<div class="note-grid">'
   +     '<section class="notecard">'
-  +       '<h2>Wired in from her answers</h2><div class="src">Changed after her December 25 reply, carried into 1.2</div>'
+  +       '<h2>From her December 25 answers</h2><div class="src">Carried into 1.2 and used in the build plan</div>'
   +       '<ul>'
-  +         '<li>'+svg('check',17)+'<span>Real numbers on the landing page: 9,492 in the Facebook group, 525 requests in 28 days, about 26,000 followers across socials</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Community size: 9,492 in the Facebook group, 525 requests in 28 days, about 26,000 followers across socials. Quoted in the build plan, kept off the public welcome page</span></li>'
   +         '<li>'+svg('check',17)+'<span>Meetup truth: 2 a month, 10 to 40 people, about 50% RSVP attendance, $5 deposits starting February 2027</span></li>'
   +         '<li>'+svg('check',17)+'<span>Facebook stays the recruitment channel. Everyone applies from scratch and pending applicants see nothing private</span></li>'
   +         '<li>'+svg('check',17)+'<span>Perfect Match tiers: first 100 free for life, next 100 at $0.99 a month locked, beta about 60 days after launch</span></li>'
   +         '<li>'+svg('check',17)+'<span>Card fees absorbed by the club. Phone required for event registration, SMS reminders optional</span></li>'
-  +         '<li>'+svg('check',17)+'<span>New Owned, not rented and More than a feed sections: Discover Buffalo, exclusive offers, local sponsorships</span></li>'
   +         '<li>'+svg('check',17)+'<span>Moderation asks recorded for the build: custom application questions, private mod notes, incident reports, banned member block</span></li>'
   +       '</ul>'
   +     '</section>'
@@ -809,13 +682,14 @@ function notesView(){
   +         '<li>'+svg('check',17)+'<span>Add to calendar on events: Google Calendar link plus an Apple Calendar .ics download</span></li>'
   +         '<li>'+svg('check',17)+'<span>Event co-hosts managed by the founder, shown on the event host line</span></li>'
   +         '<li>'+svg('check',17)+'<span>Admin can edit membership application questions, keep private member notes, and flag an account for review</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Brand logo, portraits, and local photos now in the app: <code>app.js</code> (97,357 bytes), <code>styles.css</code> (30,595), <code>policies.js</code> (26,729), <code>questions.js</code> (7,868)</span></li>'
+  +       '<li>'+svg('check',17)+'<span>The public entrance is now the V5 welcome page: Find your people, Apply to join, Log in, and the four benefit summaries. Her Dec 26 log asked us to drop the long marketing landing page</span></li>'
+  +       '<li>'+svg('check',17)+'<span>Removed from the public page per her Dec 26 note: the statistics grid, event and deposit explainers, sample event cards, sample compatibility results, and the pricing and FAQ blocks</span></li>'
   +       '</ul>'
   +     '</section>'
   +     '<section class="notecard">'
   +       '<h2>From the TalkToTV web app</h2><div class="src">Same patterns, new brand and copy</div>'
   +       '<ul>'
-  +         '<li>'+svg('check',17)+'<span>Landing page architecture: quiet nav, headline, price cards, login link, legal footer</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Public page architecture: quiet header, headline, benefit cards, login link, policy links</span></li>'
   +         '<li>'+svg('check',17)+'<span>Login form: email, password, forgot password</span></li>'
   +         '<li>'+svg('check',17)+'<span>Stripe checkout shell: payment form, order summary, success receipt</span></li>'
   +         '<li>'+svg('check',17)+'<span>Confirmation email card on the apply screen (Postmark pattern)</span></li>'
@@ -850,7 +724,7 @@ function notesView(){
 
 function startView(){
   var stops = [
-    {n:'01', h:'Landing page', tag:'New', t:'The public page: real numbers from your community, how joining works, the meetup plan, pricing, and the FAQ from your answers.', l:'Open the landing', href:'#/'},
+    {n:'01', h:'Welcome page', tag:'New', t:'The public entrance, matching your V5 design: Find your people, four benefit summaries, Apply to join, and Log in. No stats grid and no sales pitch.', l:'Open the welcome page', href:'#/'},
     {n:'02', h:'Apply, then log in', tag:'New', t:'The application form and the confirmation email a new applicant would get, plus the login screen. Everyone applies from scratch.', l:'Open the application', href:'#/apply'},
     {n:'03', h:'Checkout', tag:'New', t:'$5 seat deposit with phone number and optional SMS reminders, and the $0.99 Perfect Match beta tier. Tap Use test card. Nothing is charged.', l:'Open the $5 checkout', href:'#/checkout?type=deposit'},
     {n:'04', h:'The member app', tag:'Updated Dec 26', t:'Your Dec 26 community app in full: Discover Buffalo, Bestie businesses, friend applications, calendar buttons, co-hosts. Use the role menu inside it to switch roles.', l:'Open your Dec 26 app', href:'#/app'},
@@ -875,13 +749,13 @@ function startView(){
   +     '<div class="band-head" style="max-width:none"><div class="kicker">What is new</div><h2>Since your V3 file</h2></div>'
   +     '<ul class="checks" style="margin-top:14px">'
   +       '<li>'+svg('check',18)+'Your Dec 26 community app update is now the app in stop 04, copied in full: Discover Buffalo with Bestie-owned businesses, friend applications, Add to calendar, and event co-hosts</li>'
-  +       '<li>'+svg('check',18)+'Public landing page with real numbers: 9,492 in the Facebook group, 525 requests in the last 28 days, about 26,000 followers across socials</li>'
+  +       '<li>'+svg('check',18)+'Welcome page rebuilt to your V5 design: Find your people, the four benefits, Apply to join, Log in. The long marketing page is gone, per your Dec 26 update log</li>'
   +       '<li>'+svg('check',18)+'Application form, confirmation email preview, and login screen</li>'
   +       '<li>'+svg('check',18)+'$5 seat deposit checkout with phone and optional SMS reminders, starting February 2027</li>'
   +       '<li>'+svg('check',18)+'Perfect Match beta tiers: first 100 free for life, next 100 at $0.99 a month</li>'
   +       '<li>'+svg('check',18)+'Support inbox with an incident report thread and a private moderator note</li>'
-  +       '<li>'+svg('check',18)+'Owned, not rented section, and More than a feed: Discover Buffalo, exclusive offers, local sponsorships</li>'
-  +       '<li>'+svg('check',18)+'FAQ rewritten from your answers: who can join, the Facebook group, the women-only rule, the $5, app store question</li>'
+  +       '<li>'+svg('check',18)+'Discover Buffalo and Bestie-owned businesses: now built into your Dec 26 app, and named in the four welcome page benefits</li>'
+  +       '<li>'+svg('check',18)+'Your Dec 26 product update log is applied where it touches the prototype: welcome page swapped, logo in place, four benefit summaries, no demo role switch on the public page</li>'
   +     '</ul>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
