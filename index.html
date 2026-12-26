@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 1.2</title>
+<title>Buffalo Besties · Prototype 1.3</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -364,7 +364,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 1.2 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 1.3 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -483,7 +483,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 1.2, December 26. New in this build: this welcome page is now the entrance, matching Sierra's V5 design, and her Dec 26 community app is in the app tab.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 1.3, December 26. New in this build: Sierra's Dec 26 replies are wired in. Discover Buffalo appears in Version 1 as a Coming Soon section, Perfect Match pricing is set after the first 100 beta testers, and she handles the attorney, domain and business setup.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -569,10 +569,10 @@ function loginView(){
 function checkoutData(query){
   if(query.type === 'match'){
     return {
-      kind:'match', title:'Perfect Match beta', sub:'Members 101 to 200 · price locked at $0.99',
-      price:0.99, label:'$0.99 / month', button:'Reserve a beta spot',
-      lines:[['Perfect Match beta, monthly','$0.99'],['Stripe fee (2.9% + 30¢ + 0.7% Billing)','−$0.34'],['Club receives','$0.65']],
-      policy:'The first 100 beta members are free for life. This reserves one of the next 100 spots at $0.99 a month, locked in. Beta opens about 60 days after launch. Cancel any time and keep community access.'
+      kind:'match', title:'Perfect Match beta', sub:'First 100 beta testers · free',
+      price:0, label:'Free beta spot', button:'Reserve a free beta spot',
+      lines:[['Perfect Match beta, first 100 testers','Free'],['Charge today','$0.00'],['Pricing after the first 100','Decided from their feedback']],
+      policy:'The first 100 beta testers join free. Pricing and the next beta step are decided after their feedback. Beta opens about 60 days after launch. This demo reserves a spot and charges nothing.'
     };
   }
   var ev = EVENTS.filter(function(x){ return x.id === query.event; })[0] || EVENTS[0];
@@ -651,8 +651,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 1.2</h1>'
-  +     '<p class="lede">Sierra\'s Dec 26 community app update, wrapped in the reusable shell from the TalkToTV web app, and wired with her answers from December 25 at 4:22 PM ET. Static only: no server, no database, no payments, no email.</p>'
+  +     '<h1>What is in prototype 1.3</h1>'
+  +     '<p class="lede">Sierra\'s Dec 26 community app update, wrapped in the reusable shell from the TalkToTV web app, and wired with her answers from December 25 and her Dec 26 4:39 PM reply. Static only: no server, no database, no payments, no email.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -662,12 +662,20 @@ function notesView(){
   +   '</div>'
   +   '<div class="note-grid">'
   +     '<section class="notecard">'
-  +       '<h2>From her December 25 answers</h2><div class="src">Carried into 1.2 and used in the build plan</div>'
+  +       '<h2>From her December 26 reply</h2><div class="src">Dec 26, 4:39 PM ET, wired into 1.3</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Discover Buffalo is included in Version 1 as a Coming Soon section. Its features and the Bestie-owned business listings are built later</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Perfect Match pricing and the next beta testing phase are decided after feedback from the first 100 beta testers</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Sierra handles the attorney, domain, and business setup herself</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>From her December 25 answers</h2><div class="src">Carried into 1.3 and used in the build plan</div>'
   +       '<ul>'
   +         '<li>'+svg('check',17)+'<span>Community size: 9,492 in the Facebook group, 525 requests in 28 days, about 26,000 followers across socials. Quoted in the build plan, kept off the public welcome page</span></li>'
   +         '<li>'+svg('check',17)+'<span>Meetup truth: 2 a month, 10 to 40 people, about 50% RSVP attendance, $5 deposits starting February 2027</span></li>'
   +         '<li>'+svg('check',17)+'<span>Facebook stays the recruitment channel. Everyone applies from scratch and pending applicants see nothing private</span></li>'
-  +         '<li>'+svg('check',17)+'<span>Perfect Match tiers: first 100 free for life, next 100 at $0.99 a month locked, beta about 60 days after launch</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Perfect Match beta about 60 days after launch. First 100 beta testers, then pricing set from their feedback (updated by her Dec 26 reply)</span></li>'
   +         '<li>'+svg('check',17)+'<span>Card fees absorbed by the club. Phone required for event registration, SMS reminders optional</span></li>'
   +         '<li>'+svg('check',17)+'<span>Moderation asks recorded for the build: custom application questions, private mod notes, incident reports, banned member block</span></li>'
   +       '</ul>'
@@ -675,7 +683,7 @@ function notesView(){
   +     '<section class="notecard">'
   +       '<h2>From Sierra\'s Dec 26 update</h2><div class="src">Copied byte for byte from her December 26 email</div>'
   +       '<ul>'
-  +         '<li>'+svg('check',17)+'<span>Discover Buffalo page with four tabs: Guides, Recommendations, Exclusive deals, Bestie-owned businesses</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Discover Buffalo page with four tabs: Guides, Recommendations, Exclusive deals, Bestie-owned businesses. In Version 1 this appears as a Coming Soon section, per her Dec 26 reply</span></li>'
   +         '<li>'+svg('check',17)+'<span>Bestie-owned business listings: member submission, moderator approval, business page with an optional deal, and admin editing</span></li>'
   +         '<li>'+svg('check',17)+'<span>Discover admin for articles and offers, with Draft, Scheduled, and Published states</span></li>'
   +         '<li>'+svg('check',17)+'<span>Friend applications: send, withdraw, and accept or decline incoming requests</span></li>'
@@ -711,14 +719,14 @@ function notesView(){
   +   '<section class="notecard">'
   +     '<h2>Where the build goes next</h2><div class="src">From her answers on priorities, timeline, and ownership</div>'
   +     '<ul>'
-  +       '<li>'+svg('check',17)+'<span>Before launch: New York legal review, LLC and business accounts, event insurance, domain and hosting in the club name</span></li>'
-  +       '<li>'+svg('check',17)+'<span>First release: registration, approval, profiles; feed, friendship applications, announcements; events, RSVPs, $5 payments, waitlists; moderation, reporting, safety; phone and optional SMS</span></li>'
-  +       '<li>'+svg('check',17)+'<span>Perfect Match beta, after the core community is running: first 100 members free for life, next 100 at $0.99 a month, then pricing set from feedback</span></li>'
-  +       '<li>'+svg('check',17)+'<span>After that: Discover Buffalo content, exclusive offers, and local sponsorships, with no advertiser access to private member data</span></li>'
+  +       '<li>'+svg('check',17)+'<span>Before launch: Sierra handles the attorney, domain, and business setup. We set up hosting, email sender, database, and code account in the club name. Event insurance and any remaining legal review to confirm together</span></li>'
+  +       '<li>'+svg('check',17)+'<span>First release: registration, approval, profiles; feed, friendship applications, announcements; events, RSVPs, $5 payments, waitlists; moderation, reporting, safety; phone and optional SMS; a Discover Buffalo Coming Soon section</span></li>'
+  +       '<li>'+svg('check',17)+'<span>Perfect Match beta, after the core community is running: first 100 beta testers, then pricing and the next beta phase set from their feedback</span></li>'
+  +       '<li>'+svg('check',17)+'<span>After that: the full Discover Buffalo features, Bestie-owned business listings, exclusive offers, and local sponsorships, with no advertiser access to private member data</span></li>'
   +       '<li>'+svg('check',17)+'<span>90-day goals she set: 1,000 approved members, every official event run in the app, revenue above operating cost</span></li>'
   +     '</ul>'
   +   '</section>'
-  +   '<p class="fineprint">Next step: a written build plan with the Phase 1 scope, cost estimate, and the three questions still open for an attorney and an accountant.</p>'
+  +   '<p class="fineprint">Next step: a written Version 1 scope and planning cost range, now that her Dec 26 answers are wired in.</p>'
   + '</div>';
 }
 
@@ -726,7 +734,7 @@ function startView(){
   var stops = [
     {n:'01', h:'Welcome page', tag:'New', t:'The public entrance, matching your V5 design: Find your people, four benefit summaries, Apply to join, and Log in. No stats grid and no sales pitch.', l:'Open the welcome page', href:'#/'},
     {n:'02', h:'Apply, then log in', tag:'New', t:'The application form and the confirmation email a new applicant would get, plus the login screen. Everyone applies from scratch.', l:'Open the application', href:'#/apply'},
-    {n:'03', h:'Checkout', tag:'New', t:'$5 seat deposit with phone number and optional SMS reminders, and the $0.99 Perfect Match beta tier. Tap Use test card. Nothing is charged.', l:'Open the $5 checkout', href:'#/checkout?type=deposit'},
+    {n:'03', h:'Checkout', tag:'Updated', t:'$5 seat deposit with phone number and optional SMS reminders, and a free spot with the first 100 Perfect Match beta testers. Tap Use test card. Nothing is charged.', l:'Open the $5 checkout', href:'#/checkout?type=deposit'},
     {n:'04', h:'The member app', tag:'Updated Dec 26', t:'Your Dec 26 community app in full: Discover Buffalo, Bestie businesses, friend applications, calendar buttons, co-hosts. Use the role menu inside it to switch roles.', l:'Open your Dec 26 app', href:'#/app'},
     {n:'05', h:'Support inbox', tag:'New', t:'Four sample support threads, including an incident report and a private moderator note.', l:'Open the inbox demo', href:'#/inbox'}
   ];
@@ -740,7 +748,7 @@ function startView(){
   + '<div class="page wide">'
   +   '<a class="back" href="#/">'+svg('back',16)+'Back to the landing page</a>'
   +   '<h1>Start here</h1>'
-  +   '<p class="lede">Prototype 1.2, December 26. One link holds every piece of the club so far, plus the next steps, and now carries your Dec 26 community app update. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>'
+  +   '<p class="lede">Prototype 1.3, December 26. One link holds every piece of the club so far, plus the next steps. Your Dec 26 replies are wired in. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>'
   +   '<section id="stops" style="margin-top:36px">'
   +     '<h2 class="band-head" style="display:block">Five stops</h2>'
   +     '<div class="stoplist">' + list + '</div>'
@@ -748,33 +756,36 @@ function startView(){
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">What is new</div><h2>Since your V3 file</h2></div>'
   +     '<ul class="checks" style="margin-top:14px">'
+  +       '<li>'+svg('check',18)+'Your Dec 26 reply is wired in: Discover Buffalo appears in Version 1 as a Coming Soon section, with its features and Bestie-owned listings built later</li>'
+  +       '<li>'+svg('check',18)+'Perfect Match: the first 100 beta testers join free. Pricing and the next beta phase are decided from their feedback</li>'
+  +       '<li>'+svg('check',18)+'You handle the attorney, domain, and business setup yourself, so those come off my list</li>'
   +       '<li>'+svg('check',18)+'Your Dec 26 community app update is now the app in stop 04, copied in full: Discover Buffalo with Bestie-owned businesses, friend applications, Add to calendar, and event co-hosts</li>'
   +       '<li>'+svg('check',18)+'Welcome page rebuilt to your V5 design: Find your people, the four benefits, Apply to join, Log in. The long marketing page is gone, per your Dec 26 update log</li>'
   +       '<li>'+svg('check',18)+'Application form, confirmation email preview, and login screen</li>'
   +       '<li>'+svg('check',18)+'$5 seat deposit checkout with phone and optional SMS reminders, starting February 2027</li>'
-  +       '<li>'+svg('check',18)+'Perfect Match beta tiers: first 100 free for life, next 100 at $0.99 a month</li>'
+  +       '<li>'+svg('check',18)+'Perfect Match beta: first 100 testers free, then pricing and the next beta phase set from their feedback</li>'
   +       '<li>'+svg('check',18)+'Support inbox with an incident report thread and a private moderator note</li>'
-  +       '<li>'+svg('check',18)+'Discover Buffalo and Bestie-owned businesses: now built into your Dec 26 app, and named in the four welcome page benefits</li>'
+  +       '<li>'+svg('check',18)+'Discover Buffalo: a Coming Soon section in Version 1, named in the four welcome page benefits, and built out in your Dec 26 app</li>'
   +       '<li>'+svg('check',18)+'Your Dec 26 product update log is applied where it touches the prototype: welcome page swapped, logo in place, four benefit summaries, no demo role switch on the public page</li>'
   +     '</ul>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Nothing here is overwhelming on purpose.</p></div>'
   +     '<div class="steps">'
-  +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>New York legal review of membership eligibility and policies. LLC, business accounts, event insurance. Domain, hosting, email, and database in the club name. A short list of decisions.</p></div>'
-  +       '<div class="step"><div class="num">02</div><h3>Version 1</h3><p>Sign up, apply, approve, profile. Feed, friendship requests, announcements. Events, RSVPs, $5 payments, waitlists. Moderation, reporting, safety. Phone and optional SMS. Web only, works on a phone, built so native apps can come later.</p></div>'
-  +       '<div class="step"><div class="num">03</div><h3>Perfect Match and after</h3><p>Perfect Match beta for the first 200 members. Then Discover Buffalo content, offers, and sponsorships. Goal at 90 days: 1,000 approved members, every official event in the app, revenue above costs.</p></div>'
+  +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>You handle the attorney, domain, and business setup. I set up hosting, email sender, database, and code account in the club name and send you invites to approve.</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>Version 1</h3><p>Sign up, apply, approve, profile. Feed, friendship requests, announcements. Events, RSVPs, $5 payments, waitlists. Moderation, reporting, safety. Phone and optional SMS. A Discover Buffalo Coming Soon section. Web only, works on a phone, built so native apps can come later.</p></div>'
+  +       '<div class="step"><div class="num">03</div><h3>Perfect Match and after</h3><p>Perfect Match beta for the first 100 beta testers, then pricing and the next beta phase decided from their feedback. Then the full Discover Buffalo features, Bestie-owned business listings, offers, and sponsorships. Goal at 90 days: 1,000 approved members, every official event in the app, revenue above costs.</p></div>'
   +     '</div>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">Accounts</div><h2>Three accounts to open, the rest I set up</h2><p>All in the club name. Nothing to install. You own every login.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the sign-up list ' + svg('arrow',16) + '</a></p></div>'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Accounts</div><h2>Two accounts to open, the rest I set up</h2><p>All in the club name. Nothing to install. You own every login. You are handling the attorney, domain, and business setup yourself.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the sign-up list ' + svg('arrow',16) + '</a></p></div>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">Three small asks</div><h2>What I need from you to write the build plan</h2></div>'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Your answers</div><h2>Answered on December 26, wired in</h2></div>'
   +     '<ol class="checks" style="margin-top:14px;list-style:none;padding:0">'
-  +       '<li>'+svg('check',18)+'Confirm the beta numbers on the pricing card: first 100 beta members free for life, next 100 at $0.99 a month</li>'
-  +       '<li>'+svg('check',18)+'Pick a domain name for the club, or say you want help choosing one</li>'
-  +       '<li>'+svg('check',18)+'Tell me whether to line up a New York attorney, or if you already have someone in mind</li>'
+  +       '<li>'+svg('check',18)+'Discover Buffalo: a Coming Soon section in Version 1, with the features and Bestie-owned listings built later</li>'
+  +       '<li>'+svg('check',18)+'Perfect Match: first 100 beta testers, then pricing and the next beta phase decided from their feedback</li>'
+  +       '<li>'+svg('check',18)+'Attorney, domain, and business setup: you handle these yourself</li>'
   +     '</ol>'
   +   '</section>'
   +   '<p class="fineprint">No sign-in needed anywhere. Every member, event, and price is sample data.</p>'
@@ -786,14 +797,21 @@ function accountsView(){
   + '<div class="page wide">'
   +   '<a class="back" href="#/start">'+svg('back',16)+'Back to Start here</a>'
   +   '<h1>What to sign up for</h1>'
-  +   '<p class="lede">The short list. Three accounts are yours to open. The rest I set up and send you a quick invite to approve. Everything lands in the club name and you own every login. Nothing to install, and I can walk through any of it with you on a call.</p>'
+  +   '<p class="lede">The short list. Two accounts are yours to open. You are handling the attorney, domain, and business setup yourself. The rest I set up and send you a quick invite to approve. Everything lands in the club name and you own every login. Nothing to install, and I can walk through any of it with you on a call.</p>'
   +   '<div class="note-grid" style="margin-top:24px">'
   +     '<section class="notecard">'
-  +       '<h2>You create these three</h2><div class="src">About 30 minutes total, in one sitting</div>'
+  +       '<h2>You create these two</h2><div class="src">About 10 minutes, in one sitting</div>'
   +       '<ul>'
   +         '<li>'+svg('check',17)+'<span><strong>Club email.</strong> A free Gmail address for Buffalo Besties, or a hello@ address once the domain is picked. Use it for every other account. Free.</span></li>'
-  +         '<li>'+svg('check',17)+'<span><strong>Domain name.</strong> One purchase, for example buffalobesties.com. Around $10 to $25 a year. Tell me the name, I will check if it is free.</span></li>'
-  +         '<li>'+svg('check',17)+'<span><strong>Payment account.</strong> The account that will take the $5 seat deposits and the $0.99 Perfect Match tier. Free to open. It only takes a small fee when someone pays, 2.9% plus 30 cents. You connect your bank and keep the login.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Payment account.</strong> The account that will take the $5 seat deposits and any paid tier later. Free to open. It only takes a small fee when someone pays, 2.9% plus 30 cents. You connect your bank and keep the login.</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>You handle yourself</h2><div class="src">Per your Dec 26 reply: attorney, domain, and business setup</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span><strong>Attorney.</strong> New York review of membership eligibility, the deposit and refund policy, privacy, and terms.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Domain name.</strong> The club address, around $10 to $25 a year. Tell me the name once it is yours and I will connect it.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Business setup.</strong> Formation and the business bank account, whatever your attorney or accountant recommends.</span></li>'
   +       '</ul>'
   +     '</section>'
   +     '<section class="notecard">'
@@ -816,11 +834,11 @@ function accountsView(){
   +     '<section class="notecard">'
   +       '<h2>Where each piece lives</h2><div class="src">In plain words, with the companies in mind</div>'
   +       '<ul>'
-  +         '<li>'+svg('info',17)+'<span><strong>Domain:</strong> Namecheap, GoDaddy, or Porkbun. Where you buy the address. You already know this one.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Domain:</strong> Namecheap, GoDaddy, or Porkbun. Where the address is bought. You are handling this one.</span></li>'
   +         '<li>'+svg('info',17)+'<span><strong>Railway:</strong> the landlord of the small computer that runs the site, so it stays online day and night. About $5 a month. Others: Render, Fly.io, Heroku.</span></li>'
   +         '<li>'+svg('info',17)+'<span><strong>Supabase:</strong> the filing cabinet. Holds member profiles, posts, RSVPs, and handles sign in. Free while small, about $25 a month when busy. Others: Firebase, Neon.</span></li>'
   +         '<li>'+svg('info',17)+'<span><strong>Postmark:</strong> the mailroom. Sends confirmations and reminders so they land in inboxes, not spam. Free to 100 emails a month, $15 a month after. Others: Mailgun, SendGrid.</span></li>'
-  +         '<li>'+svg('info',17)+'<span><strong>Stripe:</strong> the cash register for seat deposits and the $0.99 plan. Free to open, 2.9% plus 30 cents per payment.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Stripe:</strong> the cash register for seat deposits and any later paid plan. Free to open, 2.9% plus 30 cents per payment.</span></li>'
   +         '<li>'+svg('info',17)+'<span><strong>GitHub:</strong> where the app code is kept safe. Free. Others: GitLab, Bitbucket.</span></li>'
   +         '<li>'+svg('info',17)+'<span><strong>Nothing to sign up for right now</strong> unless you want to. This can all be worked on as you decide the path.</span></li>'
   +       '</ul>'
@@ -829,14 +847,14 @@ function accountsView(){
 +     '<section class="notecard">'
   +       '<h2>What it costs at the start</h2><div class="src">Planning numbers</div>'
   +       '<ul>'
-  +         '<li>'+svg('info',17)+'<span>Domain: about $10 to $25 a year</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Domain: about $10 to $25 a year (you are handling this one)</span></li>'
   +         '<li>'+svg('info',17)+'<span>Email, payment, and hosting at club size: free or a few dollars a month</span></li>'
   +         '<li>'+svg('info',17)+'<span>Payment fees only when a member pays: 2.9% plus 30 cents, absorbed by the club</span></li>'
   +         '<li>'+svg('info',17)+'<span>Anything else: I will always tell you the price before you sign up</span></li>'
   +       '</ul>'
   +     '</section>'
   +   '</div>'
-  +   '<p class="fineprint">Start with the three in the first box when you are ready: club email, domain, payment account. The rest can come as you decide the path. I will always show the price before anything is opened.</p>'
+  +   '<p class="fineprint">Start with the two in the first box when you are ready: club email and payment account. You are handling the attorney, domain, and business setup yourself. I will always show the price before anything is opened.</p>'
   + '</div>';
 }
 
@@ -930,7 +948,7 @@ function handleCheckout(form){
   var isMatch = d.kind === 'match';
   var title = isMatch ? 'Beta spot reserved' : 'Seat reserved';
   var line1 = isMatch
-    ? 'Your spot on the Perfect Match beta list is held, at $0.99 a month locked in. The first 100 beta members are free for life. In production, Stripe Billing would start the subscription when the beta opens, about 60 days after launch.'
+    ? 'Your spot with the first 100 Perfect Match beta testers is held, free. Pricing and the next beta step are decided from their feedback. In production this would save your spot with no charge today.'
     : 'Your seat at '+d.event.name+' is held. In production, Stripe would send a receipt and start the reminder emails: one week, 24 hours, and 2 hours before' + ((fe['sms'] && fe['sms'].checked) ? ', and the text reminders you opted into.' : '.');
   document.getElementById('checkoutSlot').innerHTML = ''
     + '<div class="success">'
