@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 1.9</title>
+<title>Buffalo Besties · Prototype 2.0</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -373,7 +373,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 1.9 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 2.0 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -494,7 +494,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 1.9, December 27. New in this build: your review prototype V16 and the 12 changes in your Post-Prototype V15 update log are wired in. One tap private favorites for free members, the real applicant wait screen, drive time labels on friendship cards, the founder identity switch between the official Buffalo Besties and Sierra, Founder and Mod badges, founder only Manage moderators, moderator matching access only while moderating with the founding beta grant kept separate, staff passkeys, limited moderator access to private member data, member support threads in the Help Center, and Request changes on pending membership and friendship applications.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 2.0, December 27. New in this build: your V17 developer handoff is recorded, all 13 changes plus one reconfirmation and the installable web app answer. Your V17 review prototype has not posted yet, so the app is still your V16 review prototype. The Start page answers your question about the very next step to get it up and running.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -670,8 +670,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 1.9</h1>'
-  +     '<p class="lede">Sierra\'s updated review prototype V16, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, and the 12 changes from her Post-Prototype V15 update log. Static only: no server, no database, no payments, no email.</p>'
+  +     '<h1>What is in prototype 2.0</h1>'
+  +     '<p class="lede">Sierra\'s updated review prototype V16, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, and the 12 changes from her Post-Prototype V15 update log. This build records her V17 developer handoff, 13 changes plus one reconfirmation and the installable web app answer; her V17 review prototype has not posted yet, so the bundled app is still V16. Static only: no server, no database, no payments, no email.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -680,6 +680,26 @@ function notesView(){
   +     '<div class="stat"><strong>41 prompts</strong><span>39 scored categories in The Perfect Bestie</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
+  +     '<section class="notecard">'
+  +         '<h2>From her December 27 5:20 PM handoff (V17 developer handoff)</h2><div class="src">Dec 27, 5:20 PM ET, 13 changes, one reconfirmation, one conditional, recorded in 2.0. App still V16 until her V17 prototype posts</div>'
+  +     '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Change 01, event change deadline: when the organizer changes an actual event arrangement, affected attendees get 48 hours from the notice to choose keep the seat or cancel for a refund, or until the event starts if sooner. The exact deadline shows on the event and the notice. No response keeps the seat, with no automatic release or refund. Free events get the same choice with no payment step. Final policy stays under attorney review</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 02, survey timing: first optional survey right after a tester first sees real results, no pool minimum, and the second after three weeks of use. Questions stay editable for Sierra, both surveys stay optional, and no answer affects lifetime access</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Reconfirmed: the founder switches general member invite links on and off by hand when ready. Nothing activates by date, headcount or survey. Founder-issued private beta invitations continue independently</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 03, staff publish at once: the founder and active moderators publish their own permitted posts and friendship applications immediately with the staff badge. A staff replacement application keeps exactly one live introduction. Ordinary members and former moderators still go through review, and eligibility comes from the current signed-in role</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 04, private beta registration only: the public welcome page stays up but shows Private beta in progress in place of Apply to join. Only founder-issued private registration links can start an application, enforced on the server. Normal log in, verification and manual approval stay. No automatic reward and no automatic opening</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Conditional, installable web app for the beta: Sierra agrees if the developer confirms it fits the planned app. Confirmed: the web app can be installed to the home screen on iPhone and Android with no app store needed for the beta, browser access stays, and a later native app can wrap the same back end. On iPhone a home screen web app needs a recent iOS for notifications, and email stays the reminder channel in Version 1</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 05, payment readiness: checkout, the $5 seat deposit, waitlist and refunds are ready for the beta, tested in the provider test mode first. Sierra chooses when a small group of trusted testers tries real payments. No general beta member is charged for joining</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 06, Test Event labels: every closed-beta event is labeled Test Event on cards, the detail screen, confirmations, reminders and lists, applied automatically. Simulated and real steps are stated clearly, and real events are designated separately later</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 07, founder-paced beta invitations: Sierra invites selected testers privately at her own pace, pauses and resumes any time. No fixed waves, no automatic invitations, and the 100 grant cap stays</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 08, real results right away: the 25 completed questionnaires gate is superseded and removed. A tester sees real results as soon as one other eligible completed questionnaire exists, with a friendly growing-pool message before that. The first survey waits for the first real result. No fabricated matches</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 09, optional beta onboarding checklist: a compact, dismissible checklist for beta testers only, covering profile, friendship application, quiz, real matches, a labeled test event RSVP, and Help Center feedback. Each item links to its existing screen. Never a condition for approval or the lifetime reward</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 10, beta surveys cover the whole app: both surveys ask about the workflows a tester actually tried, with not tested options, and about matching separately. No Facebook preference question. Exact questions are drafted for Sierra to edit before beta</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 11, matching stays stable during the beta: the quiz and scoring design stay fixed while testers learn it. Only verified bug fixes are corrected, recorded with version and date. Scoring changes wait for the founder review</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 12, incident controls and Known Issue notices: the founder can pause enrollment or one broken feature without turning off unrelated safe features, with an audit entry. Known Issue notices show in the affected feature and the Help Center so testers do not file the same bug twice</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Change 13, beta completion targets and founder go or no-go: aiming for at least 75 completed questionnaires, about 30 to 50 survey responses, every major workflow tried, no open critical bugs, and real matching feedback. Planning targets only, never automatic triggers. Sierra alone decides when to open wider</span></li>'
+  +       '</ul>'
+  +       '</section>'
   +     '<section class="notecard">'
   +       '<h2>From her December 27 2:53 PM update (Post-Prototype V15 Update Log)</h2><div class="src">Dec 27, 2:53 PM ET, 12 changes, wired into 1.9 with her V16 review prototype</div>'
   +       '<ul>'
@@ -813,6 +833,7 @@ function notesView(){
   +         '<li>'+svg('info',17)+'<span>No database. Refreshing resets everything</span></li>'
   +         '<li>'+svg('info',17)+'<span>No real charges. The card form never leaves the page</span></li>'
   +         '<li>'+svg('info',17)+'<span>Photos stay in this browser session only. No durable photo store, no push notifications, no moderation records</span></li>'
+  +         '<li>'+svg('info',17)+'<span>The V17 developer handoff is recorded in this build, not yet in the app screens: her V17 review prototype has not posted at her link, so the bundled app is still V16 and the server enforced private beta gate, Test Event labels, staff instant publishing, beta checklist, Known Issue notices and immediate results are specified for the production build</span></li>'
   +         '<li>'+svg('info',17)+'<span>V16 is a review demo: fictional members, fixed sample scores, example driving times, browser session preferences, sample beta survey responses, a session only audit log, a simulated invite switch, simulated refunds, simulated passkeys, a session only identity switch, and session only support threads. It is not a production back end, identity check, payment system, delivery service, or the executable scoring engine</span></li>'
   +         '<li>'+svg('info',17)+'<span>Event matches now use the top three visible matches with no score floor. Shared commonality lines, favorite counts and survey responses are fictional. Refund choices, event change notices and audit records are simulated in the session</span></li>'
   +         '<li>'+svg('info',17)+'<span>Percentages in The Perfect Bestie are illustrative. The production scoring model from her December 26 handoff runs on the protected back end and is not in public client code</span></li>'
@@ -821,29 +842,26 @@ function notesView(){
   +     '</section>'
   +   '</div>'
   +   '<section class="notecard">'
-  +     '<h2>Where the build goes next</h2><div class="src">From her answers and the December 26 and 27 confirmed changes, including the V14 and V15 update logs</div>'
+  +     '<h2>Where the build goes next</h2><div class="src">From her answers, the December 26 and 27 update logs, and her December 27 V17 handoff</div>'
   +     '<ul>'
   +       '<li>'+svg('check',17)+'<span>Before launch: Sierra handles the attorney, domain, and business setup. Two attorney summaries are ready for her on the Attorney summary page: a comprehensive version and a condensed version. We set up hosting, email sender, database, and code account in the club name</span></li>'
-  +       '<li>'+svg('check',17)+'<span>First release: registration with email verification, approval with the Founding Beta Tester checkbox, profiles with a photo gallery and self service edits, verified email change, permanent account deletion; feed, friendship applications in two modes with the collapsed filter bar and replacement posts, staff only links, announcements with staff polls, member invite switch off during the controlled beta; events, RSVPs, $5 payments, waitlists, optional RSVP cutoff, event change refunds, one tap check in, no guests; moderation, reporting, safety, blocking, taking a break, the founder only audit log; a Discover Buffalo Coming Soon section, the Beta Testing Feedback and Moderator concern topics in the Help Center, the founder identity switch, Founder and Mod badges, Manage moderators, passkey staff sign-in, limited moderator data access, member support threads, and Request changes on pending applications and friendship posts</span></li>'
-  +       '<li>'+svg('check',17)+'<span>The Perfect Bestie, after the core community is running: the revised 41 question quiz and scoring model, results opening at 25 completed questionnaires, the full ranked list in batches of 10, the five score bands, shared commonalities, free private favorites for everyone, premium mutual introductions that make friends and open the normal chat with the icebreaker, favorite activation on upgrade, quiz edit refresh of only your own comparisons, age and location tied to the account birthday and ZIP, hiding matches, new match alerts, top three event matches with the full Going list, a complimentary staff lifetime grant, the two optional beta surveys, and founder analytics. Then the first 100 beta testers from the existing members and moderators, invited by private link after a Facebook group call for volunteers, with free lifetime access. A moderator complaint goes only to the founder, in her own confidential Reports section. Then pricing and the next beta phase are set from their feedback</span></li>'
+  +       '<li>'+svg('check',17)+'<span>First release: registration with email verification, approval with the Founding Beta Tester checkbox, profiles with a photo gallery and self service edits, verified email change, permanent account deletion; feed, friendship applications in two modes with the collapsed filter bar and replacement posts, staff only links, announcements with staff polls, member invite switch off during the controlled beta; events, RSVPs, $5 payments, waitlists, optional RSVP cutoff, event change refunds, one tap check in, no guests; moderation, reporting, safety, blocking, taking a break, the founder only audit log; a Discover Buffalo Coming Soon section, the Beta Testing Feedback and Moderator concern topics in the Help Center, the founder identity switch, Founder and Mod badges, Manage moderators, passkey staff sign-in, limited moderator data access, member support threads, Request changes on pending applications and friendship posts, the Private beta in progress welcome page with founder-issued private registration links, Test Event labels on every beta event, immediate publishing for staff posts, the optional beta onboarding checklist, and Known Issue notices</span></li>'
+  +       '<li>'+svg('check',17)+'<span>The Perfect Bestie, after the core community is running: the revised 41 question quiz and scoring model, real results as soon as one other eligible completed questionnaire exists, no minimum pool, the full ranked list in batches of 10, the five score bands, shared commonalities, free private favorites for everyone, premium mutual introductions that make friends and open the normal chat with the icebreaker, favorite activation on upgrade, quiz edit refresh of only your own comparisons, age and location tied to the account birthday and ZIP, hiding matches, new match alerts, top three event matches with the full Going list, a complimentary staff lifetime grant, the two optional beta surveys, and founder analytics. Then the first 100 beta testers from the existing members and moderators, invited by private link after a Facebook group call for volunteers, with free lifetime access. A moderator complaint goes only to the founder, in her own confidential Reports section. Then pricing and the next beta phase are set from their feedback. The quiz and scoring design stay stable during beta except verified fixes, and the beta completion targets are at least 75 questionnaires and 30 to 50 survey responses with Sierra own go or no-go decision</span></li>'
   +       '<li>'+svg('check',17)+'<span>After that: the full Discover Buffalo features, Bestie-owned business listings, exclusive offers, and local sponsorships, with no advertiser access to private member data</span></li>'
   +       '<li>'+svg('check',17)+'<span>90-day goals she set: 1,000 approved members, every official event run in the app, revenue above operating cost</span></li>'
   +     '</ul>'
   +   '</section>'
-  +   '<p class="fineprint">Next step: the three open questions on the Start here page, then the two attorney summaries and a written Version 1 scope and planning cost range.</p>'
+  +   '<p class="fineprint">Next step: the three questions on the Start here page, then a written Version 1 scope and planning cost range for Sierra to approve.</p>'
   + '</div>';
 }
 
 function startView(){
   var stops = [
     {n:'01', h:'Welcome page', tag:'Same', t:'Your V5 public entrance, unchanged. Start here for the tour, then open the app in stop 2.', l:'Open the welcome page', href:'#/'},
-    {n:'02', h:'The member app (V16)', tag:'New', t:'Your updated review prototype V16 inside this page. The Demo menu at the top right has Public, Applicant, Member, Premium, Founding Beta Tester, Moderator and Founder. Every change in your new Update Log is live here.', l:'Open your V16 app', href:'#/app'},
-    {n:'03', h:'One tap favorites', tag:'New', t:'Pick Member, open a profile and tap Favorite. One tap saves it as a private favorite with a brief note and no dialog, and tapping again withdraws it. It adds to the anonymous count and never starts a chat or reveals who favorited. Upgrade to Premium: old favorites stay and none turns on by itself. Open Profile, then Match favorites, to activate each one with its own confirmation.', l:'Open the app', href:'#/app'},
-    {n:'04', h:'Founder identity, badges, and moderators', tag:'New', t:'Pick Founder. The switch at the top right toggles between the official Buffalo Besties identity and Sierra\'s personal profile. Founder and Mod badges follow authored content everywhere. Open Admin, then Manage moderators: search an approved member to add, or remove a current moderator, each with a confirmation and an audit entry. Moderators get complimentary access only while moderating; a founding beta grant stays separate and stays with them.', l:'Open Admin', href:'#/app'},
-    {n:'05', h:'Staff security and private data limits', tag:'New', t:'Pick Founder or Moderator, open Profile, then Sign-in security: staff set up a passkey and re-verify before sensitive actions. Compare Admin as Moderator and as Founder: moderators see derived age and town after approval, while payment records, quiz answers, exact birthday and ZIP, and moderator complaints stay founder only.', l:'Open Profile', href:'#/app'},
-    {n:'06', h:'Support threads and Request changes', tag:'New', t:'Open Help Center, then My Support Requests: view your requests, open one, read the staff reply and reply in place. In Admin, Support, the shared inbox shows the same threads. As Founder or Moderator, Membership shows Request changes: the applicant sees Changes requested, edits and resubmits the same application. The friendship application queue has Request changes too, and the live post stays until the revision is approved.', l:'Open Help Center', href:'#/app'},
-    {n:'07', h:'Applicant copy and drive time labels', tag:'New', t:'Pick Applicant to see the new pending screen: Application received, Awaiting approval, and plain copy, with the demo note kept separate. Pick Member, open Friendship applications: each card shows a small car icon and about 16 to 30 min drive, set apart from the posted age.', l:'Open the app', href:'#/app'},
-    {n:'08', h:'Support inbox', tag:'Same', t:'Four sample support threads. A complaint about a moderator still goes only to the founder, in Founder, Admin, Reports. A concern about the founder follows the ordinary support route, and Sierra can see it with the reporter\'s name.', l:'Open the inbox demo', href:'#/inbox'}
+    {n:'02', h:'The member app (V16)', tag:'Yours, unchanged', t:'Your V16 review prototype, still the current hosted version. Your V17 review prototype has not posted at the old link yet, so the 13 V17 changes are recorded here and on Build notes, ready to wire in when it posts.', l:'Open your V16 app', href:'#/app'},
+    {n:'03', h:'What to sign up for', tag:'Same', t:'Two accounts are yours to open, the club email and the payment account. Domain, attorney and business setup stay with you. I set up hosting, email sender, database and sign-in, and code account, then send you invites to approve.', l:'Open the sign-up list', href:'#/accounts'},
+    {n:'04', h:'Support inbox', tag:'Same', t:'Four sample support threads. A complaint about a moderator still goes only to the founder, in Founder, Admin, Reports. A concern about the founder follows the ordinary support route, and Sierra can see it with the reporter name.', l:'Open the inbox demo', href:'#/inbox'},
+    {n:'05', h:'Build notes', tag:'Same', t:'Every update log from December 25 to now, what is still mocked, and where the build goes next. The new V17 card is at the top.', l:'Open build notes', href:'#/notes'}
   ];
   var list = stops.map(function(st){
     return '<div class="stop"><div class="n">' + st.n + '</div>'
@@ -851,60 +869,89 @@ function startView(){
       + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
   }).join('');
 
+  var changes = [
+    ['Change 01', 'Event change deadline', 'When the organizer changes an actual event arrangement, affected attendees get 48 hours from the notice to choose keep the seat or cancel for a refund, or until the event starts if that is sooner. The exact deadline is shown on the event and in the notice. No response keeps the seat: nothing is released or refunded automatically. Free events get the same keep or cancel choice with no payment step. Final policy stays under attorney review.'],
+    ['Change 02', 'Survey timing', 'The first optional survey opens right after a tester first sees real results. The second opens after three weeks of use. Questions stay editable for you, the surveys stay optional, and no answer affects the lifetime reward.'],
+    ['Reconfirmed', 'You control general member invites', 'The founder switches general member invite links on and off by hand when ready. Nothing turns on by a date, a headcount or a survey. Private beta invitations stay independent.'],
+    ['Change 03', 'Staff posts publish at once', 'You and active moderators publish your own permitted posts and friendship applications immediately, with the staff badge. A staff replacement friendship application keeps exactly one live introduction. Ordinary members still go through review, and former moderators go back to review.'],
+    ['Change 04', 'Private beta registration only', 'The public welcome page stays up but shows Private beta in progress in place of Apply to join. Only founder-issued private registration links can start a new application, enforced on the server. Normal log in, email verification and manual approval stay.'],
+    ['Conditional', 'Installable web app for the beta', 'You agreed to a mobile installable web app for the beta if my side confirms it fits. It does. See the answer box below.'],
+    ['Change 05', 'Event payments ready, live testing by your choice', 'Checkout, the $5 seat deposit, waitlist and refunds are ready for the beta, verified in the payment provider test mode first. You choose when a small group of trusted testers tries real payments in controlled test events. Nobody is charged just for joining.'],
+    ['Change 06', 'Every beta event says Test Event', 'During the closed beta every event carries a Test Event label on cards, the detail screen, confirmations, reminders and lists, applied automatically. Simulated and real steps are stated plainly, so nobody mistakes a test for a real meetup or a charge.'],
+    ['Change 07', 'Founder-paced beta invitations', 'You invite selected testers privately at your own pace and can pause or resume any time. No fixed waves or schedule, no automatic invitations, and the 100 grant cap stays.'],
+    ['Change 08', 'Real results right away', 'The 25 completed quizzes gate is gone. A tester sees real results as soon as one other eligible completed questionnaire exists, with a friendly growing-pool message before that. The first survey only appears once a real result is visible.'],
+    ['Change 09', 'Optional beta onboarding checklist', 'A compact, dismissible checklist for beta testers only: complete a profile, submit a friendship application, finish the quiz, look at real matches, RSVP to a labeled test event, and send feedback in the Help Center. Never a condition for approval or the lifetime reward.'],
+    ['Change 10', 'Beta surveys cover the whole app', 'Both surveys ask about the workflows a tester actually tried, with not tested options, and about matching separately. No Facebook preference question. Exact questions are drafted for you to edit before beta.'],
+    ['Change 11', 'Matching stays stable during the beta', 'The quiz and scoring design stay fixed while testers learn it, so the results mean something. Only verified bug fixes are made, recorded with version and date. Scoring changes wait for your review.'],
+    ['Change 12', 'Incident controls and Known Issue notices', 'You can pause enrollment or one broken feature without turning off the rest of the app, with an audit entry. Known Issue notices show in the affected feature and the Help Center so testers do not file the same bug twice.'],
+    ['Change 13', 'Beta completion targets and your go or no-go', 'Aiming for at least 75 completed questionnaires, about 30 to 50 survey responses, every major workflow tried, no open critical bugs, and real matching feedback. Planning targets only. You alone decide when the beta is ready for wider enrollment.']
+  ];
+  var chList = changes.map(function(c){
+    return '<li>' + svg('check',18) + '<strong>' + c[0] + ' · ' + c[1] + '.</strong> ' + c[2] + '</li>';
+  }).join('');
+
   return ''
   + '<div class="page wide">'
   +   '<a class="back" href="#/">'+svg('back',16)+'Back to the landing page</a>'
   +   '<h1>Start here</h1>'
-  +   '<p class="lede">Prototype 1.9, December 27. Your review prototype V16 and the 12 changes in your Post-Prototype V15 Update Log are wired in, on top of everything from December 26. Eight stops, about six minutes. The dark bar at the top jumps between them at any time.</p>'
-  +   '<section id="stops" style="margin-top:36px">'
-  +     '<h2 class="band-head" style="display:block">Eight stops</h2>'
+  +   '<p class="lede">Prototype 2.0, December 27. Your V17 developer handoff is recorded here and on Build notes: 13 changes, one reconfirmation, and one conditional decision on the installable web app. Your V17 review prototype has not posted at the old link yet, so the app in stop 2 is still V16. Five stops, about four minutes. The dark bar at the top jumps between them at any time.</p>'
+  +   '<section id="stops" style="margin-top:30px">'
+  +     '<h2 class="band-head" style="display:block">Five stops</h2>'
   +     '<div class="stoplist">' + list + '</div>'
   +   '</section>'
+  +   '<section style="margin-top:14px">'
+  +     '<div class="steps">'
+  +       '<div class="step"><div class="num">New</div><h3>Your V17 handoff is logged</h3><p>All 13 changes from your V17 handoff, the invite reconfirmation, and the installable web app answer are listed below and in a new card on Build notes.</p></div>'
+  +       '<div class="step"><div class="num">New</div><h3>Your next step question, answered</h3><p>The short answer to "what is the very next step to get it up and running" is the first block below.</p></div>'
+  +       '<div class="step"><div class="num">Same</div><h3>The app itself</h3><p>Your V16 app is unchanged until your V17 review prototype posts. When it does, I wire the 13 changes in at the same link.</p></div>'
+  +     '</div>'
+  +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">What is new</div><h2>Since your V14 update log</h2></div>'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Your question</div><h2>What is the very next step to get it up and running</h2><p>The prototype is a clickable review model, not a live app yet. Here is the short path from this page to a real app with your testers on it.</p></div>'
+  +     '<div class="steps">'
+  +       '<div class="step"><div class="num">01</div><h3>On your side</h3><p>Pick the club email and the domain name. The club email is free and goes on every other account. Domain, attorney and business setup stay with you, exactly as you said.</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>On my side</h3><p>I open hosting, email sender, database and sign-in, and the code account in the club name, and send you an invite to approve each one. Then I build Version 1, the core community, and put it online at a private web address.</p></div>'
+  +       '<div class="step"><div class="num">03</div><h3>Then the beta</h3><p>The public page says Private beta in progress. Only your private links start an application. Testers see Test Event labels, the optional checklist, and real match results as soon as two questionnaires are in. You invite at your own pace and decide when to open wider.</p></div>'
+  +     '</div>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Your conditional decision</div><h2>Installable web app for the beta: yes, it fits</h2></div>'
   +     '<ul class="checks" style="margin-top:14px">'
-  +       '<li>'+svg('check',18)+'Free favorites take one tap (Change 01). The confirmation dialog is gone for free members: the heart saves at once with a brief note and an easy withdraw. Premium activation still asks each person one at a time, and upgrading never activates an old favorite</li>'
-  +       '<li>'+svg('check',18)+'The pending membership screen uses the real applicant copy (Change 02): Application received, Awaiting approval, a short privacy note, and Back to welcome. The demo note sits separately</li>'
-  +       '<li>'+svg('check',18)+'Friendship application cards show a small car icon and a clear drive label, about 16 to 30 min drive (Change 03), set apart from the time since the post went up. No estimate is shown when the location is hidden</li>'
-  +       '<li>'+svg('check',18)+'The founder can switch between the official Buffalo Besties identity and Sierra\'s personal profile (Change 04). Announcements default to the official identity, personal posts, favorites, chat and RSVPs stay on Sierra\'s own profile, the brand profile is kept out of matching, and the audit log records both the acting founder and the shown identity</li>'
-  +       '<li>'+svg('check',18)+'Founder and Mod badges follow authored content everywhere (Change 05): Sierra shows Founder, every moderator shows Mod, and the badge comes from the real role, never a member-editable label</li>'
-  +       '<li>'+svg('check',18)+'Founder only Manage moderators (Change 06): current moderators listed with photo, name and role, Remove moderator, and Add moderator from a search of approved members, each with a confirmation. Promotion turns on staff access and the badge; removal turns them off at once and keeps the person\'s membership, friendships and messages. Every change lands in the audit log</li>'
-  +       '<li>'+svg('check',18)+'Moderator matching access lasts only while moderating (Change 07). Current moderators get complimentary access without using a beta slot, and the copy says so. A founding beta grant is separate, survives stepping down, and shows on the Manage moderators roster with a shortcut to grant it</li>'
-  +       '<li>'+svg('check',18)+'Staff sign-in uses passkeys (Change 08): passkey setup for founder and moderators, fresh re-verification before sensitive actions, a recovery route, and no texts or stored biometrics. Ordinary members can add a passkey but are never required to</li>'
-  +       '<li>'+svg('check',18)+'Moderators see less private member data (Change 09): after approval they see derived age and town instead of exact birthday and ZIP. Payment records, quiz responses, exact birthday and ZIP, and moderator complaints are founder only. Event co-hosts see RSVP and seat status only</li>'
-  +       '<li>'+svg('check',18)+'My Support Requests in the Help Center (Change 10): a member sees her own requests with topic, date and status, opens one, reads the reply and replies in place. The shared inbox threads the same conversation, and a member reply reopens it</li>'
-  +       '<li>'+svg('check',18)+'Request changes on a pending membership application (Change 11): staff send a short specific request, the applicant sees Changes requested, edits and resubmits the same application, and it returns to the queue with a new timestamp</li>'
-  +       '<li>'+svg('check',18)+'Request changes on a pending friendship application (Change 12): the author sees Changes requested, revises and resubmits the same post, and an already published introduction stays live until the revision is approved. Published posts are still never edited directly</li>'
+  +       '<li>'+svg('check',18)+'The planned app is a web app that works in any phone browser. It can also be added to the home screen on iPhone and Android, so testers do not need an app store for the beta.</li>'
+  +       '<li>'+svg('check',18)+'Accounts, profiles and messages live on the server, not on the phone, so a native app later can wrap the same back end without anyone starting over.</li>'
+  +       '<li>'+svg('info',18)+'One limit worth knowing: on iPhone, notifications from a home screen web app need a recent iOS version, and email stays the reliable reminder channel in Version 1, which sends no texts. Browser access always stays available.</li>'
   +     '</ul>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">What your V17 handoff settles</div><h2>13 changes, one reconfirmation, one conditional</h2></div>'
+  +     '<ul class="checks" style="margin-top:14px">' + chList + '</ul>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Nothing here is overwhelming on purpose.</p></div>'
   +     '<div class="steps">'
   +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>You handle the attorney, domain, and business setup. I set up hosting, email sender, database, and code account in the club name and send you invites to approve.</p></div>'
-  +       '<div class="step"><div class="num">02</div><h3>Version 1</h3><p>The core community with accounts, applications and approval with Request changes, the feed, friendship applications with replacement posts and Request changes, staff only links, events with seat deposits, waitlists and change refunds, the founder audit log, account deletion, blocking, Taking a Break, and the Help Center with support threads and the private moderator complaint route. Web only, works on a phone.</p></div>'
-  +       '<div class="step"><div class="num">03</div><h3>The Perfect Bestie beta and after</h3><p>The revised quiz and scoring, one tap free favorites, premium mutual introductions, the top three event matches, the two beta surveys, and the first 100 founding testers with free lifetime access. Then you review the survey responses and scores and decide pricing and the next beta step. After that, Discover Buffalo and the Bestie owned business listings. Goal at 90 days: 1,000 approved members, every official event in the app, revenue above costs.</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>Version 1 and the private beta</h3><p>The core community behind a Private beta in progress welcome page, with accounts, approval and Request changes, the feed, friendship applications, events labeled Test Event, the founder identity switch, badges, Manage moderators, passkeys, limited moderator data access, support threads, the optional beta checklist, and the two optional beta surveys. Real results as soon as two questionnaires are done.</p></div>'
+  +       '<div class="step"><div class="num">03</div><h3>Your go or no-go</h3><p>You invite testers at your own pace. When the targets are in, at least 75 questionnaires and about 30 to 50 survey responses and no critical bugs, you alone decide whether to open wider, how pricing works, and what changes next. Then Discover Buffalo and the Bestie owned listings.</p></div>'
   +     '</div>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">Three questions</div><h2>The only things waiting on you</h2><p>Still open from this morning. Nothing in this update depends on them.</p></div>'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Three questions</div><h2>The only things waiting on you right now</h2><p>None of them block the build.</p></div>'
   +     '<div class="steps">'
-  +       '<div class="step"><div class="num">01</div><h3>Time to choose after an event change</h3><p>When an event changes, attendees can keep their seat or cancel for a refund. How long should they have to choose before the seat is released? The plan leaves that limit to you and the attorney.</p></div>'
-  +       '<div class="step"><div class="num">02</div><h3>The two beta surveys</h3><p>Are the checkpoints right: once a tester first sees results, and once after about two or three weeks of use? I can draft the exact short questions for you to edit before beta.</p></div>'
-  +       '<div class="step"><div class="num">03</div><h3>When general invite links switch on</h3><p>The member invite link switch is built and stays off during the controlled beta. What should switch it on once the founding testers are settled?</p></div>'
+  +       '<div class="step"><div class="num">01</div><h3>The club email and domain</h3><p>Have you picked them yet, or would you like a short list of names to choose from? The club email is the first key that unlocks the rest.</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>The first live milestone</h3><p>When you picture it up and running, is the first milestone the private beta with your testers, or a real public opening with paid event deposits?</p></div>'
+  +       '<div class="step"><div class="num">03</div><h3>The two beta surveys</h3><p>Do you want me to draft the short survey questions now, for you to edit before testers start?</p></div>'
   +     '</div>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Answered by your V17 handoff</div><h2>The three questions from this morning</h2></div>'
+  +     '<ol class="checks" style="margin-top:14px;list-style:none;padding:0">'
+  +       '<li>'+svg('check',18)+'Event change response time: 48 hours from the notice, or until the event starts if sooner. No response keeps the seat (Change 01)</li>'
+  +       '<li>'+svg('check',18)+'Survey checkpoints: right after a tester first sees real results, and after three weeks of use (Change 02)</li>'
+  +       '<li>'+svg('check',18)+'General member invite links: you switch them on and off by hand when ready. Nothing automatic (Reconfirmation)</li>'
+  +     '</ol>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">Accounts</div><h2>Two accounts to open, the rest I set up</h2><p>All in the club name. Nothing to install. You own every login. You are handling the attorney, domain, and business setup yourself.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the sign-up list ' + svg('arrow',16) + '</a></p></div>'
-  +   '</section>'
-  +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">Your answers</div><h2>Answered on December 26, still in</h2></div>'
-  +     '<ol class="checks" style="margin-top:14px;list-style:none;padding:0">'
-  +       '<li>'+svg('check',18)+'Beta testers: the first 100 are existing members and moderators, invited by private link after a Facebook group call for volunteers. They get free lifetime The Perfect Bestie and a Beta Testing Feedback topic in the Help Center</li>'
-  +       '<li>'+svg('check',18)+'Discover Buffalo: a short preview of the upcoming features in the Coming Soon section</li>'
-  +       '<li>'+svg('check',18)+'Attorney summary: a comprehensive version and a condensed version</li>'
-  +       '<li>'+svg('check',18)+'The Perfect Bestie pricing and the next beta phase: decided from the first 100 testers once their feedback is in</li>'
-  +       '<li>'+svg('check',18)+'Attorney, domain, and business setup: you handle these yourself</li>'
-  +     '</ol>'
   +   '</section>'
   +   '<p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data.</p>'
   + '</div>';
