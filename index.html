@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 2.4</title>
+<title>Buffalo Besties · Prototype 2.5</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -376,11 +376,20 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 .ibmeta{display:inline-block;font-size:12.5px;color:var(--muted);margin-bottom:8px}
 .ibtext{font-size:15px;line-height:1.5;color:#2B2430;margin:6px 0 0}
 @media (max-width:760px){.ibgrid{grid-template-columns:1fr}}
+.ibcats{display:grid;gap:8px}
+.ibcat{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 16px}
+.ibcat summary{cursor:pointer;font-size:15px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ibcat summary .ibmeta{margin-bottom:0}
+.iblist{margin:10px 0 2px;padding-left:22px;display:grid;gap:7px;font-size:14.5px;color:#3E3040}
+.ibrotgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ibrot{background:var(--wash);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px}
+.ibrot .ibmeta{display:block;margin:2px 0 2px}
+@media (max-width:760px){.ibrotgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 2.4 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 2.5 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -389,7 +398,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
     <a href="#/checkout?type=deposit" data-rv="checkout">Checkout $5</a>
     <a href="#/checkout?type=match" data-rv="checkout">Beta spot (free)</a>
     <a href="#/app" data-rv="app">Community app (V17)</a>
-    <a href="#/icebreakers" data-rv="icebreakers">Icebreaker examples</a>
+    <a href="#/icebreakers" data-rv="icebreakers">Icebreaker bank</a>
     <a href="#/surveys" data-rv="surveys">Beta surveys</a>
     <a href="#/accountant" data-rv="accountant">Accountant questions</a>
     <a href="#/discover" data-rv="discover">Discover preview</a>
@@ -504,7 +513,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 2.4, December 28. New in this build: 18 sample icebreakers from the free version, your two beta surveys with 10 questions each, a separate accountant review with all 22 questions, and the payment setup plan with live charges off.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 2.5, December 28. New in this build: the icebreaker system rebuilt around your nine examples, one short playful question drawn from a curated bank of 360 in 36 interest areas, five point survey ratings with a separate I haven't tested this yet / Not applicable option, and short one page plus comprehensive lists for your accountant and your attorney.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -680,8 +689,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 2.4</h1>'
-  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Static only: no server, no database, no payments, no email.</p>'
+  +     '<h1>What is in prototype 2.5</h1>'
+  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Prototype 2.5 wires her December 28 2:56 PM reply: the first 18 icebreaker samples are retired and the free version is rebuilt around her nine examples as one short, playful question drawn from a curated bank of 360 across 36 interest areas, with no names, no commonality preamble, and no repeats; every survey rating question uses a five point scale plus a separate I haven\'t tested this yet / Not applicable option; and the accountant and attorney question sets each come in a short one page version and a comprehensive version. Static only: no server, no database, no payments, no email.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -690,6 +699,15 @@ function notesView(){
   +     '<div class="stat"><strong>41 prompts</strong><span>39 scored categories in The Perfect Bestie</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
+  +     '<section class="notecard">'
+  +         '<h2>From her December 28 2:56 PM reply</h2><div class="src">Dec 28, 2:56 PM ET, message 1a2be3a27ab40a23. Recorded in 2.5</div>'
+  +     '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Icebreakers: the first 18 samples read like an interview, so the system is rebuilt around her nine examples. One short, playful, varied question, no member names, no explaining what they have in common, no stacked questions. A curated bank of 360 questions across 36 interest areas, hand written, ten per area, with her nine examples included as written. Never exposes private questionnaire answers. No repeats: pair history plus a per member cooldown</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Survey ratings: five point scale confirmed for the rating questions, and a separate I have not tested this yet / Not applicable option on every rating question so a skipped feature is never counted as negative feedback</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Accountant questions: both versions. A short one page version with the ten highest priority questions for informal free advice, and the comprehensive 22 question version for a formal accountant consultation</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Attorney questions: the same two lengths, now labeled short one page version and comprehensive version</span></li>'
+  +       '</ul>'
+  +       '</section>'
   +     '<section class="notecard">'
   +         '<h2>From her December 28 2:21 PM reply</h2><div class="src">Dec 28, 2:21 PM ET, message 1a2be1a0e6b58134. Recorded in 2.4</div>'
   +     '<ul>'
@@ -905,11 +923,11 @@ function notesView(){
 
 function startView(){
   var stops = [
-    {n:'01', h:'Icebreaker examples', tag:'New', t:'18 sample icebreakers built from shared interests and personality combinations, written the way the free version would write them. Read them like a member and tell me if the voice fits.', l:'Open the icebreaker examples', href:'#/icebreakers'},
-    {n:'02', h:'Your two beta surveys', tag:'Updated', t:'Both surveys are in: First impressions right after a tester sees her first results, and the follow up after about three weeks. 10 questions each, plus an optional comments box.', l:'Open both surveys', href:'#/surveys'},
-    {n:'03', h:'Accountant questions and payments', tag:'New', t:'Your 22 accountant questions grouped by sales tax, business registration, and income and bookkeeping. Plus how the payment system gets built ready for sales tax while real charges stay off in the beta.', l:'Open the accountant list', href:'#/accountant'},
-    {n:'04', h:'What to sign up for and what it costs', tag:'Updated', t:'The database plan timing from your reply, costs at 100, 1,000, 5,000 and 10,000 members, spending caps, photo backup, ownership, and growing without a rebuild.', l:'Open the cost and sign-up list', href:'#/accounts'},
-    {n:'05', h:'Build notes', tag:'Updated', t:'Every update log from December 25 to now, what is still mocked, and where the build goes next. Your 2:21 PM reply is at the top.', l:'Open build notes', href:'#/notes'}
+    {n:'01', h:'Icebreaker bank', tag:'New', t:'360 curated questions in 36 interest areas, rebuilt around your nine examples: one short playful question, no names, no commonality preamble, and no repeats.', l:'Open the icebreaker bank', href:'#/icebreakers'},
+    {n:'02', h:'Your two beta surveys', tag:'Updated', t:'Five point rating scale confirmed, and every rating question now has a separate I haven\'t tested this yet / Not applicable option.', l:'Open both surveys', href:'#/surveys'},
+    {n:'03', h:'Accountant and attorney question sets', tag:'Updated', t:'Both lengths for each: a short one page version for informal advice and the comprehensive version for a formal consultation.', l:'Open the accountant lists', href:'#/accountant'},
+    {n:'04', h:'What to sign up for and what it costs', tag:'Unchanged', t:'The $25 database plan timing, costs at 100 to 10,000 members, spending caps, photo backup, ownership, and growing without a rebuild.', l:'Open the cost and sign-up list', href:'#/accounts'},
+    {n:'05', h:'Build notes', tag:'Updated', t:'Every update log from December 25 to now, what is still mocked, and where the build goes next. Your 2:56 PM reply is at the top.', l:'Open build notes', href:'#/notes'}
   ];
   var list = stops.map(function(st){
     return '<div class="stop"><div class="n">' + st.n + '</div>'
@@ -917,11 +935,11 @@ function startView(){
       + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
   }).join('');
   var answers = [
-    ['Answered', 'Database plan before real testers', 'Your call: upgrade to the $25 a month plan right before real beta testers join. Not during development unless it becomes necessary.'],
-    ['Answered', 'Free icebreakers first, then decide', 'You want to see the free version before paying for an AI service. 18 sample icebreakers are on the Icebreaker examples page for you to judge.'],
-    ['Answered', 'Two surveys, 10 questions each', 'Survey 1, First impressions, right after a tester sees her first compatibility results. Survey 2 after about three weeks. Each optional, each with a comments box.'],
-    ['Answered', 'Accountant review is its own step', 'The accountant questions are written and the accountant review sits beside the attorney review on the pre-launch checklist.'],
-    ['Answered', 'Payments ready for sales tax, charges off', 'Stripe gets set up for automatic sales tax and separate tax classes for events and The Perfect Bestie. Live charges stay off in the free beta and tests use pretend payments. Perfect Bestie pricing waits for beta results.']
+    ['Answered', 'Icebreakers rebuilt around your examples', 'One short, playful question. No names, no explaining what they have in common, no stacked questions. A curated bank of 360 questions across 36 interest areas, with your nine examples in it as written.'],
+    ['Answered', 'Five point scale plus a not tested option', 'Every rating question uses a five level scale with labels matched to the question, plus a separate I haven\'t tested this yet / Not applicable option so a skipped feature never counts as negative feedback.'],
+    ['Answered', 'Accountant questions, both lengths', 'A short one page version with the ten highest priority questions for free advice, and the comprehensive 22 question list for a formal consultation.'],
+    ['Answered', 'Attorney questions, both lengths', 'Same approach: the short one page condensed version alongside the comprehensive version.'],
+    ['Answered', 'No repeat icebreakers', 'Each pair keeps a history of questions already served and each member has a cooldown window. With 360 questions, a pair never sees the same one twice.']
   ];
   var ansList = answers.map(function(c){
     return '<li>' + svg('check',18) + '<span><strong>' + c[0] + ' · ' + c[1] + '.</strong> ' + c[2] + '</span></li>';
@@ -931,20 +949,20 @@ function startView(){
   <div class="page wide">
     <a class="back" href="#/">${svg('back',16)}Back to the landing page</a>
     <h1>Start here</h1>
-    <p class="lede">Prototype 2.4, December 28. Your 2:21 PM answers are wired in: the paid database plan right before real testers join, free icebreakers first with 18 examples to judge, two separate surveys, an accountant review with your full question list, and the payment setup plan with live charges off. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
+    <p class="lede">Prototype 2.5, December 28. Your 2:56 PM notes are wired in: the icebreaker system is rebuilt as one short playful question drawn from a curated bank of 360, every survey rating question gets a five point scale plus a not tested option, and the accountant and attorney question sets each come in two lengths, short one page and comprehensive. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
     <section id="stops" style="margin-top:30px">
       <h2 class="band-head" style="display:block">Five stops</h2>
       <div class="stoplist">${list}</div>
     </section>
     <section style="margin-top:14px">
       <div class="steps">
-        <div class="step"><div class="num">New</div><h3>18 icebreaker examples</h3><p>Different shared interests and personality combinations, written the way the free version would write them. Judge the voice before any AI service gets considered.</p></div>
-        <div class="step"><div class="num">New</div><h3>Both surveys, in full</h3><p>First impressions and the follow up, 10 questions each, with your wording and an optional comments box.</p></div>
-        <div class="step"><div class="num">New</div><h3>Accountant list, 22 questions</h3><p>Sales tax, business registration, and income and bookkeeping, on its own page separate from the attorney summary.</p></div>
+        <div class="step"><div class="num">New</div><h3>360 question bank</h3><p>Shorter, playful, varied, and organized by shared interest and light personality traits. Your nine examples are the model.</p></div>
+        <div class="step"><div class="num">New</div><h3>Not tested option on every rating</h3><p>Five point scale plus I haven't tested this yet / Not applicable, kept apart from the scale.</p></div>
+        <div class="step"><div class="num">New</div><h3>Short one page lists</h3><p>Accountant and attorney questions both come in a short one page version and a comprehensive version.</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 2:21 PM reply</div><h2>Five decisions wired in</h2></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 2:56 PM reply</div><h2>Five answers wired in</h2></div>
       <ul class="checks" style="margin-top:14px">${ansList}</ul>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
@@ -958,9 +976,9 @@ function startView(){
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Three questions</div><h2>The only things waiting on you right now</h2><p>None of them block the build.</p></div>
       <div class="steps">
-        <div class="step"><div class="num">01</div><h3>Do the icebreaker examples sound like Buffalo Besties?</h3><p>Read the 18 samples on the Icebreaker examples page. Should they be shorter, longer, or more playful, and does the free version feel good enough to skip a paid AI service for now?</p></div>
-        <div class="step"><div class="num">02</div><h3>One five level scale for all rating questions?</h3><p>The surveys say how easy, how valuable, how confident. Is a five level scale like Very easy to Very difficult the right shape for those questions, or would you like mix and match scales?</p></div>
-        <div class="step"><div class="num">03</div><h3>A short one page accountant list too?</h3><p>The full 22 question list is ready to hand over. Would a short version for a quick phone call with the accountant help, like the two attorney versions?</p></div>
+        <div class="step"><div class="num">01</div><h3>Does the 360 question bank match your nine examples?</h3><p>Read a few interest areas on the Icebreaker bank page. Is the voice right, and are there topics you want kept out, such as drinking, money, or kids?</p></div>
+        <div class="step"><div class="num">02</div><h3>Keep icebreakers name free?</h3><p>You flagged name introductions as part of the interview feel, so this build drops names entirely. Say if you want a light first name mention on some questions.</p></div>
+        <div class="step"><div class="num">03</div><h3>Is the top ten the right cut for the short lists?</h3><p>Both short one page versions use the ten highest priority questions. Would you swap any question in or out?</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
@@ -968,8 +986,8 @@ function startView(){
       <ol class="checks" style="margin-top:14px;list-style:none;padding:0">
         <li>${svg('check',18)}Beta stays completely free, payments built and tested with pretend payments, real charges off until the LLC is through, your policies are reviewed, and Stripe is configured</li>
         <li>${svg('check',18)}Domain purchase and payment account are yours. buffalobesties716.com connects the moment it is yours</li>
-        <li>${svg('check',18)}Your club email buffalobestieswny@gmail.com is open and buffalobesties716.com is your preferred domain</li>
-        <li>${svg('check',18)}Personalized icebreakers and the post upgrade favorites prompt are recorded, with the exact wording and buttons (Changes 01 and 02)</li>
+        <li>${svg('check',18)}Free icebreakers first, no AI service needed. The paid database plan goes on right before real testers join</li>
+        <li>${svg('check',18)}There are two separate optional surveys, 10 questions each with a comments box, and the accountant review is its own step beside the attorney review</li>
         <li>${svg('check',18)}The invitation only founding beta is the first milestone, with payment integration ready for a later controlled test group</li>
       </ol>
     </section>
@@ -979,6 +997,7 @@ function startView(){
     <p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data. Prices are planning numbers, checked December 28, 2026.</p>
   </div>`;
 }
+
 function accountsView(){
   return `
   <div class="page wide">
@@ -1103,25 +1122,25 @@ function accountsView(){
 }
 
 function surveysView(){
-  var s1options = '<span class="ibmeta">Answer choices: Very easy, Somewhat easy, Neutral, Somewhat difficult, Very difficult</span>';
+  var scale = '<span class="ibmeta">Scale: Very easy, Somewhat easy, Neutral, Somewhat difficult, Very difficult, plus I haven\'t tested this yet / Not applicable</span>';
   return `
   <div class="page wide">
     <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
     <h1>Beta surveys: two optional surveys</h1>
-    <p class="lede">Your December 28 2:21 PM reply settles both open questions: there are two separate optional surveys, each with 10 questions and an optional comments box, and question 1 of Survey 2 is the feature difficulty question that was cut off in the screenshot. Survey 1 is shown right after a tester sees her first compatibility results. Survey 2 goes out after about three weeks. Both stay optional and neither affects lifetime access. Your wording is used exactly as you sent it.</p>
+    <p class="lede">Your December 28 2:56 PM reply confirms the rating shape: a five point scale works, and every rating question gets its own <strong>I haven't tested this yet / Not applicable</strong> option so a skipped feature never reads as negative feedback. Both surveys stay as you wrote them, 10 questions each plus an optional comments box. Survey 1 is shown right after a tester sees her first compatibility results. Survey 2 goes out after about three weeks. Both stay optional and neither affects lifetime access.</p>
     <div class="note-grid" style="margin-top:24px">
       <section class="notecard">
         <h2>Survey 1: First impressions</h2><div class="src">Shown immediately after a tester sees her first compatibility results. 10 questions, optional comments box</div>
         <ol class="checks" style="margin-top:12px;list-style:none;padding:0">
-          <li>${svg('info',17)}<span><strong>Q1. How easy was the registration and approval process?</strong><br>${s1options}</span></li>
-          <li>${svg('info',17)}<span><strong>Q2. How easy was it to navigate the app?</strong> <span class="ibmeta">Rating scale</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q3. How easy was it to create your profile and friendship application?</strong> <span class="ibmeta">Rating scale</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q4. How did you feel about the length of The Perfect Bestie questionnaire?</strong> <span class="ibmeta">Rating scale</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q5. Were the questionnaire questions easy to understand and answer?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q1. How easy was the registration and approval process?</strong><br>${scale}</span></li>
+          <li>${svg('info',17)}<span><strong>Q2. How easy was it to navigate the app?</strong><br>${scale}</span></li>
+          <li>${svg('info',17)}<span><strong>Q3. How easy was it to create your profile and friendship application?</strong><br>${scale}</span></li>
+          <li>${svg('info',17)}<span><strong>Q4. How did you feel about the length of The Perfect Bestie questionnaire?</strong><br>${scale}</span></li>
+          <li>${svg('info',17)}<span><strong>Q5. Were the questionnaire questions easy to understand and answer?</strong><br>${scale}</span></li>
           <li>${svg('info',17)}<span><strong>Q6. Were there any questions you struggled to answer or felt were missing?</strong> <span class="ibmeta">Open answer</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q7. Did your initial compatibility scores seem reasonable?</strong> <span class="ibmeta">Rating scale</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q8. How interested are you in connecting with your highest matches?</strong> <span class="ibmeta">Rating scale</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q9. Were the compatibility percentages and explanations easy to understand?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q7. Did your initial compatibility scores seem reasonable?</strong><br>${scale}</span></li>
+          <li>${svg('info',17)}<span><strong>Q8. How interested are you in connecting with your highest matches?</strong><br><span class="ibmeta">Scale: Very interested, Somewhat interested, Neutral, Not very interested, Not interested at all, plus I haven't tested this yet / Not applicable</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q9. Were the compatibility percentages and explanations easy to understand?</strong><br>${scale}</span></li>
           <li>${svg('info',17)}<span><strong>Q10. What would improve your first experience with the app?</strong> <span class="ibmeta">Open answer</span></span></li>
           <li>${svg('check',17)}<span><strong>Optional: Anything else you'd like us to know?</strong> <span class="ibmeta">Comments box</span></span></li>
         </ol>
@@ -1134,13 +1153,22 @@ function surveysView(){
           <li>${svg('info',17)}<span><strong>Q3. Did you experience any technical issues that haven't already been reported?</strong> <span class="ibmeta">Open answer</span></span></li>
           <li>${svg('info',17)}<span><strong>Q4. Is there anything Facebook does better than the Buffalo Besties app?</strong> <span class="ibmeta">Open answer</span></span></li>
           <li>${svg('info',17)}<span><strong>Q5. Is there anything missing from the app that you would find useful?</strong> <span class="ibmeta">Open answer</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q6. After reviewing more matches, how confident are you in your compatibility results?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q6. After reviewing more matches, how confident are you in your compatibility results?</strong><br>${scale}</span></li>
           <li>${svg('info',17)}<span><strong>Q7. Have you encountered any compatibility scores that genuinely surprised you? If so, why?</strong> <span class="ibmeta">Open answer</span></span></li>
-          <li>${svg('info',17)}<span><strong>Q8. How valuable do you find the shared interests, mutual favorites and match-based event discovery features?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q8. How valuable do you find the shared interests, mutual favorites and match-based event discovery features?</strong><br>${scale}</span></li>
           <li>${svg('info',17)}<span><strong>Q9. If you weren't receiving lifetime access, would you consider paying for The Perfect Bestie?</strong> <span class="ibmeta">Open answer or yes and no with a note</span></span></li>
           <li>${svg('info',17)}<span><strong>Q10. What is the most important improvement we could make before officially launching?</strong> <span class="ibmeta">Open answer</span></span></li>
           <li>${svg('check',17)}<span><strong>Optional: Anything else you'd like us to know?</strong> <span class="ibmeta">Comments box</span></span></li>
         </ol>
+      </section>
+      <section class="notecard">
+        <h2>Rating scale: confirmed</h2><div class="src">Your December 28 2:56 PM reply</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Five point scale.</strong> Every rating question uses five levels, with labels matched to the question, for example Very easy to Very difficult or Very interested to Not interested at all.</span></li>
+          <li>${svg('check',17)}<span><strong>Separate not tested option on every rating question.</strong> I haven't tested this yet / Not applicable sits beside the five levels, apart from the scale, so a skipped feature is never counted as negative feedback.</span></li>
+          <li>${svg('check',17)}<span><strong>Survey 2, Q1 already has None</strong> in its select all list, which covers a tester who has not tried any of the features yet.</span></li>
+          <li>${svg('check',17)}<span><strong>Open questions stay free text.</strong> No rating scale is forced onto a question that asks what to improve or what surprised her.</span></li>
+        </ul>
       </section>
       <section class="notecard">
         <h2>How the two surveys are used</h2><div class="src">Rules carried from your earlier replies</div>
@@ -1149,21 +1177,14 @@ function surveysView(){
           <li>${svg('check',17)}<span><strong>Survey 2 follows after about three weeks of app use.</strong> That is the only timing shown. No other timing promises on the page.</span></li>
           <li>${svg('check',17)}<span><strong>Both are optional and dismissible.</strong> A tester can skip either one and come back later through the Help Center. Not answering never affects her approval or her lifetime access.</span></li>
           <li>${svg('check',17)}<span><strong>Responses land in the founder beta analytics.</strong> You can see each answer and the pattern across testers before you decide on pricing or a wider opening.</span></li>
-          <li>${svg('check',17)}<span><strong>Your wording is unchanged.</strong> Questions 1 to 10 in both surveys are exactly as you wrote them on December 28 at 2:21 PM.</span></li>
-        </ul>
-      </section>
-      <section class="notecard">
-        <h2>Still to confirm on the answer choices</h2><div class="src">One open item</div>
-        <ul>
-          <li>${svg('info',17)}<span>You gave the five answer choices for Survey 1, Q1. The other rating questions are marked <strong>Rating scale</strong> here. Tell me if one five level scale fits all of them, or send different labels for any question.</span></li>
-          <li>${svg('info',17)}<span>Survey 1, Q9 asks how interested a tester is in connecting with her highest matches. A five level scale from Very interested to Not interested fits the same pattern as Q1 unless you prefer another set.</span></li>
-          <li>${svg('info',17)}<span>The earlier 2.2 drafts and the single list from the 2:03 PM screenshots are set aside. These two surveys replace them.</span></li>
+          <li>${svg('check',17)}<span><strong>Your question wording is unchanged.</strong> Questions 1 to 10 in both surveys are exactly as you wrote them on December 28 at 2:21 PM.</span></li>
         </ul>
       </section>
     </div>
     <p class="fineprint">Draft copy for Sierra to edit before a single tester sees it. Every question and answer choice stays here for her to change, add to, or cut. Survey feedback also arrives through the Help Center Beta Testing Feedback topic and lands in founder beta analytics in the admin dashboard.</p>
   </div>`;
 }
+
 function discoverPreviewView(){
   var cards = [
     ["Local guides", "Short, useful guides to Buffalo and Western New York, written for members. Example: a first-timer guide to a Buffalo winter, or coffee shops with room to linger.", "Sample guide topics"],
@@ -1288,14 +1309,14 @@ function attorneyView(){
   return ''
   + '<div class="page wide attorney">'
   +   '<a class="back" href="#/start">'+svg('back',16)+'Back to Start here</a>'
-  +   '<h1>Attorney summary: two versions</h1>'
-  +   '<p class="lede">A plain-language list of the facts and legal questions for a New York attorney, written in the two lengths Sierra asked for on December 26. This is not legal advice and it is not a legal document. Nothing here takes a position on New York law.</p>'
+  +   '<h1>Attorney questions: two versions</h1>'
+  +   '<p class="lede">A plain-language list of the facts and legal questions for a New York attorney, in the two lengths Sierra asked for. Your 2:56 PM reply asked for the same approach as the accountant questions: a short one page version for someone willing to offer free advice, and a comprehensive version for a formal consultation. Both are below. This is not legal advice and it is not a legal document. Nothing here takes a position on New York law.</p>'
   +   '<section class="notecard">'
-  +     '<h2>Version A: condensed</h2><div class="src">For a quick informal read from an attorney friend</div>'
+  +     '<h2>Short one page version</h2><div class="src">For a quick informal read from an attorney friend. Fits on one page</div>'
   +     '<ol class="atty-list">' + chtml + '</ol>'
   +   '</section>'
   +   '<section class="notecard" style="margin-top:22px">'
-  +     '<h2>Version B: comprehensive</h2><div class="src">For a full legal review of the app and the business</div>'
+  +     '<h2>Comprehensive version</h2><div class="src">For a full legal review of the app and the business</div>'
   +     fhtml
   +   '</section>'
   +   '<p class="fineprint">Prepared for Sierra to share with a New York attorney. The comprehensive version can go to a lawyer doing a full review. The condensed version is short enough for a friend who is willing to offer informal guidance.</p>'
@@ -1303,64 +1324,84 @@ function attorneyView(){
 }
 
 function icebreakersView(){
-  var examples = [
-    ['Maggie and Dana', 'Coffee, both early risers', 'Maggie and Dana, you both love coffee and you are both morning people. What is your go to order, and which Buffalo coffee shop do you think the other one has to try?'],
-    ['Maggie and Priya', 'Hiking, both like a plan', 'Maggie and Priya, you both love hiking and you are both happiest with a plan. What is a trail around Buffalo you would both enjoy, and what do you always bring along?'],
-    ['Dana and Lauren', 'Reading, both recharge quietly', 'Dana and Lauren, you both love reading and you both recharge best with quiet time. What is a book you have recommended to someone lately, and what made it stick?'],
-    ['Priya and Nikki', 'Live music, both decide on the fly', 'Priya and Nikki, you both love live music and you both like to decide things on the fly. What is a show or a band you would say yes to this month without checking your calendar?'],
-    ['Lauren and Kate', 'Cooking, both plan ahead', 'Lauren and Kate, you both love cooking and you both like to plan ahead. What is a dish you would make for a small dinner with friends, and is there a recipe you both swear by?'],
-    ['Nikki and Maggie', 'Dog walks, both outdoorsy', 'Nikki and Maggie, you both love a good dog walk and you both spend as much time outside as you can. Where is your favorite walk around Buffalo, and how far does your dog get before the sniffing starts?'],
-    ['Kate and Dana', 'Baking, both love a slow Sunday', 'Kate and Dana, you both love baking and you both love a slow Sunday at home. What is your favorite thing to bake, and who usually gets to taste it first?'],
-    ['Maggie and Erin', 'Morning workouts, both up before sunrise', 'Maggie and Erin, you both love a morning workout and you are both up before the sun. What is your routine like, and would you rather work out with a friend or on your own?'],
-    ['Dana and Shannon', 'Gardening, both outside whenever they can be', 'Dana and Shannon, you both love gardening and you both spend as much time outside as you can. What is growing for you right now, and what did you learn the hard way?'],
-    ['Lauren and Nikki', 'Travel, both plan the trip', 'Lauren and Nikki, you both love to travel and you both prefer to plan the trip. What is a place you have been, a place you want to go, and what is the first thing you do when you land?'],
-    ['Kate and Erin', 'Making things, both like a quiet afternoon', 'Kate and Erin, you both love making things and you both like a quiet afternoon with a project. What is on your worktable right now, and what are you most happy with so far?'],
-    ['Shannon and Lauren', 'Movie nights, both keep the plan simple', 'Shannon and Lauren, you both love a movie night and you both like to keep the plan simple. What is a movie you would watch again anytime, and what do you need for a night in?'],
-    ['Maggie and Kate', 'Trying new restaurants, both check the menu first', 'Maggie and Kate, you both love trying new food and you both check the menu before you go. What is a Buffalo spot you have been wanting to try, and what would you order?'],
-    ['Erin and Dana', 'Long walks, both see where the day goes', 'Erin and Dana, you both love a long walk and you both like to see where the day goes. What is a part of Buffalo you know well, and where do you wander when you have a free afternoon?'],
-    ['Priya and Shannon', 'Volunteering, both want to know how their time helps', 'Priya and Shannon, you both love giving back and you both like to know how your time helps. What cause do you care about most, and what kind of volunteer project would you enjoy doing together?'],
-    ['Kate and Nikki', 'Yoga, both like a calm start to the day', 'Kate and Nikki, you both love yoga and you both can appreciate a calm start to the day. What is your favorite way to unwind, and what would you tell a friend trying yoga for the first time?'],
-    ['Dana and Maggie', 'Buffalo sports, both loud on game day', 'Dana and Maggie, you both follow Buffalo sports and you both get loud on game day. What is your game day routine, and who are you watching with?'],
-    ['Maggie and Shannon', 'No shared interest visible yet, fallback', 'Maggie and Shannon, your profiles do not show a shared interest yet, so here is a simple start: what is something you would happily do on a free Saturday, and what is one thing you would like to try with a new friend?']
-  ];
-  var cards = examples.map(function(ex, i){
-    return '<article class="ibcard">'
-      + '<div class="ibnum">Example ' + (i + 1) + '</div>'
-      + '<div class="ibpair">' + ex[0] + '</div>'
-      + '<div class="ibmeta">' + ex[1] + '</div>'
-      + '<p class="ibtext">' + ex[2] + '</p>'
-      + '</article>';
+  var bank = [{"c": "Coffee", "q": "What's your go-to coffee shop for a two-hour gossip session?"}, {"c": "Coffee", "q": "What's the coffee order you'd defend in court?"}, {"c": "Coffee", "q": "What's the most ridiculous coffee drink you've ever loved?"}, {"c": "Coffee", "q": "If your ideal coffee date had a soundtrack, what's playing?"}, {"c": "Coffee", "q": "What's a coffee shop in town you keep meaning to try?"}, {"c": "Coffee", "q": "How many cups in before you become a functioning human?"}, {"c": "Coffee", "q": "What's the best pastry to pair with a latte?"}, {"c": "Coffee", "q": "What's your coffee order when you're feeling fancy?"}, {"c": "Coffee", "q": "What's the longest you've ever waited in a coffee line?"}, {"c": "Coffee", "q": "What's a coffee drink you tried once and never again?"}, {"c": "Reading", "q": "What book would you give anything to read again for the first time?"}, {"c": "Reading", "q": "What book did you finish in one sitting?"}, {"c": "Reading", "q": "What's the last book that made you laugh out loud?"}, {"c": "Reading", "q": "Which fictional character would fit right in at a Buffalo Besties meetup?"}, {"c": "Reading", "q": "What's a book you quit halfway and never regretted?"}, {"c": "Reading", "q": "What's your reading setup: couch, bed, or bathtub?"}, {"c": "Reading", "q": "What's a book you'd hand a friend without saying a word?"}, {"c": "Reading", "q": "What's the guiltiest book on your shelf?"}, {"c": "Reading", "q": "What's a book that changed your mind about something?"}, {"c": "Reading", "q": "What's the strangest thing you've ever used as a bookmark?"}, {"c": "Hiking", "q": "What's one WNY hiking spot that's actually worth the hype?"}, {"c": "Hiking", "q": "What's the trail snack you refuse to hike without?"}, {"c": "Hiking", "q": "What's a hike that nearly broke you?"}, {"c": "Hiking", "q": "What's your pace on a trail: chatty or quiet?"}, {"c": "Hiking", "q": "What's the best view within an hour of Buffalo?"}, {"c": "Hiking", "q": "What's a hiking purchase that was worth every penny?"}, {"c": "Hiking", "q": "What's the funniest thing you've seen on a trail?"}, {"c": "Hiking", "q": "What's your trail name if you had to pick one?"}, {"c": "Hiking", "q": "What's a hike you'd repeat every year?"}, {"c": "Hiking", "q": "What's the first thing you do when you reach the top?"}, {"c": "Travel", "q": "You two have a three-day weekend to plan a girls' trip. Where are you going?"}, {"c": "Travel", "q": "What's the best meal you've ever had on vacation?"}, {"c": "Travel", "q": "What's one place you'd fly back to tomorrow?"}, {"c": "Travel", "q": "What's your airport ritual?"}, {"c": "Travel", "q": "What's a travel splurge you never regret?"}, {"c": "Travel", "q": "What's the worst souvenir you've ever brought home?"}, {"c": "Travel", "q": "What's your ideal: beach, city, or cabin?"}, {"c": "Travel", "q": "What's the weirdest thing you've packed?"}, {"c": "Travel", "q": "What's a trip that didn't go to plan but turned out great?"}, {"c": "Travel", "q": "What's one place you'd visit just for the food?"}, {"c": "Cooking", "q": "If you hosted a girls' night, what dish would you make to impress everyone?"}, {"c": "Cooking", "q": "What's your go-to meal when you're tired and hungry?"}, {"c": "Cooking", "q": "What's the one kitchen tool you'd rescue in a fire?"}, {"c": "Cooking", "q": "What's the food you're weirdly proud of making from scratch?"}, {"c": "Cooking", "q": "What's the dish you make when you're trying to impress nobody?"}, {"c": "Cooking", "q": "What's your signature seasoning move?"}, {"c": "Cooking", "q": "What's the meal you'd cook for a friend who just had a rough week?"}, {"c": "Cooking", "q": "What's the most ambitious recipe you've ever attempted?"}, {"c": "Cooking", "q": "What's one food you'll never cook at home?"}, {"c": "Cooking", "q": "What's the dish that always reminds you of your childhood?"}, {"c": "Dogs", "q": "What's your dog's most ridiculous personality trait?"}, {"c": "Dogs", "q": "What's the best name you've ever heard for a dog?"}, {"c": "Dogs", "q": "What's the funniest thing a dog has ever done to you?"}, {"c": "Dogs", "q": "What's your dream dog breed, no rules?"}, {"c": "Dogs", "q": "What's the best kind of dog greeting?"}, {"c": "Dogs", "q": "What's the worst thing your dog has ever eaten?"}, {"c": "Dogs", "q": "What's your dog's signature move at the vet?"}, {"c": "Dogs", "q": "What's the best pet-friendly patio in town?"}, {"c": "Dogs", "q": "What's a dog behavior that always makes you laugh?"}, {"c": "Dogs", "q": "If your dog could talk for one minute, what would it say?"}, {"c": "Baking", "q": "What's your signature dessert that everyone asks you to bring?"}, {"c": "Baking", "q": "What's your baking nemesis?"}, {"c": "Baking", "q": "What's the best thing you've ever pulled out of the oven?"}, {"c": "Baking", "q": "What's your go-to recipe when you're short on time?"}, {"c": "Baking", "q": "What's the cookie that divides a room?"}, {"c": "Baking", "q": "What's the most impressive thing you've baked?"}, {"c": "Baking", "q": "What's a baking show you'd compete on?"}, {"c": "Baking", "q": "What's your decorating style: neat, or abstract chaos?"}, {"c": "Baking", "q": "What's the one ingredient you always buy doubles of?"}, {"c": "Baking", "q": "What's the dessert you'd make for a new friend?"}, {"c": "Gardening", "q": "What's one plant you've accidentally killed more than once?"}, {"c": "Gardening", "q": "What's the plant you're most proud of keeping alive?"}, {"c": "Gardening", "q": "What's the first thing you grow every spring?"}, {"c": "Gardening", "q": "What's your garden center weakness?"}, {"c": "Gardening", "q": "What's the best gardening tip you've ever gotten?"}, {"c": "Gardening", "q": "What's a plant that sounds fake but is real?"}, {"c": "Gardening", "q": "What's your dream garden if you had all the space?"}, {"c": "Gardening", "q": "What's the smell that says summer to you?"}, {"c": "Gardening", "q": "What's the plant you'd recommend to a total beginner?"}, {"c": "Gardening", "q": "What's the weirdest thing growing in your yard?"}, {"c": "Spontaneity", "q": "You both have a completely free Saturday. What's the adventure?"}, {"c": "Spontaneity", "q": "What's the last thing you did on a whim?"}, {"c": "Spontaneity", "q": "What's the best road trip you've ever taken with no plan?"}, {"c": "Spontaneity", "q": "What's something you'd try if a friend said come on, let's go?"}, {"c": "Spontaneity", "q": "What's the most spontaneous thing on your bucket list?"}, {"c": "Spontaneity", "q": "What's a yes you're glad you said without thinking?"}, {"c": "Spontaneity", "q": "What's the perfect last-minute plan for a weeknight?"}, {"c": "Spontaneity", "q": "What's a class or hobby you'd try this weekend?"}, {"c": "Spontaneity", "q": "What's the most fun you can have with no reservation?"}, {"c": "Spontaneity", "q": "What's a spur-of-the-moment food craving you always honor?"}, {"c": "Live music", "q": "What's a band or artist you'd buy tickets for the second they drop?"}, {"c": "Live music", "q": "What's the best live show you've ever seen?"}, {"c": "Live music", "q": "What's your dream concert lineup?"}, {"c": "Live music", "q": "What's one concert you're still telling people about?"}, {"c": "Live music", "q": "What song always gets you dancing?"}, {"c": "Live music", "q": "What's the best venue in Buffalo for live music?"}, {"c": "Live music", "q": "What's a song that brings you right back to a memory?"}, {"c": "Live music", "q": "What's your concert go-to: earplugs or loud and proud?"}, {"c": "Live music", "q": "What's an artist everyone loves that you just don't get?"}, {"c": "Live music", "q": "What's the album you play front to back?"}, {"c": "Movies and TV", "q": "What movie do you watch every time it's on?"}, {"c": "Movies and TV", "q": "What show do you wish you could watch again for the first time?"}, {"c": "Movies and TV", "q": "What's the movie you quote the most?"}, {"c": "Movies and TV", "q": "What's the best movie snack combo?"}, {"c": "Movies and TV", "q": "What's a show you'll drop everything for?"}, {"c": "Movies and TV", "q": "What's the scariest movie that still gets you?"}, {"c": "Movies and TV", "q": "What's a movie that made you ugly cry?"}, {"c": "Movies and TV", "q": "What's your comfort show when you're sick?"}, {"c": "Movies and TV", "q": "What's the one movie everyone should watch once?"}, {"c": "Movies and TV", "q": "What's a reality show you'd go on for one day?"}, {"c": "Restaurants and food", "q": "What's the Buffalo spot you wish more people knew about?"}, {"c": "Restaurants and food", "q": "What's your go-to order at a new restaurant?"}, {"c": "Restaurants and food", "q": "What's the best wings in town, with no hedging?"}, {"c": "Restaurants and food", "q": "What's the dish you can't stop thinking about?"}, {"c": "Restaurants and food", "q": "What's your food fight: ranch or blue cheese?"}, {"c": "Restaurants and food", "q": "What's the best brunch in Buffalo?"}, {"c": "Restaurants and food", "q": "What's a food you'll never share, even with a friend?"}, {"c": "Restaurants and food", "q": "What's the best late-night bite around town?"}, {"c": "Restaurants and food", "q": "What's a restaurant you'd take every out-of-town friend to?"}, {"c": "Restaurants and food", "q": "What's the most overrated food trend, in your honest opinion?"}, {"c": "Fitness and workouts", "q": "What's your favorite way to move your body?"}, {"c": "Fitness and workouts", "q": "What's the workout that always leaves you feeling great?"}, {"c": "Fitness and workouts", "q": "What's the best advice you've gotten from a coach or trainer?"}, {"c": "Fitness and workouts", "q": "What's your go-to hype song for a workout?"}, {"c": "Fitness and workouts", "q": "What's a class in town you'd try with a friend?"}, {"c": "Fitness and workouts", "q": "What's your rest day look like?"}, {"c": "Fitness and workouts", "q": "What's the silliest fitness injury you've had?"}, {"c": "Fitness and workouts", "q": "What's your biggest fitness goal right now?"}, {"c": "Fitness and workouts", "q": "What's the best workout buddy move someone could make?"}, {"c": "Fitness and workouts", "q": "What's a fitness myth you wish would go away?"}, {"c": "Yoga and wellness", "q": "What's your favorite way to unwind?"}, {"c": "Yoga and wellness", "q": "What's a self-care habit you swear by?"}, {"c": "Yoga and wellness", "q": "What's the best journal prompt you've ever tried?"}, {"c": "Yoga and wellness", "q": "What's your ideal slow morning?"}, {"c": "Yoga and wellness", "q": "What's a soothing routine you'd recommend to anyone?"}, {"c": "Yoga and wellness", "q": "What's the scent, candle or playlist that calms you down?"}, {"c": "Yoga and wellness", "q": "What's the best piece of wellness advice you've ignored?"}, {"c": "Yoga and wellness", "q": "What's your favorite way to start the day calmly?"}, {"c": "Yoga and wellness", "q": "What's a small treat you give yourself just because?"}, {"c": "Yoga and wellness", "q": "What's the one thing that instantly resets a bad mood?"}, {"c": "Volunteering", "q": "What cause do you care about most?"}, {"c": "Volunteering", "q": "What's a local group or event you'd love to support together?"}, {"c": "Volunteering", "q": "What's the best volunteer day you've ever had?"}, {"c": "Volunteering", "q": "What's a skill you'd happily lend to a neighborhood organization?"}, {"c": "Volunteering", "q": "What's a donation you feel great about?"}, {"c": "Volunteering", "q": "What's a community project in Buffalo you admire?"}, {"c": "Volunteering", "q": "What's a small act of kindness you'll never forget?"}, {"c": "Volunteering", "q": "What's a charity event you'd organize if you could?"}, {"c": "Volunteering", "q": "What's something you'd love to do for a neighbor?"}, {"c": "Volunteering", "q": "What's a cause you wish more people talked about?"}, {"c": "Crafts and making things", "q": "What's on your worktable right now?"}, {"c": "Crafts and making things", "q": "What's the craft you'd teach a friend?"}, {"c": "Crafts and making things", "q": "What's the project you're proudest of?"}, {"c": "Crafts and making things", "q": "What's your favorite craft store aisle?"}, {"c": "Crafts and making things", "q": "What's a thing you made that made someone cry in a good way?"}, {"c": "Crafts and making things", "q": "What's the project you gave up on and still think about?"}, {"c": "Crafts and making things", "q": "What's a handmade gift you loved giving?"}, {"c": "Crafts and making things", "q": "What skill would you learn in a weekend workshop?"}, {"c": "Crafts and making things", "q": "What's the worst project you've ever shipped?"}, {"c": "Crafts and making things", "q": "What's a hobby you've wanted to try forever?"}, {"c": "Buffalo sports", "q": "What's your game day routine?"}, {"c": "Buffalo sports", "q": "What's a Buffalo sports moment you'll never forget?"}, {"c": "Buffalo sports", "q": "What's the best chant to hear in a stadium?"}, {"c": "Buffalo sports", "q": "What's the one game you're still not over?"}, {"c": "Buffalo sports", "q": "What's your go-to stadium snack?"}, {"c": "Buffalo sports", "q": "What's the best way to watch a game with friends?"}, {"c": "Buffalo sports", "q": "What's a Buffalo team you'll always root for?"}, {"c": "Buffalo sports", "q": "What's the best game day outfit rule?"}, {"c": "Buffalo sports", "q": "What's the toughest weather you've watched a game in?"}, {"c": "Buffalo sports", "q": "What's your bold prediction for this season?"}, {"c": "Western New York", "q": "What's the best hidden gem around Buffalo?"}, {"c": "Western New York", "q": "What's a WNY tradition you'd share with a newcomer?"}, {"c": "Western New York", "q": "What's the best festival in town?"}, {"c": "Western New York", "q": "What's your favorite place to see the leaves change?"}, {"c": "Western New York", "q": "What's the best market or farm stand around here?"}, {"c": "Western New York", "q": "What's your favorite neighborhood to walk around?"}, {"c": "Western New York", "q": "What's the best place to grab a view in WNY?"}, {"c": "Western New York", "q": "What's a small town nearby worth the drive?"}, {"c": "Western New York", "q": "What's a local shop you'd recommend to anyone?"}, {"c": "Western New York", "q": "What's your favorite thing to show visitors?"}, {"c": "Board games", "q": "What's your favorite game to bring to a game night?"}, {"c": "Board games", "q": "What's the one game that always starts a friendly rivalry?"}, {"c": "Board games", "q": "What's your strategy: play nice or play to win?"}, {"c": "Board games", "q": "What's a game that's better with snacks and a lot of talking?"}, {"c": "Board games", "q": "What's the most intense round of anything you've played?"}, {"c": "Board games", "q": "What's a card game you'd teach on the first night?"}, {"c": "Board games", "q": "What's your game night dream team?"}, {"c": "Board games", "q": "What's a game you'd buy in a heartbeat?"}, {"c": "Board games", "q": "What's the rule you'd add to any game to make it more fun?"}, {"c": "Board games", "q": "What's your winning move when you're behind?"}, {"c": "Trivia", "q": "What's a category you'd crush at trivia night?"}, {"c": "Trivia", "q": "What's the most useless fact you know cold?"}, {"c": "Trivia", "q": "What's a fact you learned recently that surprised you?"}, {"c": "Trivia", "q": "What's your trivia team name?"}, {"c": "Trivia", "q": "What's an answer you'll never believe is true?"}, {"c": "Trivia", "q": "What's a topic you could give a fifteen-minute talk on?"}, {"c": "Trivia", "q": "What's the best question you've ever been asked in a quiz?"}, {"c": "Trivia", "q": "What's your go-to guess when you have no idea?"}, {"c": "Trivia", "q": "What's something everybody should know how to do?"}, {"c": "Trivia", "q": "What's the best fact you've ever learned from a waitress?"}, {"c": "Thrifting and shopping", "q": "What's the best thrift find you've ever scored?"}, {"c": "Thrifting and shopping", "q": "What's your favorite kind of shop to wander?"}, {"c": "Thrifting and shopping", "q": "What's the one thing you always hunt for?"}, {"c": "Thrifting and shopping", "q": "What's a cheap thing you'd pay too much for?"}, {"c": "Thrifting and shopping", "q": "What's the best deal you've ever talked your way into?"}, {"c": "Thrifting and shopping", "q": "What's a store you could spend hours in?"}, {"c": "Thrifting and shopping", "q": "What's your shopping style: list or wander?"}, {"c": "Thrifting and shopping", "q": "What's the funniest thing you've seen for sale?"}, {"c": "Thrifting and shopping", "q": "What's an item you'd rescue from the clearance rack every time?"}, {"c": "Thrifting and shopping", "q": "What's a thing you bought on a whim and actually love?"}, {"c": "Art and museums", "q": "What's the last exhibit or gallery you loved?"}, {"c": "Art and museums", "q": "What's a piece of art that stuck with you?"}, {"c": "Art and museums", "q": "What's your museum visit pace: one room or the whole place?"}, {"c": "Art and museums", "q": "What's a local artist or maker you admire?"}, {"c": "Art and museums", "q": "What's the best public art in Buffalo?"}, {"c": "Art and museums", "q": "What's an art class you'd take for fun?"}, {"c": "Art and museums", "q": "What's a color palette that feels like you?"}, {"c": "Art and museums", "q": "What's the weirdest art you've ever seen?"}, {"c": "Art and museums", "q": "What's a creative date idea around town?"}, {"c": "Art and museums", "q": "What's something beautiful you saw this week?"}, {"c": "Photography", "q": "What's the photo you're proudest of taking?"}, {"c": "Photography", "q": "What's your favorite thing to photograph?"}, {"c": "Photography", "q": "What's the best photo spot in WNY?"}, {"c": "Photography", "q": "What's the photo you wish you'd taken?"}, {"c": "Photography", "q": "What's your camera: phone, film, or fancy?"}, {"c": "Photography", "q": "What's the photo that always makes you smile?"}, {"c": "Photography", "q": "What's a scene from your week you'd frame?"}, {"c": "Photography", "q": "What's the best pose for a group photo?"}, {"c": "Photography", "q": "What's a photo trend you'd actually try?"}, {"c": "Photography", "q": "What's the last picture you saved just because?"}, {"c": "Camping and outdoors", "q": "What's your camping style: tent, cabin, or hotel with s'mores?"}, {"c": "Camping and outdoors", "q": "What's the best campfire snack?"}, {"c": "Camping and outdoors", "q": "What's a park near Buffalo you'd pitch a tent in?"}, {"c": "Camping and outdoors", "q": "What's the one thing you always forget to pack?"}, {"c": "Camping and outdoors", "q": "What's a fire-building trick you swear by?"}, {"c": "Camping and outdoors", "q": "What's the best sunrise or sunset you've seen outside?"}, {"c": "Camping and outdoors", "q": "What's your bug spray strategy?"}, {"c": "Camping and outdoors", "q": "What's a camping meal that sounds bad but tastes great?"}, {"c": "Camping and outdoors", "q": "What's a trail or park you'd bring a friend to?"}, {"c": "Camping and outdoors", "q": "What's the wilderness skill you'd want in your back pocket?"}, {"c": "Lake life and boating", "q": "What's the best lake day you've had around here?"}, {"c": "Lake life and boating", "q": "What's your ideal boat snack?"}, {"c": "Lake life and boating", "q": "What's the first place you'd head on Lake Erie?"}, {"c": "Lake life and boating", "q": "What's a water activity you'd try this summer?"}, {"c": "Lake life and boating", "q": "What's the best swim spot within an hour of Buffalo?"}, {"c": "Lake life and boating", "q": "What's your go-to beach read?"}, {"c": "Lake life and boating", "q": "What's the best way to spend a rainy day at the lake?"}, {"c": "Lake life and boating", "q": "What's a dockside spot you'd recommend?"}, {"c": "Lake life and boating", "q": "What's the playlist for a day on the water?"}, {"c": "Lake life and boating", "q": "What's a lake memory that makes you laugh?"}, {"c": "Buffalo winters", "q": "What's your winter survival essential?"}, {"c": "Buffalo winters", "q": "What's the best thing to do in Buffalo when it snows?"}, {"c": "Buffalo winters", "q": "What's your snow shoveling strategy?"}, {"c": "Buffalo winters", "q": "What's the coziest spot in town on a cold day?"}, {"c": "Buffalo winters", "q": "What's a winter activity you actually look forward to?"}, {"c": "Buffalo winters", "q": "What's the best soup in Buffalo?"}, {"c": "Buffalo winters", "q": "What's your winter driving rule?"}, {"c": "Buffalo winters", "q": "What's the snow day movie lineup?"}, {"c": "Buffalo winters", "q": "What's the best winter walk in the area?"}, {"c": "Buffalo winters", "q": "What's the first sign of spring you look for?"}, {"c": "Karaoke and dancing", "q": "What's your karaoke song, no shame?"}, {"c": "Karaoke and dancing", "q": "What's the song that gets you on the dance floor every time?"}, {"c": "Karaoke and dancing", "q": "What's the best dance move you've ever busted out?"}, {"c": "Karaoke and dancing", "q": "What's a duet you'd sing with a friend?"}, {"c": "Karaoke and dancing", "q": "What's the best wedding dance song ever?"}, {"c": "Karaoke and dancing", "q": "What's your karaoke warm-up song?"}, {"c": "Karaoke and dancing", "q": "What's a dance class you'd try with a friend?"}, {"c": "Karaoke and dancing", "q": "What's the song that always puts you in a good mood?"}, {"c": "Karaoke and dancing", "q": "What's the most embarrassing dance you'll still do?"}, {"c": "Karaoke and dancing", "q": "What's the perfect song to end a night out?"}, {"c": "Podcasts and audiobooks", "q": "What's a podcast you tell everyone about?"}, {"c": "Podcasts and audiobooks", "q": "What's the best audiobook you've ever listened to?"}, {"c": "Podcasts and audiobooks", "q": "What's your listening routine on a walk or drive?"}, {"c": "Podcasts and audiobooks", "q": "What's a topic you'd listen to a whole series on?"}, {"c": "Podcasts and audiobooks", "q": "What's a podcast episode that stuck with you?"}, {"c": "Podcasts and audiobooks", "q": "What's the voice that could read you the phone book?"}, {"c": "Podcasts and audiobooks", "q": "What's a book you'd rather listen to than read?"}, {"c": "Podcasts and audiobooks", "q": "What's the last thing you learned from a podcast?"}, {"c": "Podcasts and audiobooks", "q": "What's a show you've binged in a week?"}, {"c": "Podcasts and audiobooks", "q": "What's the podcast you save for long drives?"}, {"c": "Home and decorating", "q": "What's your favorite corner of your home?"}, {"c": "Home and decorating", "q": "What's a decor trend you'd actually use?"}, {"c": "Home and decorating", "q": "What's the thing in your house that gets the most compliments?"}, {"c": "Home and decorating", "q": "What's your house color palette, honest answer?"}, {"c": "Home and decorating", "q": "What's a small project that made a big difference?"}, {"c": "Home and decorating", "q": "What's your plant or shelf styling secret?"}, {"c": "Home and decorating", "q": "What's the coziest blanket in your house?"}, {"c": "Home and decorating", "q": "What's the one room you'd redecorate first?"}, {"c": "Home and decorating", "q": "What's a candle scent that says home?"}, {"c": "Home and decorating", "q": "What's the best home purchase you've made?"}, {"c": "Cats and pets", "q": "What's your cat's weirdest habit?"}, {"c": "Cats and pets", "q": "What's the funniest thing your pet has done this week?"}, {"c": "Cats and pets", "q": "What's the best pet photo you've taken?"}, {"c": "Cats and pets", "q": "What's your cat's secret talent?"}, {"c": "Cats and pets", "q": "What's the best name for a rescue cat?"}, {"c": "Cats and pets", "q": "What's your pet's favorite toy, no matter the cost?"}, {"c": "Cats and pets", "q": "What's the funniest thing you've seen a pet do?"}, {"c": "Cats and pets", "q": "What's your pet's schedule, as far as you can tell?"}, {"c": "Cats and pets", "q": "What's a pet that's brought you the most joy?"}, {"c": "Cats and pets", "q": "What's your pet's honest opinion of guests?"}, {"c": "Girls' night and hosting", "q": "What makes a girls' night perfect?"}, {"c": "Girls' night and hosting", "q": "What's your go-to hostess move?"}, {"c": "Girls' night and hosting", "q": "What's the best theme night you've ever been to?"}, {"c": "Girls' night and hosting", "q": "What's the playlist for a girls' night in?"}, {"c": "Girls' night and hosting", "q": "What's a game or movie everyone actually agrees on?"}, {"c": "Girls' night and hosting", "q": "What's the snack spread you'd build for a night in?"}, {"c": "Girls' night and hosting", "q": "What's the best conversation starter at a dinner party?"}, {"c": "Girls' night and hosting", "q": "What's your favorite kind of group plan?"}, {"c": "Girls' night and hosting", "q": "What's a girls' night tradition you'd start?"}, {"c": "Girls' night and hosting", "q": "What's the best surprise a friend could bring to a get-together?"}, {"c": "Planner or spontaneous", "q": "What's the last thing you planned down to the minute?"}, {"c": "Planner or spontaneous", "q": "What's the one thing you'll never wing?"}, {"c": "Planner or spontaneous", "q": "What's the best trip you've taken with a loose plan?"}, {"c": "Planner or spontaneous", "q": "What's the first thing you write in a new calendar?"}, {"c": "Planner or spontaneous", "q": "What's a plan you'd happily throw out the window?"}, {"c": "Planner or spontaneous", "q": "What's the most spontaneous thing you've done this year?"}, {"c": "Planner or spontaneous", "q": "What's the ideal amount of notice for a plan?"}, {"c": "Planner or spontaneous", "q": "What's the best surprise you've ever given?"}, {"c": "Planner or spontaneous", "q": "What's your move when a plan changes at the last minute?"}, {"c": "Planner or spontaneous", "q": "What's the one errand you'd do together on a whim?"}, {"c": "Early bird or night owl", "q": "What's the best thing about early mornings?"}, {"c": "Early bird or night owl", "q": "What's the best thing about late nights?"}, {"c": "Early bird or night owl", "q": "What's your ideal wake-up time on a day off?"}, {"c": "Early bird or night owl", "q": "What's the latest you've ever stayed up for a good book?"}, {"c": "Early bird or night owl", "q": "What's your morning drink if coffee doesn't count?"}, {"c": "Early bird or night owl", "q": "What's your favorite thing to do after midnight?"}, {"c": "Early bird or night owl", "q": "What's the best sunrise spot around here?"}, {"c": "Early bird or night owl", "q": "What's a good late-night snack?"}, {"c": "Early bird or night owl", "q": "What's the first thing you do in the morning?"}, {"c": "Early bird or night owl", "q": "What's the most fun you've had at 6 AM?"}, {"c": "Homebody or explorer", "q": "What's your perfect rainy-day plan?"}, {"c": "Homebody or explorer", "q": "What's the one outing that always gets you out the door?"}, {"c": "Homebody or explorer", "q": "What's your favorite kind of night in?"}, {"c": "Homebody or explorer", "q": "What's a local adventure you'd try on a whim?"}, {"c": "Homebody or explorer", "q": "What's the best low-key plan with a friend?"}, {"c": "Homebody or explorer", "q": "What's a place nearby you've never explored?"}, {"c": "Homebody or explorer", "q": "What's your go-to cozy meal?"}, {"c": "Homebody or explorer", "q": "What's the coolest thing you've discovered near home?"}, {"c": "Homebody or explorer", "q": "What's your treat after a long week?"}, {"c": "Homebody or explorer", "q": "What's a comfortable way to spend a whole day off?"}, {"c": "Silly and playful", "q": "What's the silliest joke you know?"}, {"c": "Silly and playful", "q": "What's the weirdest thing you'd do for a free taco?"}, {"c": "Silly and playful", "q": "What's the best prank that went right?"}, {"c": "Silly and playful", "q": "What's the funniest thing you did as a kid?"}, {"c": "Silly and playful", "q": "What's a harmless superstition you follow?"}, {"c": "Silly and playful", "q": "What's the best silly thing to do with a friend?"}, {"c": "Silly and playful", "q": "What's the worst dance move you'll still do?"}, {"c": "Silly and playful", "q": "What's the funniest app on your phone?"}, {"c": "Silly and playful", "q": "What's the best made-up game you've played?"}, {"c": "Silly and playful", "q": "What's the funniest thing you've seen in a parking lot?"}, {"c": "Curious and competitive", "q": "What's something new you've tried recently?"}, {"c": "Curious and competitive", "q": "What's a game you absolutely refuse to lose?"}, {"c": "Curious and competitive", "q": "What's the best question you've ever asked a stranger?"}, {"c": "Curious and competitive", "q": "What's a competition you'd sign up for with a friend?"}, {"c": "Curious and competitive", "q": "What's the last rabbit hole you fell down?"}, {"c": "Curious and competitive", "q": "What's something you're determined to master?"}, {"c": "Curious and competitive", "q": "What's the best fun fact you've heard this year?"}, {"c": "Curious and competitive", "q": "What's the most satisfying victory you've had?"}, {"c": "Curious and competitive", "q": "What's a topic you can't stop learning about?"}, {"c": "Curious and competitive", "q": "What's a bet you'd gladly make for bragging rights?"}];
+  var yours = [["Coffee", "What's your go-to coffee shop for a two-hour gossip session?"], ["Reading", "What book would you give anything to read again for the first time?"], ["Hiking", "What's one WNY hiking spot that's actually worth the hype?"], ["Travel", "You two have a three-day weekend to plan a girls' trip. Where are you going?"], ["Cooking", "If you hosted a girls' night, what dish would you make to impress everyone?"], ["Dogs", "What's your dog's most ridiculous personality trait?"], ["Baking", "What's your signature dessert that everyone asks you to bring?"], ["Gardening", "What's one plant you've accidentally killed more than once?"], ["Spontaneity", "You both have a completely free Saturday. What's the adventure?"]];
+  var cats = [], seen = {};
+  bank.forEach(function(it){
+    if(!seen[it.c]){ seen[it.c] = []; cats.push(it.c); }
+    seen[it.c].push(it.q);
+  });
+  var total = bank.length;
+  var catCount = cats.length;
+  var yourList = yours.map(function(ex, i){
+    return '<li>' + svg('check',16) + '<span><strong>' + ex[0] + '.</strong> ' + ex[1] + '</span></li>';
+  }).join('');
+  var details = cats.map(function(c){
+    var qs = seen[c];
+    return '<details class="ibcat"><summary><strong>' + c + '</strong> <span class="ibmeta">' + qs.length + ' questions</span></summary>'
+      + '<ol class="iblist">' + qs.map(function(q){ return '<li>' + q + '</li>'; }).join('') + '</ol></details>';
+  }).join('');
+  var sampleCats = ['Coffee', 'Hiking', 'Reading', 'Travel'];
+  var rot = sampleCats.map(function(c){
+    var qs = seen[c].slice(0, 3);
+    return '<div class="ibrot"><strong>' + c + '</strong><span class="ibmeta">First three rotations for three different pairs who share it</span>'
+      + '<ol class="iblist">' + qs.map(function(q){ return '<li>' + q + '</li>'; }).join('') + '</ol></div>';
   }).join('');
   return `
   <div class="page wide">
     <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
-    <h1>Icebreaker examples: 18 samples from the free version</h1>
-    <p class="lede">You asked to see the free version before deciding on an AI service. Here are 18 sample icebreakers, each written from a different combination of shared interests and personality traits. Every name, interest and pair is fictional sample data. Read them the way a member would: would you smile, and would you have something to say back?</p>
+    <h1>Icebreakers: a curated bank of ${total} questions</h1>
+    <p class="lede">Your 2:56 PM notes were clear: the first 18 samples read like an interview. They introduced both members by name, explained what they had in common, and asked more than one question. This build retires those samples and rebuilds the free version around your nine examples: one short, playful question, no names, no list of commonalities, and a curated bank of ${total} questions across ${catCount} interest areas.</p>
+
     <section class="notecard" style="margin-top:24px">
-      <h2>How the free version writes one</h2><div class="src">No AI service. Fixed templates filled with what both profiles already show</div>
+      <h2>Your nine examples are the model</h2><div class="src">Your December 28 2:56 PM email. Every one is in the bank as written</div>
+      <ul>${yourList}</ul>
+    </section>
+
+    <section class="notecard" style="margin-top:18px">
+      <h2>What changed from the first 18 samples</h2><div class="src">Your notes, wired in</div>
+      <ul>
+        <li>${svg('check',17)}<span><strong>One question only.</strong> No second or third question stacked on top.</span></li>
+        <li>${svg('check',17)}<span><strong>No names in the question.</strong> The chat already shows who she is talking with, so the question does not open by introducing both members.</span></li>
+        <li>${svg('check',17)}<span><strong>No explaining what they have in common.</strong> The shared interest is the reason the question gets picked, not a preamble the member has to read.</span></li>
+        <li>${svg('check',17)}<span><strong>Shorter, more playful, more varied.</strong> Questions are written the way your examples are: concrete, funny, easy to answer in one line.</span></li>
+        <li>${svg('check',17)}<span><strong>Curated by hand, not generated.</strong> ${total} questions across ${catCount} interest areas, ten per area. You can add to, edit, or cut any question.</span></li>
+      </ul>
+    </section>
+
+    <section class="notecard" style="margin-top:18px">
+      <h2>How the free version picks one</h2><div class="src">No AI service. Public profile interests and light visible traits only</div>
       <ul>
         <li>${svg('check',17)}<span><strong>Trigger:</strong> only when two eligible members mutually favorite each other and become friends. Never before, never for one sided favorites.</span></li>
-        <li>${svg('check',17)}<span><strong>What it reads:</strong> first names, shared interests both members show on their profiles, and a few light personality traits such as planner or spontaneous, morning person, quiet or outgoing. All of it is public to approved members.</span></li>
-        <li>${svg('check',17)}<span><strong>What it never reads:</strong> questionnaire answers, scores, importance ratings, politics, religion, exact birthday or ZIP, or anything marked private. Sensitive hobbies are never highlighted.</span></li>
-        <li>${svg('check',17)}<span><strong>Variety:</strong> each shared interest has several question templates and several phrasings, and the builder rotates so two friends are not handed the same question shape each time.</span></li>
-        <li>${svg('check',17)}<span><strong>Fallback:</strong> when no shared interest is visible, a warm general opening question is used, like Example 18.</span></li>
-        <li>${svg('check',17)}<span><strong>Label:</strong> every one appears as a Buffalo Besties icebreaker, with no promise of an automatic follow up.</span></li>
+        <li>${svg('check',17)}<span><strong>What it reads:</strong> shared interest tags both members show on their profiles, and a few light traits such as planner or spontaneous, early bird or night owl, homebody or explorer. All public to approved members.</span></li>
+        <li>${svg('check',17)}<span><strong>What it never reads:</strong> questionnaire answers, scores, importance ratings, politics, religion, exact birthday or ZIP, or anything marked private. A private answer can never surface in a question.</span></li>
+        <li>${svg('check',17)}<span><strong>No repeats:</strong> every pair keeps a history of questions already served, and each member has a cooldown window, so a question she has seen recently is skipped for any new pair. With ${total} in the bank, a pair can become friends and never see the same question twice.</span></li>
+        <li>${svg('check',17)}<span><strong>Rotation:</strong> where a pair shares more than one interest or trait, the picker rotates across them instead of always leading with the same one.</span></li>
+        <li>${svg('check',17)}<span><strong>Fallback:</strong> if nothing shared is visible, one warm, playful general question is used, still one question and no names.</span></li>
+        <li>${svg('check',17)}<span><strong>Label:</strong> every one appears as a Buffalo Besties icebreaker, with no automatic follow up.</span></li>
       </ul>
     </section>
+
+    <section class="notecard" style="margin-top:18px">
+      <h2>Rotation in action</h2><div class="src">Same shared interest, three different pairs, three different questions</div>
+      <div class="ibrotgrid">${rot}</div>
+    </section>
+
     <section style="margin-top:22px">
-      <h2 class="band-head" style="display:block">18 sample icebreakers</h2>
-      <div class="ibgrid">${cards}</div>
+      <h2 class="band-head" style="display:block">The bank: ${total} questions in ${catCount} interest areas</h2>
+      <p class="fineprint" style="margin-bottom:12px">Tap any interest area to open its ten questions. Sample copy for evaluation; the bank is fiction free and member free.</p>
+      <div class="ibcats">${details}</div>
     </section>
+
     <section class="notecard" style="margin-top:22px">
-      <h2>What to judge</h2><div class="src">The three questions that decide whether free is enough</div>
+      <h2>What to judge</h2><div class="src">Two questions for you</div>
       <ul>
-        <li>${svg('info',17)}<span><strong>Voice:</strong> do these sound like Buffalo Besties, and would a member read them as natural and conversational?</span></li>
-        <li>${svg('info',17)}<span><strong>Variety:</strong> do 18 read as varied, or do any feel like the same question wearing different interests?</span></li>
-        <li>${svg('info',17)}<span><strong>Safety:</strong> does any example lean on something that should stay private, or feel too personal for a first message?</span></li>
-        <li>${svg('check',17)}<span><strong>Cost:</strong> $0. If the free version passes your read, no separate AI service is needed. An AI writer stays optional later, about $1 per 1,000 icebreakers with a monthly cap.</span></li>
+        <li>${svg('info',17)}<span><strong>Voice:</strong> do these match the nine examples you sent, and are any of the ${total} too wordy, too safe, or too similar to another?</span></li>
+        <li>${svg('info',17)}<span><strong>Topics:</strong> is there anything you want kept out of the bank, such as drinking, money, or kids?</span></li>
+        <li>${svg('check',17)}<span><strong>Cost:</strong> $0. The bank is curated copy, so no AI service is needed. An AI writer stays optional later, about $1 per 1,000 icebreakers with a monthly cap.</span></li>
       </ul>
     </section>
-    <p class="fineprint">Sample copy for evaluation. Names, profiles and pairs are fictional. No member data is used on this page.</p>
+    <p class="fineprint">Sample copy for evaluation. No member data is used on this page. The previous 18 samples are retired.</p>
   </div>`;
 }
 
@@ -1393,15 +1434,36 @@ function accountantView(){
     'How frequently will I need to file sales tax returns?',
     'Will I need to make estimated income tax payments?'
   ];
+  var shortList = [
+    'Can I use my existing New York sales tax registration before the LLC exists, and will Buffalo Besties LLC need a new Certificate of Authority and EIN?',
+    'Can I run a completely free private beta before establishing the LLC?',
+    'Are our $5 nonrefundable event reservation fees subject to sales tax, and does the networking event exemption apply to friendship events?',
+    'Are The Perfect Bestie subscriptions subject to sales tax as online matching or information services?',
+    'What happens if an event price includes food, drinks, activities or merchandise?',
+    'Should sales tax be included in our advertised prices or added at checkout?',
+    'Which startup and operating expenses are deductible, and how should expenses from before the LLC be documented?',
+    'Should Buffalo Besties have separate banking and bookkeeping from my other businesses?',
+    'How often will I file sales tax returns, and will I need to make estimated income tax payments?',
+    'How do we determine the correct sales tax rate for members in different counties?'
+  ];
   function qlist(arr, start){
     return arr.map(function(q, i){ return '<li>' + svg('info',16) + '<span><strong>' + (start + i) + '.</strong> ' + q + '</span></li>'; }).join('');
+  }
+  function slist(arr){
+    return arr.map(function(q, i){ return '<li>' + svg('check',16) + '<span><strong>' + (i + 1) + '.</strong> ' + q + '</span></li>'; }).join('');
   }
   return `
   <div class="page wide">
     <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
-    <h1>Accountant review: questions to bring</h1>
-    <p class="lede">Your 2:21 PM email asked for an accountant review as its own step, separate from the attorney review, and for a full list of questions. All 22 are below, grouped the way you grouped them, plus how the payment system is being built around the answers. This is a question list for your accountant, not tax or legal advice.</p>
+    <h1>Accountant review: two versions</h1>
+    <p class="lede">Your 2:56 PM reply asked for both lengths: a short one page version for someone you know who is willing to offer free advice, and the comprehensive version for a formal accountant consultation. Both are below, along with how the payment system is being built around the answers. This is a question list for your accountant, not tax or legal advice.</p>
+
     <section class="notecard" style="margin-top:24px">
+      <h2>Short one page version</h2><div class="src">Ten highest priority questions for a quick informal conversation. Fits on one page</div>
+      <ul>${slist(shortList)}</ul>
+    </section>
+
+    <section class="notecard" style="margin-top:18px">
       <h2>What you told me</h2><div class="src">Your December 28 2:21 PM email</div>
       <ul>
         <li>${svg('check',17)}<span>You already have a New York sales tax registration, which you believe is under your sole proprietorship.</span></li>
@@ -1409,18 +1471,17 @@ function accountantView(){
         <li>${svg('check',17)}<span>Actual tax collection settings wait until after this review. Nothing is collected or configured on assumptions.</span></li>
       </ul>
     </section>
+
     <section class="notecard" style="margin-top:18px">
-      <h2>Sales tax</h2><div class="src">Questions 1 to 10</div>
+      <h2>Comprehensive version</h2><div class="src">All 22 questions, grouped the way you wrote them, for a formal accountant consultation</div>
+      <h3 style="margin-top:12px">Sales tax</h3><div class="src">Questions 1 to 10</div>
       <ul>${qlist(salesTax, 1)}</ul>
-    </section>
-    <section class="notecard" style="margin-top:18px">
-      <h2>Business registration</h2><div class="src">Questions 11 to 14</div>
+      <h3 style="margin-top:16px">Business registration</h3><div class="src">Questions 11 to 14</div>
       <ul>${qlist(registration, 11)}</ul>
-    </section>
-    <section class="notecard" style="margin-top:18px">
-      <h2>Income, expenses and bookkeeping</h2><div class="src">Questions 15 to 22</div>
+      <h3 style="margin-top:16px">Income, expenses and bookkeeping</h3><div class="src">Questions 15 to 22</div>
       <ul>${qlist(bookkeeping, 15)}</ul>
     </section>
+
     <section class="notecard" style="margin-top:18px">
       <h2>How the payment system is prepared</h2><div class="src">Your instructions for Stripe, recorded</div>
       <ul>
@@ -1431,7 +1492,7 @@ function accountantView(){
         <li>${svg('info',17)}<span><strong>Pre-launch checklist:</strong> attorney review and accountant review are two separate items. Neither is skipped and neither waits on the other.</span></li>
       </ul>
     </section>
-    <p class="fineprint">Prepared for Sierra to share with her accountant. Full copy is also saved as accountant-questions.md in the project folder. Not tax or legal advice.</p>
+    <p class="fineprint">Prepared for Sierra to share with her accountant. Both versions are also saved as accountant-questions.md and accountant-questions-short.md in the project folder. Not tax or legal advice.</p>
   </div>`;
 }
 
