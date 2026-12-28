@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 2.1</title>
+<title>Buffalo Besties · Prototype 2.2</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -373,7 +373,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 2.1 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 2.2 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -382,6 +382,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
     <a href="#/checkout?type=deposit" data-rv="checkout">Checkout $5</a>
     <a href="#/checkout?type=match" data-rv="checkout">Beta spot (free)</a>
     <a href="#/app" data-rv="app">Community app (V17)</a>
+    <a href="#/surveys" data-rv="surveys">Survey drafts</a>
     <a href="#/discover" data-rv="discover">Discover preview</a>
     <a href="#/attorney" data-rv="attorney">Attorney summary</a>
     <a href="#/inbox" data-rv="inbox">Support inbox</a>
@@ -494,7 +495,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 2.1, December 27. New in this build: your V17 review prototype posted, so the app is now your V17 build with all 13 V17 changes in the screens, and your latest update is wired in. Personalized icebreakers, the post upgrade favorites prompt, your club email buffalobestieswny@gmail.com and preferred domain buffalobesties716.com are recorded. The Start page has the short version.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 2.2, December 28. New in this build: your answers are wired in, both beta survey drafts are ready for your edit at about 10 questions each with a final anything else box, the cost list now carries real prices and a total, and the page answers whether the beta can start before your LLC is through.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -670,8 +671,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 2.1</h1>'
-  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Static only: no server, no database, no payments, no email.</p>'
+  +     '<h1>What is in prototype 2.2</h1>'
+  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Static only: no server, no database, no payments, no email.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -680,6 +681,15 @@ function notesView(){
   +     '<div class="stat"><strong>41 prompts</strong><span>39 scored categories in The Perfect Bestie</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
+  +     '<section class="notecard">'
+  +         '<h2>From her December 28 1:40 PM reply</h2><div class="src">Dec 28, 1:40 PM ET, message 1a2bdf47a1e20bd2, recorded in 2.2</div>'
+  +     '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Domain and payment account: Sierra takes both herself. She buys the domain and opens the payment account in the club name when ready. Nothing is assumed owned or connected, and no purchase is made on her behalf</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Survey drafts: about 10 questions each, with a final box so testers can add anything else they think is relevant. Both drafts are on the Survey drafts page for her edit before any tester sees them</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Costs: each service is listed with its price and a plain comparison. Total at the start about $5 to $20 a month, up to about $45 with the paid database plan, plus the domain at about $10 to $25 a year. Stripe takes 2.9% plus 30 cents only when a member pays</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Beta before the LLC: a free private beta with no member charges and no payments does not wait on the LLC. Payments stay off or in test mode until it comes through, and her attorney and accountant confirm the timing</span></li>'
+  +       '</ul>'
+  +       '</section>'
   +     '<section class="notecard">'
   +         '<h2>From her December 27 5:36 PM update (Post-Prototype V17 Update Log)</h2><div class="src">Dec 27, 5:36 PM ET, 3 changes and 2 reconfirmations, recorded in 2.1. Her V17 app is now bundled, so the 13 V17 changes show in the screens</div>'
   +     '<ul>'
@@ -868,10 +878,10 @@ function notesView(){
 function startView(){
   var stops = [
     {n:'01', h:'Welcome page', tag:'Same', t:'Your V5 public entrance, unchanged. Start here for the tour, then open the app in stop 2.', l:'Open the welcome page', href:'#/'},
-    {n:'02', h:'The member app (V17)', tag:'Now in sync', t:'Your V17 review prototype is live at your link and is now the app inside this build, so every change from your V17 developer handoff shows in the app screens: the Private beta in progress welcome page, Test Event labels, staff instant publishing, the optional beta checklist, Known Issue notices, real results right away, the 48 hour event change window, and the new personalized icebreakers.', l:'Open your V17 app', href:'#/app'},
-    {n:'03', h:'What to sign up for', tag:'Updated', t:'Your club email buffalobestieswny@gmail.com is open, and your preferred domain buffalobesties716.com is picked but not purchased yet. One account is still yours to open: the payment account. I set up hosting, email sender, database and sign-in, and the code account, then send you invites to approve.', l:'Open the sign-up list', href:'#/accounts'},
-    {n:'04', h:'Support inbox', tag:'Same', t:'Four sample support threads. A complaint about a moderator still goes only to the founder, in Founder, Admin, Reports. A concern about the founder follows the ordinary support route, and Sierra can see it with the reporter name.', l:'Open the inbox demo', href:'#/inbox'},
-    {n:'05', h:'Build notes', tag:'Same', t:'Every update log from December 25 to now, what is still mocked, and where the build goes next. The new V17 update log card is at the top.', l:'Open build notes', href:'#/notes'}
+    {n:'02', h:'The member app (V17)', tag:'Same', t:'Your V17 review prototype inside this build, so every change from your V17 developer handoff shows in the app screens. Use the Demo menu at the top right to switch roles.', l:'Open your V17 app', href:'#/app'},
+    {n:'03', h:'Survey drafts', tag:'New', t:'Both beta survey drafts, ready for your edit. About 10 questions each, with a final box for anything else a tester thinks is relevant.', l:'Open the survey drafts', href:'#/surveys'},
+    {n:'04', h:'What to sign up for', tag:'Updated', t:'You told me you are handling the domain purchase and the payment account yourself. Your club email buffalobestieswny@gmail.com is open. The full cost list, the total at the start, and the answer on starting the beta before your LLC is through are all on this page.', l:'Open the cost and sign-up list', href:'#/accounts'},
+    {n:'05', h:'Build notes', tag:'Updated', t:'Every update log from December 25 to now, what is still mocked, and where the build goes next. Your December 28 answers are at the top.', l:'Open build notes', href:'#/notes'}
   ];
   var list = stops.map(function(st){
     return '<div class="stop"><div class="n">' + st.n + '</div>'
@@ -879,13 +889,12 @@ function startView(){
       + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
   }).join('');
 
-  var changes = [
-    ['Change 01', 'Personalized icebreakers', 'When two mutually consenting Perfect Bestie members become friends and open their private chat, one natural opening question is written for those two people. It uses only shared interests both may see, uses each person first name, and is labeled as a Buffalo Besties icebreaker. No private data, no invented shared facts, no auto follow up, and no pricing change. Your V17 app already shows this.'],
-    ['Change 02', 'Prompt to review existing favorites after upgrading', 'The first time a member gains Perfect Bestie access and already has private favorites not yet activated, a one time prompt appears as part of the upgrade: You already have private favorites! Review them to choose who you would like to activate for a mutual introduction. If you both activate each other, you will automatically become friends and start a private chat with a personalized icebreaker. Buttons: Review favorites and Not now. Shown only when eligible unactivated favorites exist, and it never implies that upgrading reveals who favorited her. Each person still needs her own consent. Specified for the production build.'],
-    ['Change 03', 'Preferred domain and club email', 'Preferred domain buffalobesties716.com, chosen by Sierra and not purchased yet. Existing club Gmail buffalobestieswny@gmail.com. Nothing is assumed to be owned, configured or connected, and no purchases are made on Sierra behalf.'],
-    ['Reconfirmed', 'Private beta is the first milestone, and the surveys are a go', 'The first milestone is the invitation only founding beta, not a public opening. Payment integration stays ready for a later controlled test group. The two survey drafts (app experience, and The Perfect Bestie separately) are prepared now for Sierra to edit before use.']
+  var answers = [
+    ['Answered', 'Domain and payment account', 'You take both yourself. buffalobesties716.com is yours to buy, and you will open the payment account in the club name when you are ready. Nothing is assumed owned or connected.'],
+    ['Answered', 'Survey drafts, about 10 questions each', 'Both surveys are drafted at about 10 questions, with a final box where a tester can add anything else they think is relevant. Ready on the Survey drafts page for your edit before any tester sees them.'],
+    ['Answered', 'Costs and starting the beta before the LLC', 'The full list is on What to sign up for. The private beta is free with no member charges, so payments can stay in test mode or off until your LLC is through. Confirm the timing with your attorney and accountant.']
   ];
-  var chList = changes.map(function(c){
+  var ansList = answers.map(function(c){
     return '<li>' + svg('check',18) + '<strong>' + c[0] + ' · ' + c[1] + '.</strong> ' + c[2] + '</li>';
   }).join('');
 
@@ -893,69 +902,59 @@ function startView(){
   + '<div class="page wide">'
   +   '<a class="back" href="#/">'+svg('back',16)+'Back to the landing page</a>'
   +   '<h1>Start here</h1>'
-  +   '<p class="lede">Prototype 2.1, December 27. Your V17 review prototype has posted, so the app in stop 2 is now your V17 build and every one of the 13 changes from your V17 developer handoff shows in the screens. Your new V17 update log adds three changes and two reconfirmations. Five stops, about four minutes. The dark bar at the top jumps between them at any time.</p>'
+  +   '<p class="lede">Prototype 2.2, December 28. Your answers from this morning are wired in, both beta survey drafts are ready for your edit, the cost list now carries real prices and a total, and the page answers whether the beta can start before your LLC is through. Five stops, about four minutes. The dark bar at the top jumps between them at any time.</p>'
   +   '<section id="stops" style="margin-top:30px">'
   +     '<h2 class="band-head" style="display:block">Five stops</h2>'
   +     '<div class="stoplist">' + list + '</div>'
   +   '</section>'
   +   '<section style="margin-top:14px">'
   +     '<div class="steps">'
-  +       '<div class="step"><div class="num">New</div><h3>Your V17 app is live and now inside this build</h3><p>All 13 changes from your V17 developer handoff now show in the app screens: Private beta in progress, Test Event labels, staff instant publishing, the beta checklist, Known Issue notices, real results as soon as one other questionnaire exists, and the 48 hour event change window.</p></div>'
-  +       '<div class="step"><div class="num">New</div><h3>Your latest update is wired in</h3><p>Personalized icebreakers are already in your V17 app. The post upgrade favorites prompt is specified with your exact wording and buttons. Your club email and preferred domain are recorded.</p></div>'
-  +       '<div class="step"><div class="num">New</div><h3>Private beta confirmed as first</h3><p>You confirmed the founding beta is the first milestone and that I can draft both surveys now for your edit. Both are recorded on Build notes.</p></div>'
+  +       '<div class="step"><div class="num">New</div><h3>Both survey drafts are ready</h3><p>App experience and usability, and The Perfect Bestie separately. About 10 questions each, with a final anything else box as you asked. Every question is sample draft copy for you to edit.</p></div>'
+  +       '<div class="step"><div class="num">New</div><h3>Real costs and a total</h3><p>Each service with its price and a plain comparison, plus the total at the start: about $5 to $20 a month, up to about $45 if the database moves to the paid plan.</p></div>'
+  +       '<div class="step"><div class="num">New</div><h3>Beta before the LLC</h3><p>A free private beta with no member charges does not wait on the LLC. Keep payments off or in test mode until it comes through, and check the timing with your attorney and accountant.</p></div>'
   +     '</div>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">Your latest update</div><h2>Three changes and two reconfirmations</h2></div>'
-  +     '<ul class="checks" style="margin-top:14px">' + chList + '</ul>'
-  +   '</section>'
-  +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">What your V17 app now shows</div><h2>The 13 changes from your V17 developer handoff</h2><p>Each one was recorded in the last build and is now live in your V17 app screens.</p></div>'
-  +     '<ul class="checks" style="margin-top:14px">'
-  +       '<li>'+svg('check',18)+'Change 01, event change deadline: 48 hours from the notice, or until the event starts if sooner. No response keeps the seat.</li>'
-  +       '<li>'+svg('check',18)+'Change 02, survey timing: first optional survey right after the first real result, second after three weeks of use.</li>'
-  +       '<li>'+svg('check',18)+'Change 03, staff publish their own permitted posts and applications at once, with the badge.</li>'
-  +       '<li>'+svg('check',18)+'Change 04, Private beta in progress on the welcome page, and only private links start an application.</li>'
-  +       '<li>'+svg('check',18)+'Change 05, event payments ready: checkout, $5 deposit, waitlist and refunds verified in test mode first, and you choose when a small trusted group tries real payments.</li>'
-  +       '<li>'+svg('check',18)+'Change 06, Test Event label on every closed beta event.</li>'
-  +       '<li>'+svg('check',18)+'Change 07, founder paced beta invitations at your own pace, pause and resume any time, 100 grant cap.</li>'
-  +       '<li>'+svg('check',18)+'Change 08, real results as soon as one other eligible completed questionnaire exists. The 25 questionnaire gate is gone.</li>'
-  +       '<li>'+svg('check',18)+'Change 09, optional beta onboarding checklist, dismissible, never a condition for the lifetime reward.</li>'
-  +       '<li>'+svg('check',18)+'Change 10, beta surveys cover the workflows a tester actually tried, with not tested options.</li>'
-  +       '<li>'+svg('check',18)+'Change 11, matching stays stable during the beta, with only verified fixes.</li>'
-  +       '<li>'+svg('check',18)+'Change 12, founder controls to pause enrollment or one feature, with Known Issue notices in the affected screen and the Help Center.</li>'
-  +       '<li>'+svg('check',18)+'Change 13, beta completion targets and your own go or no go: 75 questionnaires and about 30 to 50 survey responses.</li>'
-  +       '<li>'+svg('info',18)+'Conditional, installable web app for the beta: works in any phone browser and can be added to the home screen, with email as the reminder channel in Version 1.</li>'
-  +     '</ul>'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">From your December 28 reply</div><h2>Three answers wired in</h2></div>'
+  +     '<ul class="checks" style="margin-top:14px">' + ansList + '</ul>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Nothing here is overwhelming on purpose.</p></div>'
   +     '<div class="steps">'
-  +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>You buy buffalobesties716.com and open the payment account in the club name. Your club email is already open. I set up hosting, email sender, database and sign-in, and the code account, and send you an invite to approve each.</p></div>'
-  +       '<div class="step"><div class="num">02</div><h3>Version 1 and the private beta</h3><p>The core community behind a Private beta in progress welcome page, with accounts, approval, the feed, friendship applications, events labeled Test Event, the founder tools, the optional checklist and the two optional surveys. Real results as soon as two questionnaires are done. I send you the two survey drafts to edit before testers start.</p></div>'
+  +       '<div class="step"><div class="num">01</div><h3>Before the build</h3><p>You buy buffalobesties716.com and open the payment account in the club name when you are ready. Your club email is already open. I set up hosting, email sender, database and sign-in, and the code account, and send you an invite to approve each.</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>Version 1 and the private beta</h3><p>The core community behind a Private beta in progress welcome page, with accounts, approval, the feed, friendship applications, events labeled Test Event, the founder tools, the optional checklist and the two optional surveys. Real results as soon as two questionnaires are done. Both survey drafts are ready for your edit.</p></div>'
   +       '<div class="step"><div class="num">03</div><h3>Your go or no-go</h3><p>You invite testers at your own pace. When the targets are in, 75 questionnaires and about 30 to 50 survey responses with no critical bugs, you alone decide whether to open wider, how pricing works, and what comes next. Then Discover Buffalo and the Bestie owned listings.</p></div>'
   +     '</div>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">The money question</div><h2>Can you start the beta before the LLC is through?</h2></div>'
+  +     '<ul class="checks" style="margin-top:14px">'
+  +       '<li>'+svg('check',18)+'<strong>Short answer: yes, for the free private beta.</strong> Testers are not charged to join, no seat deposits are collected, and no money moves. A free invitation only beta does not need the LLC to exist first.</li>'
+  +       '<li>'+svg('info',18)+'<strong>Keep payments off or in test mode until the LLC is through.</strong> The payment pieces stay built and tested, and you decide when a small trusted group tries a real payment.</li>'
+  +       '<li>'+svg('info',18)+'<strong>Check the timing with your attorney and accountant.</strong> That is their call, not mine. This page is a straight answer to your question, not legal or tax advice.</li>'
+  +     '</ul>'
+  +   '</section>'
+  +   '<section class="band" style="padding-left:0;padding-right:0">'
   +     '<div class="band-head" style="max-width:none"><div class="kicker">Three questions</div><h2>The only things waiting on you right now</h2><p>None of them block the build.</p></div>'
   +     '<div class="steps">'
-  +       '<div class="step"><div class="num">01</div><h3>Your domain</h3><p>buffalobesties716.com is picked but not purchased yet. Would you like me to check whether it is available and suggest one or two close backups, or are you handling the purchase on your own?</p></div>'
-  +       '<div class="step"><div class="num">02</div><h3>The payment account</h3><p>Open it now in the club name, or wait until you pick the small trusted group for a real payment test?</p></div>'
-  +       '<div class="step"><div class="num">03</div><h3>The two survey drafts</h3><p>Do you want each survey short and quick, about five questions, or a fuller list for you to trim?</p></div>'
+  +       '<div class="step"><div class="num">01</div><h3>Free beta until the LLC is through</h3><p>Should the beta stay completely free, with payments off, until your LLC comes through?</p></div>'
+  +       '<div class="step"><div class="num">02</div><h3>The two survey drafts</h3><p>Is about 10 questions each, plus a final anything else box, the right shape? Anything you want added or cut?</p></div>'
+  +       '<div class="step"><div class="num">03</div><h3>Your domain once you buy it</h3><p>Connect buffalobesties716.com to the beta right away, or keep the temporary address until the beta is done?</p></div>'
   +     '</div>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">Answered by your latest update</div><h2>The three questions from earlier today</h2></div>'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Answered earlier</div><h2>From your December 27 update log</h2></div>'
   +     '<ol class="checks" style="margin-top:14px;list-style:none;padding:0">'
-  +       '<li>'+svg('check',18)+'Club email and domain: club email buffalobestieswny@gmail.com is open, preferred domain buffalobesties716.com is picked and not purchased yet (Change 03)</li>'
-  +       '<li>'+svg('check',18)+'First live milestone: the invitation only founding beta, with payment integration ready for a later controlled test group (Reconfirmation)</li>'
-  +       '<li>'+svg('check',18)+'Survey drafts: yes, I prepare both now for your review before any tester sees them (Reconfirmation)</li>'
+  +       '<li>'+svg('check',18)+'Personalized icebreakers and the post upgrade favorites prompt are recorded, with the exact wording and buttons (Changes 01 and 02)</li>'
+  +       '<li>'+svg('check',18)+'Your club email buffalobestieswny@gmail.com is open and buffalobesties716.com is your preferred domain (Change 03)</li>'
+  +       '<li>'+svg('check',18)+'The invitation only founding beta is the first milestone, with payment integration ready for a later controlled test group (Reconfirmation)</li>'
+  +       '<li>'+svg('check',18)+'Both survey drafts are prepared now for your review before any tester sees them (Reconfirmation)</li>'
   +     '</ol>'
   +   '</section>'
   +   '<section class="band" style="padding-left:0;padding-right:0">'
-  +     '<div class="band-head" style="max-width:none"><div class="kicker">Accounts</div><h2>One account still to open, the rest I set up</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open and you are handling the attorney, domain, and business setup yourself.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the sign-up list ' + svg('arrow',16) + '</a></p></div>'
+  +     '<div class="band-head" style="max-width:none"><div class="kicker">Accounts and costs</div><h2>You handle the domain and the payment account</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open. Estimated total at the start: about $5 to $20 a month, up to about $45 a month with the paid database plan.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the full cost and sign-up list ' + svg('arrow',16) + '</a></p></div>'
   +   '</section>'
-  +   '<p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data.</p>'
+  +   '<p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data. Prices are planning numbers, checked December 28, 2026.</p>'
   + '</div>';
 }
 
@@ -963,22 +962,22 @@ function accountsView(){
   return ''
   + '<div class="page wide">'
   +   '<a class="back" href="#/start">'+svg('back',16)+'Back to Start here</a>'
-  +   '<h1>What to sign up for</h1>'
-  +   '<p class="lede">The short list. One account is still yours to open: the payment account. Your club email buffalobestieswny@gmail.com is already open, and your preferred domain buffalobesties716.com is picked but not purchased yet. You are handling the attorney, domain, and business setup yourself. The rest I set up and send you a quick invite to approve. Everything lands in the club name and you own every login. Nothing to install, and I can walk through any of it with you on a call.</p>'
+  +   '<h1>What it costs and what to sign up for</h1>'
+  +   '<p class="lede">You told me you are handling the domain purchase and the payment account yourself, so nothing is waiting on you to open today. Your club email buffalobestieswny@gmail.com is already open. I set up hosting, the email sender, the database and sign-in, and the code account, and send you a quick invite to approve each. Everything lands in the club name and you own every login. Prices below are planning numbers checked on December 28, 2026, and I will always confirm the price before anything is opened.</p>'
   +   '<div class="note-grid" style="margin-top:24px">'
   +     '<section class="notecard">'
-  +       '<h2>One to open, one done</h2><div class="src">About 10 minutes for the one that is left</div>'
+  +       '<h2>Yours to handle</h2><div class="src">Per your Dec 28 reply: domain and payment account</div>'
   +       '<ul>'
   +         '<li>'+svg('check',17)+'<span><strong>Club email.</strong> Already open: buffalobestieswny@gmail.com. Use it for every other account. Free.</span></li>'
-  +         '<li>'+svg('check',17)+'<span><strong>Payment account.</strong> Still to open when you are ready. The account that will take the $5 seat deposits and any paid tier later. Free to open. It only takes a small fee when someone pays, 2.9% plus 30 cents. You connect your bank and keep the login.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Domain name.</strong> buffalobesties716.com, the club address. About $10 to $25 a year. Yours to buy. Tell me once it is yours and I will connect it.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Payment account (Stripe).</strong> The cash register for the $5 seat deposits and any later paid plan. Free to open, 2.9% plus 30 cents per payment. Yours to open when ready, in the club name, connected to the club bank account.</span></li>'
   +       '</ul>'
   +     '</section>'
   +     '<section class="notecard">'
-  +       '<h2>You handle yourself</h2><div class="src">Per your Dec 26 reply: attorney, domain, and business setup</div>'
+  +       '<h2>You handle yourself</h2><div class="src">Per your Dec 26 reply: attorney and business setup</div>'
   +       '<ul>'
   +         '<li>'+svg('check',17)+'<span><strong>Attorney.</strong> New York review of membership eligibility, the deposit and refund policy, privacy, and terms. Two summaries are ready on the Attorney summary page: a comprehensive version and a condensed version for informal guidance.</span></li>'
-  +         '<li>'+svg('check',17)+'<span><strong>Domain name.</strong> Your preferred name buffalobesties716.com is picked and not purchased yet. The club address, around $10 to $25 a year. Tell me once it is yours and I will connect it.</span></li>'
-  +         '<li>'+svg('check',17)+'<span><strong>Business setup.</strong> Formation and the business bank account, whatever your attorney or accountant recommends.</span></li>'
+  +         '<li>'+svg('check',17)+'<span><strong>Business setup.</strong> LLC formation and the business bank account, whatever your attorney or accountant recommends. See the LLC question below.</span></li>'
   +       '</ul>'
   +     '</section>'
   +     '<section class="notecard">'
@@ -999,29 +998,101 @@ function accountsView(){
   +       '</ul>'
   +     '</section>'
   +     '<section class="notecard">'
-  +       '<h2>Where each piece lives</h2><div class="src">In plain words, with the companies in mind</div>'
+  +       '<h2>Each service, in plain words</h2><div class="src">What it does, one price, and close alternatives</div>'
   +       '<ul>'
-  +         '<li>'+svg('info',17)+'<span><strong>Domain:</strong> Namecheap, GoDaddy, or Porkbun. Where the address is bought. You are handling this one.</span></li>'
-  +         '<li>'+svg('info',17)+'<span><strong>Railway:</strong> the landlord of the small computer that runs the site, so it stays online day and night. About $5 a month. Others: Render, Fly.io, Heroku.</span></li>'
-  +         '<li>'+svg('info',17)+'<span><strong>Supabase:</strong> the filing cabinet. Holds member profiles, posts, RSVPs, and handles sign in. Free while small, about $25 a month when busy. Others: Firebase, Neon.</span></li>'
-  +         '<li>'+svg('info',17)+'<span><strong>Postmark:</strong> the mailroom. Sends confirmations and reminders so they land in inboxes, not spam. Free to 100 emails a month, $15 a month after. Others: Mailgun, SendGrid.</span></li>'
-  +         '<li>'+svg('info',17)+'<span><strong>Stripe:</strong> the cash register for seat deposits and any later paid plan. Free to open, 2.9% plus 30 cents per payment.</span></li>'
-  +         '<li>'+svg('info',17)+'<span><strong>GitHub:</strong> where the app code is kept safe. Free. Others: GitLab, Bitbucket.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Domain:</strong> the club address. About $10 to $25 a year. Namecheap, GoDaddy, or Porkbun. You are handling this one.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Hosting (Railway):</strong> the landlord of the small computer that runs the site, so it stays online day and night. $5 a month on the Hobby plan (about $20 on Pro later). There is a free plan that sleeps when idle. Others: Render, Fly.io, Heroku.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Database and sign in (Supabase):</strong> the filing cabinet. Holds member profiles, posts, RSVPs, and handles sign in. Free while small, though free projects pause after a week with no activity and have no backups; $25 a month on Pro adds daily backups and room to grow. Others: Firebase, Neon.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Email sender (Postmark):</strong> the mailroom. Sends confirmations and reminders so they land in inboxes, not spam. Free up to 100 emails a month, $15 a month for 10,000 once testers exceed the free tier. Others: Mailgun, SendGrid.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Payment account (Stripe):</strong> the cash register for seat deposits and any later paid plan. Free to open, 2.9% plus 30 cents per payment. You are handling this one.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Code account (GitHub):</strong> where the app code is kept safe. Free. Others: GitLab, Bitbucket.</span></li>'
   +         '<li>'+svg('info',17)+'<span><strong>Nothing to sign up for right now</strong> unless you want to. This can all be worked on as you decide the path.</span></li>'
   +       '</ul>'
   +     '</section>'
-  
-+     '<section class="notecard">'
-  +       '<h2>What it costs at the start</h2><div class="src">Planning numbers</div>'
+  +     '<section class="notecard">'
+  +       '<h2>What it costs at the start</h2><div class="src">Planning numbers, checked Dec 28, 2026</div>'
   +       '<ul>'
-  +         '<li>'+svg('info',17)+'<span>Domain: about $10 to $25 a year (you are handling this one)</span></li>'
-  +         '<li>'+svg('info',17)+'<span>Email, payment, and hosting at club size: free or a few dollars a month</span></li>'
-  +         '<li>'+svg('info',17)+'<span>Payment fees only when a member pays: 2.9% plus 30 cents, absorbed by the club</span></li>'
-  +         '<li>'+svg('info',17)+'<span>Anything else: I will always tell you the price before you sign up</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Every month, at the start: about $5 to $20.</strong> Hosting $5, email free until 100 emails a month then $15, database free while small.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>If the database moves to the paid plan: up to about $45 a month.</strong> That adds $25 for daily backups and more room.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Once a year: about $10 to $25 for the domain.</strong> Yours to buy. That is about $1 to $2 a month set aside.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Only when a member pays: 2.9% plus 30 cents per payment.</strong> Absorbed by the club. Example: the club keeps about $4.55 of a $5 seat deposit.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Not included here: the attorney, LLC formation, New York publication, and event insurance.</strong> Yours to price and handle.</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>Can the beta start before your LLC is through?</h2><div class="src">Straight answer, not legal or tax advice</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span><strong>Yes, for the free private beta.</strong> Testers are not charged to join, no seat deposits are collected, and no money moves. A free invitation only beta does not need the LLC to exist first.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Keep payments off or in test mode until the LLC is through.</strong> The payment pieces stay built and tested, and you pick when a small trusted group tries a real payment.</span></li>'
+  +         '<li>'+svg('info',17)+'<span><strong>Ask your attorney and accountant to confirm.</strong> That is their call, not mine.</span></li>'
   +       '</ul>'
   +     '</section>'
   +   '</div>'
-  +   '<p class="fineprint">The club email is done. The payment account in the first box is the one left when you are ready. You are handling the attorney, domain, and business setup yourself. I will always show the price before anything is opened.</p>'
+  +   '<p class="fineprint">Your club email is open. You are handling the domain purchase, the payment account, the attorney, and business setup yourself. Prices are planning numbers from the providers on December 28, 2026, and I will always show the price before anything is opened.</p>'
+  + '</div>';
+}
+
+function surveysView(){
+  var s1 = [
+    ['Q1', 'Which parts of the app have you tried so far? Check all that apply.', 'Profile, community feed, friendship applications, announcements, events and RSVP, The Perfect Bestie questionnaire, match results, private messages, Help Center. Plus: I have not tried this yet.'],
+    ['Q2', 'How easy was it to find your way around the app?', 'Very easy. Easy. A little confusing. Confusing. Not sure yet.'],
+    ['Q3', 'Did you set up your profile and your friendship application without help?', 'Yes. Yes, with help. No. Not yet.'],
+    ['Q4', 'How clear was the sign up and approval process?', 'Very clear. Clear. A little unclear. Unclear. Not sure.'],
+    ['Q5', 'How clear was the event RSVP and waitlist process?', 'Very clear. Clear. A little unclear. Confusing. Did not try.'],
+    ['Q6', 'How did the app feel on your phone?', 'Works well. Mostly fine. Slow or hard to use. I mostly used a computer.'],
+    ['Q7', 'Did anything not work the way you expected?', 'No. Yes, please describe below.'],
+    ['Q8', 'How easy was the Help Center to find and use?', 'Very easy. Easy. A little confusing. Hard. Did not try.'],
+    ['Q9', 'How likely are you to keep using Buffalo Besties after the beta?', 'Very likely. Likely. Not sure. Unlikely. I already use it regularly.'],
+    ['Q10', 'What is the one thing that would make the app easier to use?', 'Short answer box.']
+  ];
+  var s2 = [
+    ['Q1', 'Did you finish the questionnaire?', 'Yes. Partly. Not yet.'],
+    ['Q2', 'How clear were the importance choices for each section?', 'Very clear. Clear. A little unclear. Confusing. Did not notice them.'],
+    ['Q3', 'Have you seen your match results yet?', 'Yes. Not yet, the pool is still growing. Not sure.'],
+    ['Q4', 'Did your match results feel accurate to you?', 'Very accurate. Somewhat accurate. Not very accurate. Not sure yet.'],
+    ['Q5', 'Were the what you have in common notes helpful?', 'Very helpful. Somewhat helpful. Not helpful. I did not see any. Not sure.'],
+    ['Q6', 'How clear were the score bands, for example Compatible or Strong match?', 'Very clear. Clear. A little unclear. Confusing.'],
+    ['Q7', 'Did you understand how favorites work and what happens next?', 'Yes. Mostly. No. Did not try.'],
+    ['Q8', 'How did The Perfect Bestie affect how you used the app?', 'It led me to reach out to someone. It helped me look around. It made no difference yet. Not sure.'],
+    ['Q9', 'If The Perfect Bestie was a paid part of the club after the beta, would you want it?', 'Yes. Maybe, depends on the price. No. Not sure. (Sample wording for your edit.)'],
+    ['Q10', 'What one thing would you change about The Perfect Bestie?', 'Short answer box.']
+  ];
+  function qlist(arr){
+    return arr.map(function(q){
+      return '<li>' + svg('check',17) + '<span><strong>' + q[0] + '. ' + q[1] + '</strong> ' + q[2] + '</span></li>';
+    }).join('');
+  }
+  return ''
+  + '<div class="page wide">'
+  +   '<a class="back" href="#/start">'+svg('back',16)+'Back to Start here</a>'
+  +   '<h1>Beta survey drafts</h1>'
+  +   '<p class="lede">Both surveys at about 10 questions each, plus a final box where a tester can add anything else they think is relevant, as you asked on December 28. This is draft copy for you to edit before any tester sees it. Both stay optional, dismissible, and available later in the Help Center, and no answer affects the lifetime reward.</p>'
+  +   '<div class="note-grid" style="margin-top:24px">'
+  +     '<section class="notecard">'
+  +       '<h2>Survey 1: app experience and usability</h2><div class="src">First optional survey, shown right after a tester first sees real results. Draft for your edit</div>'
+  +       '<ul>' + qlist(s1) + '</ul>'
+  +       '<ul style="margin-top:12px">'
+  +         '<li>'+svg('info',17)+'<span><strong>Final box.</strong> Is there anything else you think is relevant? (optional, free text)</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>Survey 2: The Perfect Bestie</h2><div class="src">Second optional survey, after about three weeks of app use. Draft for your edit</div>'
+  +       '<ul>' + qlist(s2) + '</ul>'
+  +       '<ul style="margin-top:12px">'
+  +         '<li>'+svg('info',17)+'<span><strong>Final box.</strong> Is there anything else you think is relevant? (optional, free text)</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +     '<section class="notecard">'
+  +       '<h2>How these fit your rules</h2><div class="src">Per your V17 handoff and V17 update log</div>'
+  +       '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Surveys evaluate app workflows and matching separately, with not tested options, and no Facebook preference question (Change 10)</span></li>'
+  +         '<li>'+svg('check',17)+'<span>First survey after the first real results, second after about three weeks of use; questions stay editable for you (Change 02)</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Both optional, never a condition of lifetime access, and feedback also arrives through the Help Center Beta Testing Feedback topic</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Feedback goes to the founder beta analytics in the admin dashboard and the shared inbox</span></li>'
+  +       '</ul>'
+  +     '</section>'
+  +   '</div>'
+  +   '<p class="fineprint">Draft copy. Every question and answer choice is here for Sierra to edit, add to, or cut before a single tester sees it.</p>'
   + '</div>';
 }
 
@@ -1163,7 +1234,7 @@ function attorneyView(){
   + '</div>';
 }
 
-var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, discover:discoverPreviewView, attorney:attorneyView};
+var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, surveys:surveysView, discover:discoverPreviewView, attorney:attorneyView};
 
 /* ---------- sierra bundle ---------- */
 var sierraBlob = null;
