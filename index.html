@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 2.3</title>
+<title>Buffalo Besties · Prototype 2.4</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -369,11 +369,18 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 .discprev .dcard p{font-size:14.5px;color:#54424F}
 .discprev .dcard .sample{font-size:12.5px;color:var(--muted);margin-top:8px}
 @media (max-width:760px){.discprev{grid-template-columns:1fr}}
+.ibgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ibcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}
+.ibnum{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.ibpair{font-weight:600;font-size:16px;color:var(--deep);margin:4px 0 2px}
+.ibmeta{display:inline-block;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.ibtext{font-size:15px;line-height:1.5;color:#2B2430;margin:6px 0 0}
+@media (max-width:760px){.ibgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 2.3 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 2.4 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -382,7 +389,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
     <a href="#/checkout?type=deposit" data-rv="checkout">Checkout $5</a>
     <a href="#/checkout?type=match" data-rv="checkout">Beta spot (free)</a>
     <a href="#/app" data-rv="app">Community app (V17)</a>
-    <a href="#/surveys" data-rv="surveys">Survey drafts</a>
+    <a href="#/icebreakers" data-rv="icebreakers">Icebreaker examples</a>
+    <a href="#/surveys" data-rv="surveys">Beta surveys</a>
+    <a href="#/accountant" data-rv="accountant">Accountant questions</a>
     <a href="#/discover" data-rv="discover">Discover preview</a>
     <a href="#/attorney" data-rv="attorney">Attorney summary</a>
     <a href="#/inbox" data-rv="inbox">Support inbox</a>
@@ -495,7 +504,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 2.3, December 28. New in this build: your 2:03 PM answers are wired in (beta stays free with payments built and off, buffalobesties716.com connects right away, your revised 10-question survey), plus a cost table at 100 to 10,000 members and plain answers to all nine of your questions.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 2.4, December 28. New in this build: 18 sample icebreakers from the free version, your two beta surveys with 10 questions each, a separate accountant review with all 22 questions, and the payment setup plan with live charges off.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -671,8 +680,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 2.3</h1>'
-  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Static only: no server, no database, no payments, no email.</p>'
+  +     '<h1>What is in prototype 2.4</h1>'
+  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Static only: no server, no database, no payments, no email.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -681,6 +690,16 @@ function notesView(){
   +     '<div class="stat"><strong>41 prompts</strong><span>39 scored categories in The Perfect Bestie</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
+  +     '<section class="notecard">'
+  +         '<h2>From her December 28 2:21 PM reply</h2><div class="src">Dec 28, 2:21 PM ET, message 1a2be1a0e6b58134. Recorded in 2.4</div>'
+  +     '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Database plan: upgrade to the $25 a month Supabase plan right before real beta testers join, not during development unless it becomes necessary</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Icebreakers: explore the free version before committing to an AI service. Asked for 15 to 20 examples using different shared interest and personality combinations. 18 samples are on the Icebreaker examples page, each labeled sample, built from public profile interests and light personality traits, never private answers</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Beta surveys: two separate optional surveys, 10 questions each plus an optional comments box. Survey 1, First impressions, shown right after a tester first sees her compatibility results. Survey 2 after about three weeks. Full wording from her email is on the Beta surveys page, including the Survey 2 Q1 that had been cut off in the screenshot</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Accountant review: added to the pre launch checklist as its own step, separate from the attorney review. She has a New York sales tax registration under her sole proprietorship. All 22 questions she wrote are grouped on the Accountant review page by sales tax, business registration, and income, expenses and bookkeeping</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Payments: Stripe integration prepared for automatic sales tax calculations and separate tax classifications for events and The Perfect Bestie subscriptions. Tax collection settings wait for her accountant. Live payments stay disabled during the free private beta and testing uses simulated transactions. Perfect Bestie pricing is not finalized until after the beta results</span></li>'
+  +       '</ul>'
+  +       '</section>'
   +     '<section class="notecard">'
   +         '<h2>From her December 28 2:03 PM reply and survey screenshots</h2><div class="src">Dec 28, 2:03 PM ET, message 1a2be095d7717e64, with two screenshots. Recorded in 2.3</div>'
   +     '<ul>'
@@ -886,22 +905,23 @@ function notesView(){
 
 function startView(){
   var stops = [
-    {n:'01', h:'Welcome page', tag:'Same', t:'Your V5 public entrance, unchanged. Start here for the tour, then open the app in stop 2.', l:'Open the welcome page', href:'#/'},
-    {n:'02', h:'The member app (V17)', tag:'Same', t:'Your V17 review prototype inside this build, so every change from your V17 developer handoff shows in the app screens. Use the Demo menu at the top right to switch roles.', l:'Open your V17 app', href:'#/app'},
-    {n:'03', h:'Survey revision', tag:'New', t:'Your revised 10-question survey from the December 28 screenshots, wired in with your reasons. Question 1 was cut off at the top, so send its full wording.', l:'Open the survey revision', href:'#/surveys'},
-    {n:'04', h:'What to sign up for and what it costs', tag:'Updated', t:'Costs at 100, 1,000, 5,000 and 10,000 members, spending caps, icebreakers, photo compression and backup, the paid database plan, ownership, extra fees, and growing without a rebuild. Every one of your nine questions is answered here.', l:'Open the cost and sign-up list', href:'#/accounts'},
-    {n:'05', h:'Build notes', tag:'Updated', t:'Every update log from December 25 to now, what is still mocked, and where the build goes next. Your December 28 2:03 PM reply and survey screenshots are at the top.', l:'Open build notes', href:'#/notes'}
+    {n:'01', h:'Icebreaker examples', tag:'New', t:'18 sample icebreakers built from shared interests and personality combinations, written the way the free version would write them. Read them like a member and tell me if the voice fits.', l:'Open the icebreaker examples', href:'#/icebreakers'},
+    {n:'02', h:'Your two beta surveys', tag:'Updated', t:'Both surveys are in: First impressions right after a tester sees her first results, and the follow up after about three weeks. 10 questions each, plus an optional comments box.', l:'Open both surveys', href:'#/surveys'},
+    {n:'03', h:'Accountant questions and payments', tag:'New', t:'Your 22 accountant questions grouped by sales tax, business registration, and income and bookkeeping. Plus how the payment system gets built ready for sales tax while real charges stay off in the beta.', l:'Open the accountant list', href:'#/accountant'},
+    {n:'04', h:'What to sign up for and what it costs', tag:'Updated', t:'The database plan timing from your reply, costs at 100, 1,000, 5,000 and 10,000 members, spending caps, photo backup, ownership, and growing without a rebuild.', l:'Open the cost and sign-up list', href:'#/accounts'},
+    {n:'05', h:'Build notes', tag:'Updated', t:'Every update log from December 25 to now, what is still mocked, and where the build goes next. Your 2:21 PM reply is at the top.', l:'Open build notes', href:'#/notes'}
   ];
   var list = stops.map(function(st){
     return '<div class="stop"><div class="n">' + st.n + '</div>'
       + '<div><h3>' + st.h + '<span class="stoplit">' + st.tag + '</span></h3>'
       + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
   }).join('');
-
   var answers = [
-    ['Answered', 'Beta stays free, payments built and off', 'Your call: the beta stays completely free. The payment system gets built and tested with simulated payments, and real transactions stay disabled until your LLC is established, your policies are reviewed, and Stripe is properly configured.'],
-    ['Answered', 'buffalobesties716.com connects right away', 'Once you buy buffalobesties716.com, I connect it to the beta immediately. Testers use the permanent address from day one, and nobody needs a new link at launch. The site stays invitation-only.'],
-    ['Answered', 'Your survey revision', 'One 10-question survey is wired in on the Survey drafts page: no completion question, a pricing question that names lifetime access, the Facebook comparison kept, and your reasons listed. Question 1 was cut off in the screenshot, so send its full wording.']
+    ['Answered', 'Database plan before real testers', 'Your call: upgrade to the $25 a month plan right before real beta testers join. Not during development unless it becomes necessary.'],
+    ['Answered', 'Free icebreakers first, then decide', 'You want to see the free version before paying for an AI service. 18 sample icebreakers are on the Icebreaker examples page for you to judge.'],
+    ['Answered', 'Two surveys, 10 questions each', 'Survey 1, First impressions, right after a tester sees her first compatibility results. Survey 2 after about three weeks. Each optional, each with a comments box.'],
+    ['Answered', 'Accountant review is its own step', 'The accountant questions are written and the accountant review sits beside the attorney review on the pre-launch checklist.'],
+    ['Answered', 'Payments ready for sales tax, charges off', 'Stripe gets set up for automatic sales tax and separate tax classes for events and The Perfect Bestie. Live charges stay off in the free beta and tests use pretend payments. Perfect Bestie pricing waits for beta results.']
   ];
   var ansList = answers.map(function(c){
     return '<li>' + svg('check',18) + '<span><strong>' + c[0] + ' · ' + c[1] + '.</strong> ' + c[2] + '</span></li>';
@@ -911,53 +931,46 @@ function startView(){
   <div class="page wide">
     <a class="back" href="#/">${svg('back',16)}Back to the landing page</a>
     <h1>Start here</h1>
-    <p class="lede">Prototype 2.3, December 28. Your 2:03 PM answers are wired in: the beta stays free with payments built and off, buffalobesties716.com connects the moment it is yours, and your revised 10-question survey is on the Survey drafts page. New in this build: a cost table at 100, 1,000, 5,000 and 10,000 members, and plain answers to all nine of your questions. Five stops, about four minutes. The dark bar at the top jumps between them at any time.</p>
+    <p class="lede">Prototype 2.4, December 28. Your 2:21 PM answers are wired in: the paid database plan right before real testers join, free icebreakers first with 18 examples to judge, two separate surveys, an accountant review with your full question list, and the payment setup plan with live charges off. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
     <section id="stops" style="margin-top:30px">
       <h2 class="band-head" style="display:block">Five stops</h2>
       <div class="stoplist">${list}</div>
     </section>
     <section style="margin-top:14px">
       <div class="steps">
-        <div class="step"><div class="num">New</div><h3>Your revised survey is in</h3><p>One 10-question list, with your reasons beside it. The earlier two drafts are set aside. Question 1 was cut off at the top of the screenshot, so send its full wording.</p></div>
-        <div class="step"><div class="num">New</div><h3>Costs at every size</h3><p>About $20 to $50 a month at 100 members, $50 to $80 at 1,000, $85 to $175 at 5,000, and $150 to $330 at 10,000. Planning ranges, not quotes.</p></div>
-        <div class="step"><div class="num">New</div><h3>All nine questions answered</h3><p>Spending caps, AI icebreakers, photo compression, separate photo backups, the paid database plan, ownership, extra fees, and growing without a rebuild.</p></div>
+        <div class="step"><div class="num">New</div><h3>18 icebreaker examples</h3><p>Different shared interests and personality combinations, written the way the free version would write them. Judge the voice before any AI service gets considered.</p></div>
+        <div class="step"><div class="num">New</div><h3>Both surveys, in full</h3><p>First impressions and the follow up, 10 questions each, with your wording and an optional comments box.</p></div>
+        <div class="step"><div class="num">New</div><h3>Accountant list, 22 questions</h3><p>Sales tax, business registration, and income and bookkeeping, on its own page separate from the attorney summary.</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 2:03 PM reply</div><h2>Three answers wired in</h2></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 2:21 PM reply</div><h2>Five decisions wired in</h2></div>
       <ul class="checks" style="margin-top:14px">${ansList}</ul>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Nothing here is overwhelming on purpose.</p></div>
       <div class="steps">
-        <div class="step"><div class="num">01</div><h3>Before the build</h3><p>You buy buffalobesties716.com and open the payment account in the club name when ready. Your club email is already open. I set up hosting, the email sender, the database and sign-in, and the code account, turn on caps and backups, and connect your domain as soon as it is yours.</p></div>
-        <div class="step"><div class="num">02</div><h3>Version 1 and the private beta</h3><p>The core community behind a Private beta in progress welcome page, running on your permanent domain, free, invitation-only, with payments built but switched off. Your revised survey is ready for the final wording.</p></div>
-        <div class="step"><div class="num">03</div><h3>Your go or no-go</h3><p>You invite testers at your own pace. When the targets are in, you alone decide whether to open wider, how pricing works, and what comes next. Then Discover Buffalo and the Bestie owned listings.</p></div>
+        <div class="step"><div class="num">01</div><h3>Before the build</h3><p>You buy buffalobesties716.com and open the payment account in the club name when ready. Your club email is already open. Your attorney review and your accountant review run on their own tracks. I set up hosting, the email sender, the database and sign in, and the code account, turn on caps and backups, and connect your domain as soon as it is yours.</p></div>
+        <div class="step"><div class="num">02</div><h3>Version 1 and the private beta</h3><p>The core community behind a Private beta in progress welcome page, on your permanent domain, free, invitation only. Payments built, sales tax classes ready, and real charges off. The paid database plan goes on right before real testers join.</p></div>
+        <div class="step"><div class="num">03</div><h3>Your go or no-go</h3><p>Testers answer the two surveys and send feedback through the Help Center. You decide on Perfect Bestie pricing, the tax settings with your accountant, and whether to open wider. Then Discover Buffalo and the Bestie owned listings.</p></div>
       </div>
-    </section>
-    <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">The money question</div><h2>Can you start the beta before the LLC is through?</h2></div>
-      <ul class="checks" style="margin-top:14px">
-        <li>${svg('check',18)}<strong>Yes, and that is now your recorded decision.</strong> The beta stays completely free. Testers are not charged to join, no seat deposits are collected, and no money moves.</li>
-        <li>${svg('info',18)}<strong>Payments are built and tested with pretend payments, while real charges stay off.</strong> Real transactions stay disabled until your LLC is established, your policies are reviewed, and Stripe is properly configured. You decide when a small trusted group tries a real payment, and nothing on the free beta waits on that.</li>
-        <li>${svg('info',18)}<strong>Check the timing with your attorney and accountant.</strong> That is their call, not mine. This page is a straight answer to your question, not legal or tax advice.</li>
-      </ul>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Three questions</div><h2>The only things waiting on you right now</h2><p>None of them block the build.</p></div>
       <div class="steps">
-        <div class="step"><div class="num">01</div><h3>The paid database plan before testers</h3><p>Okay to turn on the $25 a month plan before real testers join? It adds daily backups, stops the week idle pause, and the spend cap is on by default.</p></div>
-        <div class="step"><div class="num">02</div><h3>Icebreakers: free first or AI from day one</h3><p>Start with the free version written from shared interests, or use the AI writer from the start at about $1 per 1,000 icebreakers, with a monthly cap?</p></div>
-        <div class="step"><div class="num">03</div><h3>The full survey list</h3><p>Is the revised 10-question list the single survey for all testers, replacing both earlier drafts? And send the full wording of question 1, which was cut off in the screenshot.</p></div>
+        <div class="step"><div class="num">01</div><h3>Do the icebreaker examples sound like Buffalo Besties?</h3><p>Read the 18 samples on the Icebreaker examples page. Should they be shorter, longer, or more playful, and does the free version feel good enough to skip a paid AI service for now?</p></div>
+        <div class="step"><div class="num">02</div><h3>One five level scale for all rating questions?</h3><p>The surveys say how easy, how valuable, how confident. Is a five level scale like Very easy to Very difficult the right shape for those questions, or would you like mix and match scales?</p></div>
+        <div class="step"><div class="num">03</div><h3>A short one page accountant list too?</h3><p>The full 22 question list is ready to hand over. Would a short version for a quick phone call with the accountant help, like the two attorney versions?</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Answered earlier</div><h2>From your December 27 and 28 replies</h2></div>
       <ol class="checks" style="margin-top:14px;list-style:none;padding:0">
-        <li>${svg('check',18)}Domain purchase and payment account are yours. Nothing is assumed owned or connected</li>
+        <li>${svg('check',18)}Beta stays completely free, payments built and tested with pretend payments, real charges off until the LLC is through, your policies are reviewed, and Stripe is configured</li>
+        <li>${svg('check',18)}Domain purchase and payment account are yours. buffalobesties716.com connects the moment it is yours</li>
         <li>${svg('check',18)}Your club email buffalobestieswny@gmail.com is open and buffalobesties716.com is your preferred domain</li>
         <li>${svg('check',18)}Personalized icebreakers and the post upgrade favorites prompt are recorded, with the exact wording and buttons (Changes 01 and 02)</li>
-        <li>${svg('check',18)}The invitation only founding beta is the first milestone, with payment integration ready for a later controlled test group (Reconfirmation)</li>
+        <li>${svg('check',18)}The invitation only founding beta is the first milestone, with payment integration ready for a later controlled test group</li>
       </ol>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
@@ -966,7 +979,6 @@ function startView(){
     <p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data. Prices are planning numbers, checked December 28, 2026.</p>
   </div>`;
 }
-
 function accountsView(){
   return `
   <div class="page wide">
@@ -979,7 +991,7 @@ function accountsView(){
         <ul>
           <li>${svg('check',17)}<span><strong>Club email.</strong> Already open: buffalobestieswny@gmail.com. Use it for every other account. Free.</span></li>
           <li>${svg('check',17)}<span><strong>Domain name.</strong> buffalobesties716.com, the club address. About $10 to $25 a year. Yours to buy. Tell me once it is yours and I will connect it right away, before testers join, so the beta runs on the permanent address from day one and nobody needs a new link at launch.</span></li>
-          <li>${svg('check',17)}<span><strong>Payment account (Stripe).</strong> The cash register for the $5 seat deposits and any later paid plan. Free to open, 2.9% plus 30 cents per payment. Yours to open when ready, in the club name, connected to the club bank account. The system is built and tested with simulated payments first, and real transactions stay off until your LLC is established, your policies are reviewed, and Stripe is configured.</span></li>
+          <li>${svg('check',17)}<span><strong>Payment account (Stripe).</strong> The cash register for the $5 seat deposits and any later paid plan. Free to open, 2.9% plus 30 cents per payment. Yours to open when ready, in the club name, connected to the club bank account. The system is built and tested with simulated payments first, and real transactions stay off until your LLC is established, your policies are reviewed, and Stripe is configured. Stripe is also set up for automatic sales tax calculations and separate tax classes for events and The Perfect Bestie, with the actual tax settings waiting on your accountant. Perfect Bestie pricing is not final until you have reviewed the beta results.</span></li>
         </ul>
       </section>
       <section class="notecard">
@@ -987,6 +999,7 @@ function accountsView(){
         <ul>
           <li>${svg('check',17)}<span><strong>Attorney.</strong> New York review of membership eligibility, the deposit and refund policy, privacy, and terms. Two summaries are ready on the Attorney summary page: a comprehensive version and a condensed version for informal guidance.</span></li>
           <li>${svg('check',17)}<span><strong>Business setup.</strong> LLC formation and the business bank account, whatever your attorney or accountant recommends. See the LLC question below.</span></li>
+          <li>${svg('check',17)}<span><strong>Accountant review.</strong> A separate step from the attorney review. All 22 questions are ready on the Accountant review page, and you already have a New York sales tax registration under your sole proprietorship.</span></li>
         </ul>
       </section>
       <section class="notecard">
@@ -1011,7 +1024,7 @@ function accountsView(){
         <ul>
           <li>${svg('info',17)}<span><strong>Domain:</strong> the club address. About $10 to $25 a year. Namecheap, GoDaddy, or Porkbun. You are handling this one.</span></li>
           <li>${svg('info',17)}<span><strong>Hosting (Railway):</strong> the landlord of the small computer that runs the site, so it stays online day and night. $5 a month minimum on Hobby (about $20 on Pro later). Usage beyond the included credit is billed per second. There is a free plan that sleeps when idle. Others: Render, Fly.io, Heroku.</span></li>
-          <li>${svg('info',17)}<span><strong>Database and sign in (Supabase):</strong> the filing cabinet. Holds member profiles, posts, RSVPs, photos, and handles sign in. Free while small, though free projects pause after a week with no activity and have no backups. $25 a month on Pro adds daily backups, 8 GB database, 100 GB file storage, 250 GB bandwidth, and a spend cap that is on by default. Others: Firebase, Neon.</span></li>
+          <li>${svg('info',17)}<span><strong>Database and sign in (Supabase):</strong> the filing cabinet. Holds member profiles, posts, RSVPs, photos, and handles sign in. Free while small, though free projects pause after a week with no activity and have no backups. $25 a month on Pro adds daily backups, 8 GB database, 100 GB file storage, 250 GB bandwidth, and a spend cap that is on by default. Your call: that plan goes on right before real beta testers join, not during development unless it becomes necessary. Others: Firebase, Neon.</span></li>
           <li>${svg('info',17)}<span><strong>Email sender (Postmark):</strong> the mailroom. Sends confirmations and reminders so they land in inboxes, not spam. Free up to 100 emails a month, $15 a month for 10,000 on Basic, then $1.80 per extra 1,000. Others: Mailgun, SendGrid.</span></li>
           <li>${svg('info',17)}<span><strong>Payment account (Stripe):</strong> the cash register for seat deposits and any later paid plan. Free to open, 2.9% plus 30 cents per payment. You are handling this one.</span></li>
           <li>${svg('info',17)}<span><strong>Code account (GitHub):</strong> where the app code is kept safe. Free. Others: GitLab, Bitbucket.</span></li>
@@ -1055,7 +1068,7 @@ function accountsView(){
           <li>${svg('check',17)}<span><strong>Version 1 can do it with no AI service at all.</strong> The icebreaker is written from what two members have in common (shared interests, first names, a friendly template), the same way your V17 app describes it. Cost: $0.</span></li>
           <li>${svg('info',17)}<span><strong>An AI writer is optional.</strong> At current small-model prices, roughly $0.10 to $1 per 1,000 opening questions, so about $1 to $5 a month at 1,000 members and $5 to $40 at 10,000.</span></li>
           <li>${svg('info',17)}<span><strong>Privacy guardrails stay the same:</strong> the writer only sees shared interests both members may see and first names, never private answers, scores, or sensitive details. A truthful fallback shows if nothing is shared.</span></li>
-          <li>${svg('info',17)}<span><strong>Recommendation:</strong> start with the free version and let beta feedback tell us whether the wording feels stiff before adding a paid service.</span></li>
+          <li>${svg('check',17)}<span><strong>Your call:</strong> explore the free version first, then decide about an AI service. 18 sample icebreakers are on the <a href="#/icebreakers">Icebreaker examples</a> page for you to judge.</span></li>
         </ul>
       </section>
       <section class="notecard">
@@ -1064,7 +1077,7 @@ function accountsView(){
           <li>${svg('check',17)}<span><strong>Automatic compression on upload: yes.</strong> Each photo is resized to phone screen size and saved in a modern format right when it is uploaded. Typical result is several times smaller, with no visible loss on a phone.</span></li>
           <li>${svg('check',17)}<span><strong>Why it matters:</strong> smaller photos cut both storage cost and bandwidth cost, which are the two biggest swing items in the cost table above.</span></li>
           <li>${svg('check',17)}<span><strong>Separate photo backup: yes.</strong> Photos live in file storage, not inside the database. A scheduled copy goes to a second location on its own schedule, so the database backup and the photo backup are independent. A restore test proves the photos come back.</span></li>
-          <li>${svg('check',17)}<span><strong>Upgrade the database plan before real testers: yes, recommended.</strong> The $25 plan adds daily backups kept 7 days, stops the week idle pause, and raises storage to 100 GB and bandwidth to 250 GB. Best turned on before the first real questionnaire answers arrive.</span></li>
+          <li>${svg('check',17)}<span><strong>Upgrade the database plan right before real testers join (your call).</strong> The $25 plan adds daily backups kept 7 days, stops the week idle pause, and raises storage to 100 GB and bandwidth to 250 GB. It stays on the free plan during development unless it becomes necessary.</span></li>
         </ul>
       </section>
       <section class="notecard">
@@ -1081,6 +1094,7 @@ function accountsView(){
         <ul>
           <li>${svg('check',17)}<span><strong>Yes, the beta stays completely free.</strong> Testers are not charged to join, no seat deposits are collected, and no money moves. The payment system is built and tested with simulated payments, and real transactions stay disabled until your LLC is established, your policies are reviewed, and Stripe is properly configured.</span></li>
           <li>${svg('info',17)}<span><strong>Ask your attorney and accountant to confirm the timing.</strong> That is their call, not mine.</span></li>
+          <li>${svg('check',17)}<span><strong>Payment system prepared around the tax answers.</strong> Automatic sales tax and separate tax classes for events and The Perfect Bestie are built ready, settings wait on the accountant, live charges stay off in the beta, and Perfect Bestie pricing is not final until after the beta results.</span></li>
         </ul>
       </section>
     </div>
@@ -1089,63 +1103,67 @@ function accountsView(){
 }
 
 function surveysView(){
+  var s1options = '<span class="ibmeta">Answer choices: Very easy, Somewhat easy, Neutral, Somewhat difficult, Very difficult</span>';
   return `
   <div class="page wide">
     <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
-    <h1>Beta survey drafts</h1>
-    <p class="lede">Your December 28 revision is wired in. One 10-question survey, with most questions multiple choice or a rating scale and room to elaborate, a pricing question that names lifetime access so nobody thinks she will be charged, and no question about whether a tester finished her questionnaire. Questions 2 through 10 came through in your two screenshots. Question 1 was cut off at the top, so send its full wording and I will drop it in. Draft copy until you send the final list.</p>
+    <h1>Beta surveys: two optional surveys</h1>
+    <p class="lede">Your December 28 2:21 PM reply settles both open questions: there are two separate optional surveys, each with 10 questions and an optional comments box, and question 1 of Survey 2 is the feature difficulty question that was cut off in the screenshot. Survey 1 is shown right after a tester sees her first compatibility results. Survey 2 goes out after about three weeks. Both stay optional and neither affects lifetime access. Your wording is used exactly as you sent it.</p>
     <div class="note-grid" style="margin-top:24px">
       <section class="notecard">
-        <h2>The revised survey, as sent December 28</h2><div class="src">From your two screenshots, message 1a2be095d7717e64. Question order as shown</div>
+        <h2>Survey 1: First impressions</h2><div class="src">Shown immediately after a tester sees her first compatibility results. 10 questions, optional comments box</div>
         <ol class="checks" style="margin-top:12px;list-style:none;padding:0">
-          <li>${svg('info',17)}<span><strong>Q1. Cut off at the top of the screenshot.</strong> Only the last word came through: testing? Send the full wording and it goes here.</span></li>
-          <li>${svg('check',17)}<span><strong>Q2. Was anything unnecessarily complicated or confusing?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q3. Did you experience any technical issues that haven't already been reported?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q4. Is there anything Facebook does better than the Buffalo Besties app?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q5. Is there anything missing from the app that you would find useful?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q6. After reviewing more matches, how confident are you in your compatibility results?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q7. Have you encountered any compatibility scores that genuinely surprised you? If so, why?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q8. How valuable do you find the shared interests, mutual favorites and match-based event discovery features?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q9. If you weren't receiving lifetime access, would you consider paying for The Perfect Bestie?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Q10. What is the most important improvement we could make before officially launching?</strong></span></li>
-          <li>${svg('check',17)}<span><strong>Optional: Anything else you'd like us to know?</strong></span></li>
+          <li>${svg('info',17)}<span><strong>Q1. How easy was the registration and approval process?</strong><br>${s1options}</span></li>
+          <li>${svg('info',17)}<span><strong>Q2. How easy was it to navigate the app?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q3. How easy was it to create your profile and friendship application?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q4. How did you feel about the length of The Perfect Bestie questionnaire?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q5. Were the questionnaire questions easy to understand and answer?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q6. Were there any questions you struggled to answer or felt were missing?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q7. Did your initial compatibility scores seem reasonable?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q8. How interested are you in connecting with your highest matches?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q9. Were the compatibility percentages and explanations easy to understand?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q10. What would improve your first experience with the app?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('check',17)}<span><strong>Optional: Anything else you'd like us to know?</strong> <span class="ibmeta">Comments box</span></span></li>
         </ol>
       </section>
       <section class="notecard">
-        <h2>Why you would change the drafts</h2><div class="src">From the same screenshots, your words</div>
+        <h2>Survey 2: After approximately three weeks</h2><div class="src">Sent after about three weeks of app use. 10 questions, optional comments box</div>
+        <ol class="checks" style="margin-top:12px;list-style:none;padding:0">
+          <li>${svg('info',17)}<span><strong>Q1. Which features, if any, did you experience difficulty testing? Select all that apply.</strong><br><span class="ibmeta">Profile setup, Friendship applications, Community feed, Events and RSVPs, The Perfect Bestie questionnaire, Compatibility results, Favorites and mutual introductions, Private messaging, Notifications, Help Center, Other, None</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q2. Was anything unnecessarily complicated or confusing?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q3. Did you experience any technical issues that haven't already been reported?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q4. Is there anything Facebook does better than the Buffalo Besties app?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q5. Is there anything missing from the app that you would find useful?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q6. After reviewing more matches, how confident are you in your compatibility results?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q7. Have you encountered any compatibility scores that genuinely surprised you? If so, why?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q8. How valuable do you find the shared interests, mutual favorites and match-based event discovery features?</strong> <span class="ibmeta">Rating scale</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q9. If you weren't receiving lifetime access, would you consider paying for The Perfect Bestie?</strong> <span class="ibmeta">Open answer or yes and no with a note</span></span></li>
+          <li>${svg('info',17)}<span><strong>Q10. What is the most important improvement we could make before officially launching?</strong> <span class="ibmeta">Open answer</span></span></li>
+          <li>${svg('check',17)}<span><strong>Optional: Anything else you'd like us to know?</strong> <span class="ibmeta">Comments box</span></span></li>
+        </ol>
+      </section>
+      <section class="notecard">
+        <h2>How the two surveys are used</h2><div class="src">Rules carried from your earlier replies</div>
         <ul>
-          <li>${svg('check',17)}<span>We already have data on whether someone completed their questionnaire. We don't need to ask them</span></li>
-          <li>${svg('check',17)}<span>Testers aren't necessarily using the app as their primary friendship platform yet</span></li>
-          <li>${svg('check',17)}<span>We need more meaningful feedback on the accuracy of the matching system itself</span></li>
-          <li>${svg('check',17)}<span>The pricing question should acknowledge their lifetime access so nobody mistakenly thinks we're going to start charging them</span></li>
-          <li>${svg('check',17)}<span>Most questions should be multiple choice or rating scales, with optional opportunities to elaborate</span></li>
-          <li>${svg('info',17)}<span>I think these revisions would give us considerably more useful information for making launch decisions</span></li>
+          <li>${svg('check',17)}<span><strong>Survey 1 is offered right after a tester sees her first real compatibility results.</strong> No pool minimum, no waiting for a full group.</span></li>
+          <li>${svg('check',17)}<span><strong>Survey 2 follows after about three weeks of app use.</strong> That is the only timing shown. No other timing promises on the page.</span></li>
+          <li>${svg('check',17)}<span><strong>Both are optional and dismissible.</strong> A tester can skip either one and come back later through the Help Center. Not answering never affects her approval or her lifetime access.</span></li>
+          <li>${svg('check',17)}<span><strong>Responses land in the founder beta analytics.</strong> You can see each answer and the pattern across testers before you decide on pricing or a wider opening.</span></li>
+          <li>${svg('check',17)}<span><strong>Your wording is unchanged.</strong> Questions 1 to 10 in both surveys are exactly as you wrote them on December 28 at 2:21 PM.</span></li>
         </ul>
       </section>
       <section class="notecard">
-        <h2>What this changes from the earlier drafts</h2><div class="src">The two 10-question drafts from prototype 2.2 are set aside</div>
+        <h2>Still to confirm on the answer choices</h2><div class="src">One open item</div>
         <ul>
-          <li>${svg('check',17)}<span>The earlier two drafts, one for the app and one for The Perfect Bestie, are replaced by this single revised list</span></li>
-          <li>${svg('check',17)}<span>The completion question (Did you finish the questionnaire?) is dropped, because the app already records it</span></li>
-          <li>${svg('check',17)}<span>The pricing question now opens with If you weren't receiving lifetime access, so nobody mistakes the beta for a paid trial</span></li>
-          <li>${svg('check',17)}<span>The Facebook comparison question is kept</span></li>
-          <li>${svg('check',17)}<span>The final Anything else you'd like us to know box stays</span></li>
-        </ul>
-      </section>
-      <section class="notecard">
-        <h2>Open on this survey</h2><div class="src">Three things still needed before a tester sees it</div>
-        <ul>
-          <li>${svg('info',17)}<span>The full wording of question 1, which the screenshot cut off at testing?</span></li>
-          <li>${svg('info',17)}<span>Whether this single list replaces both earlier drafts or only the first survey</span></li>
-          <li>${svg('info',17)}<span>The exact answer choices for the multiple choice and rating questions. Your note asks for them, but the choices were not in the screenshots</span></li>
-          <li>${svg('check',17)}<span>Timing rule from your V17 handoff still stands: first optional survey right after a tester first sees real results, and the follow-up after about three weeks of use. Questions stay yours to edit, and no answer affects the lifetime reward</span></li>
+          <li>${svg('info',17)}<span>You gave the five answer choices for Survey 1, Q1. The other rating questions are marked <strong>Rating scale</strong> here. Tell me if one five level scale fits all of them, or send different labels for any question.</span></li>
+          <li>${svg('info',17)}<span>Survey 1, Q9 asks how interested a tester is in connecting with her highest matches. A five level scale from Very interested to Not interested fits the same pattern as Q1 unless you prefer another set.</span></li>
+          <li>${svg('info',17)}<span>The earlier 2.2 drafts and the single list from the 2:03 PM screenshots are set aside. These two surveys replace them.</span></li>
         </ul>
       </section>
     </div>
-    <p class="fineprint">Draft copy. Every question and answer choice stays here for Sierra to edit, add to, or cut before a single tester sees it. Survey feedback also arrives through the Help Center Beta Testing Feedback topic and lands in the founder beta analytics in the admin dashboard.</p>
+    <p class="fineprint">Draft copy for Sierra to edit before a single tester sees it. Every question and answer choice stays here for her to change, add to, or cut. Survey feedback also arrives through the Help Center Beta Testing Feedback topic and lands in founder beta analytics in the admin dashboard.</p>
   </div>`;
 }
-
 function discoverPreviewView(){
   var cards = [
     ["Local guides", "Short, useful guides to Buffalo and Western New York, written for members. Example: a first-timer guide to a Buffalo winter, or coffee shops with room to linger.", "Sample guide topics"],
@@ -1284,7 +1302,140 @@ function attorneyView(){
   + '</div>';
 }
 
-var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, surveys:surveysView, discover:discoverPreviewView, attorney:attorneyView};
+function icebreakersView(){
+  var examples = [
+    ['Maggie and Dana', 'Coffee, both early risers', 'Maggie and Dana, you both love coffee and you are both morning people. What is your go to order, and which Buffalo coffee shop do you think the other one has to try?'],
+    ['Maggie and Priya', 'Hiking, both like a plan', 'Maggie and Priya, you both love hiking and you are both happiest with a plan. What is a trail around Buffalo you would both enjoy, and what do you always bring along?'],
+    ['Dana and Lauren', 'Reading, both recharge quietly', 'Dana and Lauren, you both love reading and you both recharge best with quiet time. What is a book you have recommended to someone lately, and what made it stick?'],
+    ['Priya and Nikki', 'Live music, both decide on the fly', 'Priya and Nikki, you both love live music and you both like to decide things on the fly. What is a show or a band you would say yes to this month without checking your calendar?'],
+    ['Lauren and Kate', 'Cooking, both plan ahead', 'Lauren and Kate, you both love cooking and you both like to plan ahead. What is a dish you would make for a small dinner with friends, and is there a recipe you both swear by?'],
+    ['Nikki and Maggie', 'Dog walks, both outdoorsy', 'Nikki and Maggie, you both love a good dog walk and you both spend as much time outside as you can. Where is your favorite walk around Buffalo, and how far does your dog get before the sniffing starts?'],
+    ['Kate and Dana', 'Baking, both love a slow Sunday', 'Kate and Dana, you both love baking and you both love a slow Sunday at home. What is your favorite thing to bake, and who usually gets to taste it first?'],
+    ['Maggie and Erin', 'Morning workouts, both up before sunrise', 'Maggie and Erin, you both love a morning workout and you are both up before the sun. What is your routine like, and would you rather work out with a friend or on your own?'],
+    ['Dana and Shannon', 'Gardening, both outside whenever they can be', 'Dana and Shannon, you both love gardening and you both spend as much time outside as you can. What is growing for you right now, and what did you learn the hard way?'],
+    ['Lauren and Nikki', 'Travel, both plan the trip', 'Lauren and Nikki, you both love to travel and you both prefer to plan the trip. What is a place you have been, a place you want to go, and what is the first thing you do when you land?'],
+    ['Kate and Erin', 'Making things, both like a quiet afternoon', 'Kate and Erin, you both love making things and you both like a quiet afternoon with a project. What is on your worktable right now, and what are you most happy with so far?'],
+    ['Shannon and Lauren', 'Movie nights, both keep the plan simple', 'Shannon and Lauren, you both love a movie night and you both like to keep the plan simple. What is a movie you would watch again anytime, and what do you need for a night in?'],
+    ['Maggie and Kate', 'Trying new restaurants, both check the menu first', 'Maggie and Kate, you both love trying new food and you both check the menu before you go. What is a Buffalo spot you have been wanting to try, and what would you order?'],
+    ['Erin and Dana', 'Long walks, both see where the day goes', 'Erin and Dana, you both love a long walk and you both like to see where the day goes. What is a part of Buffalo you know well, and where do you wander when you have a free afternoon?'],
+    ['Priya and Shannon', 'Volunteering, both want to know how their time helps', 'Priya and Shannon, you both love giving back and you both like to know how your time helps. What cause do you care about most, and what kind of volunteer project would you enjoy doing together?'],
+    ['Kate and Nikki', 'Yoga, both like a calm start to the day', 'Kate and Nikki, you both love yoga and you both can appreciate a calm start to the day. What is your favorite way to unwind, and what would you tell a friend trying yoga for the first time?'],
+    ['Dana and Maggie', 'Buffalo sports, both loud on game day', 'Dana and Maggie, you both follow Buffalo sports and you both get loud on game day. What is your game day routine, and who are you watching with?'],
+    ['Maggie and Shannon', 'No shared interest visible yet, fallback', 'Maggie and Shannon, your profiles do not show a shared interest yet, so here is a simple start: what is something you would happily do on a free Saturday, and what is one thing you would like to try with a new friend?']
+  ];
+  var cards = examples.map(function(ex, i){
+    return '<article class="ibcard">'
+      + '<div class="ibnum">Example ' + (i + 1) + '</div>'
+      + '<div class="ibpair">' + ex[0] + '</div>'
+      + '<div class="ibmeta">' + ex[1] + '</div>'
+      + '<p class="ibtext">' + ex[2] + '</p>'
+      + '</article>';
+  }).join('');
+  return `
+  <div class="page wide">
+    <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
+    <h1>Icebreaker examples: 18 samples from the free version</h1>
+    <p class="lede">You asked to see the free version before deciding on an AI service. Here are 18 sample icebreakers, each written from a different combination of shared interests and personality traits. Every name, interest and pair is fictional sample data. Read them the way a member would: would you smile, and would you have something to say back?</p>
+    <section class="notecard" style="margin-top:24px">
+      <h2>How the free version writes one</h2><div class="src">No AI service. Fixed templates filled with what both profiles already show</div>
+      <ul>
+        <li>${svg('check',17)}<span><strong>Trigger:</strong> only when two eligible members mutually favorite each other and become friends. Never before, never for one sided favorites.</span></li>
+        <li>${svg('check',17)}<span><strong>What it reads:</strong> first names, shared interests both members show on their profiles, and a few light personality traits such as planner or spontaneous, morning person, quiet or outgoing. All of it is public to approved members.</span></li>
+        <li>${svg('check',17)}<span><strong>What it never reads:</strong> questionnaire answers, scores, importance ratings, politics, religion, exact birthday or ZIP, or anything marked private. Sensitive hobbies are never highlighted.</span></li>
+        <li>${svg('check',17)}<span><strong>Variety:</strong> each shared interest has several question templates and several phrasings, and the builder rotates so two friends are not handed the same question shape each time.</span></li>
+        <li>${svg('check',17)}<span><strong>Fallback:</strong> when no shared interest is visible, a warm general opening question is used, like Example 18.</span></li>
+        <li>${svg('check',17)}<span><strong>Label:</strong> every one appears as a Buffalo Besties icebreaker, with no promise of an automatic follow up.</span></li>
+      </ul>
+    </section>
+    <section style="margin-top:22px">
+      <h2 class="band-head" style="display:block">18 sample icebreakers</h2>
+      <div class="ibgrid">${cards}</div>
+    </section>
+    <section class="notecard" style="margin-top:22px">
+      <h2>What to judge</h2><div class="src">The three questions that decide whether free is enough</div>
+      <ul>
+        <li>${svg('info',17)}<span><strong>Voice:</strong> do these sound like Buffalo Besties, and would a member read them as natural and conversational?</span></li>
+        <li>${svg('info',17)}<span><strong>Variety:</strong> do 18 read as varied, or do any feel like the same question wearing different interests?</span></li>
+        <li>${svg('info',17)}<span><strong>Safety:</strong> does any example lean on something that should stay private, or feel too personal for a first message?</span></li>
+        <li>${svg('check',17)}<span><strong>Cost:</strong> $0. If the free version passes your read, no separate AI service is needed. An AI writer stays optional later, about $1 per 1,000 icebreakers with a monthly cap.</span></li>
+      </ul>
+    </section>
+    <p class="fineprint">Sample copy for evaluation. Names, profiles and pairs are fictional. No member data is used on this page.</p>
+  </div>`;
+}
+
+function accountantView(){
+  var salesTax = [
+    'Are our $5 nonrefundable event reservation fees subject to sales tax?',
+    'Does the New York sales tax exemption for networking events apply to our friendship-focused events?',
+    'Does tax treatment vary depending on the type of event?',
+    'What happens if an event price includes food, drinks, activities or merchandise?',
+    'Are The Perfect Bestie subscriptions subject to sales tax as online matching or information services?',
+    'Would Buffalo Besties qualify as a social club for sales tax purposes?',
+    'Are discounted subscriptions, promotional offers and free lifetime memberships treated differently?',
+    'How do we determine the correct sales tax rate for members in different counties?',
+    'How should refunded event payments and subscription payments be handled for sales tax purposes?',
+    'Should sales tax be included in our advertised prices or added at checkout?'
+  ];
+  var registration = [
+    'Can I use my existing sales tax registration before establishing the LLC?',
+    'Will Buffalo Besties LLC require a new Certificate of Authority and EIN?',
+    'Can I conduct a completely free private beta before establishing the LLC?',
+    'What other tax registrations or business filings are necessary?'
+  ];
+  var bookkeeping = [
+    'How should event reservation fees, subscriptions, sponsorships and affiliate income be categorized?',
+    'Which development, hosting, software, legal, insurance, advertising and event expenses are deductible?',
+    'How should expenses incurred before establishing the LLC be documented?',
+    'How should Stripe processing fees and refunds be recorded?',
+    'Should Buffalo Besties have separate banking and bookkeeping from my other businesses?',
+    'What records should the app retain or export for accounting purposes?',
+    'How frequently will I need to file sales tax returns?',
+    'Will I need to make estimated income tax payments?'
+  ];
+  function qlist(arr, start){
+    return arr.map(function(q, i){ return '<li>' + svg('info',16) + '<span><strong>' + (start + i) + '.</strong> ' + q + '</span></li>'; }).join('');
+  }
+  return `
+  <div class="page wide">
+    <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
+    <h1>Accountant review: questions to bring</h1>
+    <p class="lede">Your 2:21 PM email asked for an accountant review as its own step, separate from the attorney review, and for a full list of questions. All 22 are below, grouped the way you grouped them, plus how the payment system is being built around the answers. This is a question list for your accountant, not tax or legal advice.</p>
+    <section class="notecard" style="margin-top:24px">
+      <h2>What you told me</h2><div class="src">Your December 28 2:21 PM email</div>
+      <ul>
+        <li>${svg('check',17)}<span>You already have a New York sales tax registration, which you believe is under your sole proprietorship.</span></li>
+        <li>${svg('check',17)}<span>The LLC is not formed yet. The beta stays completely free, so no charges and no deposits.</span></li>
+        <li>${svg('check',17)}<span>Actual tax collection settings wait until after this review. Nothing is collected or configured on assumptions.</span></li>
+      </ul>
+    </section>
+    <section class="notecard" style="margin-top:18px">
+      <h2>Sales tax</h2><div class="src">Questions 1 to 10</div>
+      <ul>${qlist(salesTax, 1)}</ul>
+    </section>
+    <section class="notecard" style="margin-top:18px">
+      <h2>Business registration</h2><div class="src">Questions 11 to 14</div>
+      <ul>${qlist(registration, 11)}</ul>
+    </section>
+    <section class="notecard" style="margin-top:18px">
+      <h2>Income, expenses and bookkeeping</h2><div class="src">Questions 15 to 22</div>
+      <ul>${qlist(bookkeeping, 15)}</ul>
+    </section>
+    <section class="notecard" style="margin-top:18px">
+      <h2>How the payment system is prepared</h2><div class="src">Your instructions for Stripe, recorded</div>
+      <ul>
+        <li>${svg('check',17)}<span><strong>Automatic sales tax calculations:</strong> the Stripe setup is built to calculate sales tax at checkout once your accountant tells us which settings to use.</span></li>
+        <li>${svg('check',17)}<span><strong>Separate tax classes:</strong> event reservation fees and The Perfect Bestie subscriptions are set up as separate tax categories, so each can be treated on its own.</span></li>
+        <li>${svg('check',17)}<span><strong>Live payments stay off during the free private beta.</strong> Payment testing uses simulated transactions only.</span></li>
+        <li>${svg('check',17)}<span><strong>Perfect Bestie pricing is not final.</strong> It stays open until you have reviewed the beta results.</span></li>
+        <li>${svg('info',17)}<span><strong>Pre-launch checklist:</strong> attorney review and accountant review are two separate items. Neither is skipped and neither waits on the other.</span></li>
+      </ul>
+    </section>
+    <p class="fineprint">Prepared for Sierra to share with her accountant. Full copy is also saved as accountant-questions.md in the project folder. Not tax or legal advice.</p>
+  </div>`;
+}
+
+var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, surveys:surveysView, icebreakers:icebreakersView, accountant:accountantView, discover:discoverPreviewView, attorney:attorneyView};
 
 /* ---------- sierra bundle ---------- */
 var sierraBlob = null;
