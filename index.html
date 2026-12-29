@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 3.4</title>
+<title>Buffalo Besties · Prototype 3.5</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -401,7 +401,7 @@ table.costtbl{width:100%;min-width:600px;border-collapse:collapse;font-size:13.5
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 3.4 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 3.5 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -420,6 +420,7 @@ table.costtbl{width:100%;min-width:600px;border-collapse:collapse;font-size:13.5
     <a href="#/runbook" data-rv="runbook">Emergency guide</a>
     <a href="#/budget" data-rv="budget">$500 budget check</a>
     <a href="#/costs" data-rv="costs">Cost at 100 to 5,000</a>
+    <a href="#/aidev" data-rv="aidev">AI development costs</a>
     <a href="#/notes" data-rv="notes">Build notes</a>
   </nav>
 </div>
@@ -525,7 +526,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 3.4, December 28. New in this build: your budget follow-up is answered on a new Cost at every size page. Six month totals at 100, 1,000, 3,000 and 5,000 approved members: $316 to $436, $346 to $508, $430 to $700, and $568 to $1,072. $500 covers beta and a modest public launch up to about 1,000 members; 5,000 needs about $1,100 for six months. The active-user assumptions, usage-dependent versus unavoidable lines, what live payments add beyond the card fee, and the risks that remain are spelled out.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 3.5, December 29. New in this build: your AI cost question is answered on a new AI and development costs page. Development is not free, and it is not billed to the club: it runs on Dad's own paid AI account, paid personally, separate from your $500. Your 100 tester to 1,000 growth scenario is modeled on the cost page in section 9: about $328 to $465 for six months, leaving $35 to $172 of the $500. Event deposits are the first live paid feature after your approval, and no spending increase, permanent cap or wider access happens without you.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -710,8 +711,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 3.4</h1>'
-  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Prototype 2.5 wires her December 28 2:56 PM reply: the first 18 icebreaker samples are retired and the free version is rebuilt around her nine examples as one short, playful question drawn from a curated bank of 360 across 36 interest areas, with no names, no commonality preamble, and no repeats; every survey rating question uses a five point scale plus a separate I haven\'t tested this yet / Not applicable option; and the accountant and attorney question sets each come in a short one page version and a comprehensive version. Static only: no server, no database, no payments, no email. Prototype 2.6 wires her December 28 3:29 PM review: the public welcome page and the free beta reservation now match the private beta, the scoring method is removed from every public page, the icebreaker bank is rebuilt with varied phrasing and four new areas plus a mutual favorite intro message, the favorites prompt and the new surveys are inside the embedded app, the accountant and attorney lists are revised, and the cost page carries the overlooked expense lines. Prototype 2.7 wires her December 28 4:33 PM reply: the separate beta reservation page is removed so the private invitation link is the only step and lifetime access activates on approval; the icebreaker bank is cleaned up with the merged video game question split, the duplicate worst roommate question removed from Reading, every prompt formatted as a complete question, and the four sports areas rewritten; and the mutual favorite message is confirmed as its own message with the icebreaker directly underneath as a separate Buffalo Besties message. Prototype 2.8 answers her December 28 7:09 PM email on the cost page: no coding bill and no AI subscription required for the club, how photos and files get their own nightly backup to a second location with 30 days of history and a restore test, and full ownership of every account plus a clean handoff if she ever switches developers or AI builders. Prototype 2.9 wires her December 28 7:25 PM reply: yes to the accounts and code repo in her name from day one and to the one page ownership and handover sheet, her own AI later is planned for on the cost page, and emails to her stay short. The photo backup choice and the tester questions are still open. Prototype 3.0 answers her December 28 7:34 PM question about bugs and maintenance: yes, her own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons she owns, safety nets are built in, and a developer can step in for bigger problems. The photo backup choice, the invitation link, and tester sign in stay open. Prototype 3.1 answers her December 28 7:49 PM list of seven question groups on a new Ownership and upkeep page: development costs and what is real versus simulated; what the services handle automatically and what she handles, with how often; a checklist for upkeep by her own AI plus the tasks that still need a human developer; backups and disaster recovery with costs from 100 to 10,000 members; ownership, switching and vendor lock-in; security and emergency steps; and conservative, moderate and high cost projections separated into mandatory and optional. Her $20 a month ChatGPT plan is noted. The photo backup, the invitation link, tester sign in, and the emergency guide and security review questions stay open. Prototype 3.2 wires her December 28 8:33 PM answers on a new Emergency guide page: automatic nightly backups confirmed with failure alerts and scheduled restore tests; the seven emergencies in two layers (the three she picked plus failed payments, a suspected security breach, a failed backup, and a software update problem), plain for her and detailed for another AI; the three levels of maintenance (automatic, her AI, professional human); everything documented in her private repository with no dependence on Dad\'s AI account or chat history and a fresh eyes test; the three security checks before private beta; and the independent security review before public launch with an estimated cost first. The photo backup, invitation link and tester sign in picks stay open. Prototype 3.3 answers her December 28 8:49 PM budget email on a new Budget check page: yes, $316 to $436 is realistic for the technology over six months, with the assumptions, missing lines, what could push past $500, the $64 to $184 cushion, and the paid human security review removed for now (no quotes gathered) in favor of automated tests, permission checks, dependency and secret scanning, restore tests, and a fresh AI code review by a separate session. The safe launch inside $500 keeps real payments off until she is ready. Prototype 3.4 answers her December 28 8:59 PM email on a new Cost at every size page (#/costs): six month and monthly totals at 100, 1,000, 3,000 and 5,000 approved members with the active-user assumptions, unavoidable versus usage-dependent costs, what live payments add beyond the card fee, the serious risks that remain with AI checks, and the plain answer that $500 covers up to about 1,000 members or about $1,100 for 5,000.</p>'
+  +     '<h1>What is in prototype 3.5</h1>'
+  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Prototype 2.5 wires her December 28 2:56 PM reply: the first 18 icebreaker samples are retired and the free version is rebuilt around her nine examples as one short, playful question drawn from a curated bank of 360 across 36 interest areas, with no names, no commonality preamble, and no repeats; every survey rating question uses a five point scale plus a separate I haven\'t tested this yet / Not applicable option; and the accountant and attorney question sets each come in a short one page version and a comprehensive version. Static only: no server, no database, no payments, no email. Prototype 2.6 wires her December 28 3:29 PM review: the public welcome page and the free beta reservation now match the private beta, the scoring method is removed from every public page, the icebreaker bank is rebuilt with varied phrasing and four new areas plus a mutual favorite intro message, the favorites prompt and the new surveys are inside the embedded app, the accountant and attorney lists are revised, and the cost page carries the overlooked expense lines. Prototype 2.7 wires her December 28 4:33 PM reply: the separate beta reservation page is removed so the private invitation link is the only step and lifetime access activates on approval; the icebreaker bank is cleaned up with the merged video game question split, the duplicate worst roommate question removed from Reading, every prompt formatted as a complete question, and the four sports areas rewritten; and the mutual favorite message is confirmed as its own message with the icebreaker directly underneath as a separate Buffalo Besties message. Prototype 2.8 answers her December 28 7:09 PM email on the cost page: no coding bill and no AI subscription required for the club, how photos and files get their own nightly backup to a second location with 30 days of history and a restore test, and full ownership of every account plus a clean handoff if she ever switches developers or AI builders. Prototype 2.9 wires her December 28 7:25 PM reply: yes to the accounts and code repo in her name from day one and to the one page ownership and handover sheet, her own AI later is planned for on the cost page, and emails to her stay short. The photo backup choice and the tester questions are still open. Prototype 3.0 answers her December 28 7:34 PM question about bugs and maintenance: yes, her own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons she owns, safety nets are built in, and a developer can step in for bigger problems. The photo backup choice, the invitation link, and tester sign in stay open. Prototype 3.1 answers her December 28 7:49 PM list of seven question groups on a new Ownership and upkeep page: development costs and what is real versus simulated; what the services handle automatically and what she handles, with how often; a checklist for upkeep by her own AI plus the tasks that still need a human developer; backups and disaster recovery with costs from 100 to 10,000 members; ownership, switching and vendor lock-in; security and emergency steps; and conservative, moderate and high cost projections separated into mandatory and optional. Her $20 a month ChatGPT plan is noted. The photo backup, the invitation link, tester sign in, and the emergency guide and security review questions stay open. Prototype 3.2 wires her December 28 8:33 PM answers on a new Emergency guide page: automatic nightly backups confirmed with failure alerts and scheduled restore tests; the seven emergencies in two layers (the three she picked plus failed payments, a suspected security breach, a failed backup, and a software update problem), plain for her and detailed for another AI; the three levels of maintenance (automatic, her AI, professional human); everything documented in her private repository with no dependence on Dad\'s AI account or chat history and a fresh eyes test; the three security checks before private beta; and the independent security review before public launch with an estimated cost first. The photo backup, invitation link and tester sign in picks stay open. Prototype 3.3 answers her December 28 8:49 PM budget email on a new Budget check page: yes, $316 to $436 is realistic for the technology over six months, with the assumptions, missing lines, what could push past $500, the $64 to $184 cushion, and the paid human security review removed for now (no quotes gathered) in favor of automated tests, permission checks, dependency and secret scanning, restore tests, and a fresh AI code review by a separate session. The safe launch inside $500 keeps real payments off until she is ready. Prototype 3.4 answers her December 28 8:59 PM email on a new Cost at every size page (#/costs): six month and monthly totals at 100, 1,000, 3,000 and 5,000 approved members with the active-user assumptions, unavoidable versus usage-dependent costs, what live payments add beyond the card fee, the serious risks that remain with AI checks, and the plain answer that $500 covers up to about 1,000 members or about $1,100 for 5,000. Prototype 3.5 answers her December 29 9:58 AM email on a new AI and development costs page (#/aidev) and in a new section 9 on the cost page: development is not free but is paid personally by Dad, not the club; event deposits are the first live paid feature after her approval; expansion is funded by real revenue with nothing automatic; and her 100 to 1,000 growth scenario is modeled at $328 to $465 for six months.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -720,6 +721,17 @@ function notesView(){
   +     '<div class="stat"><strong>41 prompts</strong><span>39 scored categories in The Perfect Bestie</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
+  +     '<section class="notecard">'
+  +         '<h2>From her December 29 9:58 AM email</h2><div class="src">Dec 29, 9:58 AM ET, message 1a2c24f14f468861. Recorded in 3.5</div>'
+  +     '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Planning scenario: the first 100 founding beta testers, then growth toward 1,000 approved members over six months. A planning scenario, not a guaranteed adoption forecast and not a final membership cap</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Event deposits are the first live paid feature, after testing, her required policies and her approval. The Perfect Bestie pricing and monetization are decided after beta. No real payments during the private beta</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Gradual expansion funded by actual revenue. No automatic spending increase, no permanent membership cap and no wider access without her approval</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Asked whether the AI development is genuinely free or paid by someone else: which plan, included usage, extra charges, who covers more usage, and whether her $20 ChatGPT plan can maintain the code after Dad stops</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Asked to confirm the $500 at 1,000 members includes domain, hosting, storage and backups, email, distance lookups, monitoring and maintenance, and to name what could push it above $500</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Answered on the new AI and development costs page (#/aidev): development runs on the paid AI account Dad uses personally, separate from the club; extra usage to finish the build is his cost; the app needs no AI to run and routine upkeep works on her $20 ChatGPT plan. The growth scenario is modeled in section 9 of #/costs: $328 to $465 for six months, inside $500</span></li>'
+  +       '</ul>'
+  +       '</section>'
   +     '<section class="notecard">'
   +         '<h2>From her December 28 8:59 PM email</h2><div class="src">Dec 28, 8:59 PM ET, message 1a2bf85e259796e6. Recorded in 3.4</div>'
   +     '<ul>'
@@ -1037,11 +1049,11 @@ function notesView(){
 
 function startView(){
   var stops = [
-    {n:'01', h:'Six month cost at every size', tag:'New', t:'100 members: $316 to $436. 1,000: $346 to $508. 3,000: $430 to $700. 5,000: $568 to $1,072. $500 covers beta and a modest public launch up to about 1,000 members; 5,000 needs about $1,100.', l:'Open the cost at every size page', href:'#/costs'},
-    {n:'02', h:'What I assumed about active users', tag:'New', t:'Half of approved members open the app in a month. About 10 to 16 emails each, four photos each, events by size, driving times saved per ZIP pair. Unavoidable costs are about $45 to $60 a month at any size; email is the line that grows.', l:'See the assumptions and usage lines', href:'#/costs'},
-    {n:'03', h:'Payments, remaining risks, what is deferred', tag:'New', t:'Live payments add $0 a month, need your refund policy, test mode, and your approval. The serious risks that remain with AI checks are listed plainly, and the only thing deferred past about 1,000 members is opening wider.', l:'See payments, risks and the answer', href:'#/costs'},
+    {n:'01', h:'Is the AI development really free?', tag:'New', t:'No, and it is not billed to the club. Development runs on Dad\'s own paid AI account, paid personally. Club coding cost is $0. Extra usage to finish the build is his cost, and your $20 ChatGPT plan covers routine upkeep after he stops.', l:'Open the AI and development costs page', href:'#/aidev'},
+    {n:'02', h:'Your 100 to 1,000 growth scenario', tag:'New', t:'100 founding testers, then growth toward 1,000 approved members over six months: about $328 to $465, inside $500 with $35 to $172 left. Month by month table in section 9 of the cost page.', l:'Open the cost page', href:'#/costs'},
+    {n:'03', h:'Payments, expansion and approvals', tag:'New', t:'Event deposits are the first live paid feature, only after testing, your policies and your approval. Perfect Bestie pricing comes after beta. Expansion is funded by real revenue, with no automatic spending increase, no permanent cap and no wider access without your approval.', l:'See the payments and expansion rules', href:'#/costs'},
     {n:'04', h:'Community app', tag:'Yours, unchanged', t:'The V17 community app is still embedded here with the cleaned icebreaker bank and the final mutual favorite message.', l:'Open the community app', href:'#/app'},
-    {n:'05', h:'Build notes', tag:'Updated', t:'The top card records your 8:59 PM budget email, and the full history stays on the build notes page.', l:'Open build notes', href:'#/notes'}
+    {n:'05', h:'Build notes', tag:'Updated', t:'The top card records your 9:58 AM email, and the full history stays on the build notes page.', l:'Open build notes', href:'#/notes'}
   ];
   var list = stops.map(function(st){
     return '<div class="stop"><div class="n">' + st.n + '</div>'
@@ -1049,12 +1061,12 @@ function startView(){
       + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
   }).join('');
   var answers = [
-    ['Answered', 'Is $500 enough at normal membership levels?', 'No, you read it right. $500 covers six months at 100 to 1,000 members. At 3,000 the six month cost is $430 to $700, and at 5,000 it is $568 to $1,072.'],
-    ['Answered', 'How much more would cover growth?', 'About $250 more for 3,000 members over six months, about $600 more for 5,000. Between 1,000 and 3,000 the gap is only about $15 to $35 a month.'],
-    ['Answered', 'What would be deferred?', 'Only opening wider than about 1,000 members inside the six months. Nothing a modest public launch needs is cut. Paid monitoring, a paid driving plan, the AI writer and texts stay off by default.'],
-    ['Answered', 'Live payments beyond the card fee?', 'No monthly fee and no new plan. Needs an account in the club name, your refund policy, card numbers kept off our site, double charge and refund tests in test mode, and your approval to switch on.'],
-    ['Answered', 'What serious risks remain?', 'Scoring engine accuracy, server side permission isolation, a restore proven only by restoring, account deletion reaching backups, email deliverability, payment edge cases, and the fact that AI checks are not a human review. None blocks private beta if the three gates pass.'],
-    ['Noted', 'Optional extras', 'They stay off unless you approve them, so the cushion is kept for real needs.']
+    ['Noted', 'Your planning scenario', 'The first 100 founding beta testers, then growth toward 1,000 approved members over six months. A planning scenario, not a guaranteed forecast and not a final membership cap. Modeled at about $328 to $465 for six months, with $35 to $172 left of the $500.'],
+    ['Answered', 'First live paid feature', 'Event deposits, and only after testing, your required policies and your approval. The Perfect Bestie pricing and monetization are decided after beta. No real payments during the private beta.'],
+    ['Answered', 'Expansion and spending', 'Gradual expansion funded by actual revenue. No automatic spending increase, no permanent membership cap and no wider access without your approval. You assess the results first.'],
+    ['Answered', 'Is the AI development free?', 'No. It runs on Dad\'s own paid AI assistant account, paid personally and separate from the $500. Club coding cost is $0. Finishing the platform could use more AI usage, and that extra cost is Dad\'s, not the club\'s.'],
+    ['Answered', 'What the $500 at 1,000 members includes', 'Domain, hosting, storage and backups, email, distance lookups, monitoring and maintenance. Not in it: AI development, the attorney, LLC, insurance and accounting.'],
+    ['Answered', 'Your plan after Dad stops', 'Routine upkeep works on your $20 ChatGPT plan with the maintenance guide, and the app needs no AI to run. Bigger work, a stronger plan or coding credits stay optional and your choice.']
   ];
   var ansList = answers.map(function(c){
     return '<li>' + svg('check',18) + '<span><strong>' + c[0] + ' · ' + c[1] + '.</strong> ' + c[2] + '</span></li>';
@@ -1064,13 +1076,13 @@ function startView(){
   <div class="page wide">
     <a class="back" href="#/">${svg('back',16)}Back to the landing page</a>
     <h1>Start here</h1>
-    <p class="lede">Prototype 3.4, December 28. Your 8:59 PM budget follow-up is answered on a new Cost at every size page: six month totals and monthly lines at 100, 1,000, 3,000 and 5,000 approved members, the active-user assumptions, unavoidable versus usage-dependent costs, what live payments add, the risks that remain, and the plain answer on $500. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
+    <p class="lede">Prototype 3.5, December 29. Your 9:58 AM email is answered on a new AI and development costs page: is the AI development really free, which plan, who covers extra usage, and whether your $20 ChatGPT plan is enough after Dad stops. Your 100 to 1,000 growth scenario is modeled on the cost page in section 9: about $328 to $465 for six months, inside $500. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
     <section id="stops" style="margin-top:30px">
       <h2 class="band-head" style="display:block">Five stops</h2>
       <div class="stoplist">${list}</div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 8:59 PM email</div><h2>What you asked, answered</h2></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">From your December 29 9:58 AM email</div><h2>What you asked, answered</h2></div>
       <ul class="checks" style="margin-top:14px">${ansList}</ul>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
@@ -1078,25 +1090,26 @@ function startView(){
       <div class="steps">
         <div class="step"><div class="num">01</div><h3>Before the build</h3><p>You buy buffalobesties716.com and open the payment account in the club name when ready. Your attorney review and your accountant review run on their own tracks. I set up hosting, the email sender, the database and sign in, and the code account, turn on caps and backups, and connect your domain as soon as it is yours.</p></div>
         <div class="step"><div class="num">02</div><h3>The real app, then the checks</h3><p>Version 1 behind the Private beta in progress welcome page, on your permanent domain, free, invitation only. The real scoring engine, real logins, backend permission checks, the full event lifecycle, real payments built and switched off until you say so. Then the checks pass before the first tester: comprehensive security checks, permission testing, a successful backup restoration test, the automated test suite, dependency and secret scanning, and the fresh AI code review. The runbook, the emergency card, the handover, the restore tests and the fresh eyes test ship in your repository.</p></div>
-        <div class="step"><div class="num">03</div><h3>Private beta, then your go or no-go</h3><p>Invited testers try the real app and the real scoring engine, answer the two surveys and send feedback through the Help Center. You decide on Perfect Bestie pricing, the tax settings with your accountant, and whether to open wider. Public launch opens free to approved members, with real payments staying off until you are ready. Growth past about 1,000 members waits for the budget or money coming in.</p></div>
+        <div class="step"><div class="num">03</div><h3>Private beta, then your go or no-go</h3><p>Start with the 100 founding testers. Invited testers try the real app and the real scoring engine, answer the two surveys and send feedback through the Help Center. You decide on Perfect Bestie pricing, the tax settings with your accountant, event deposits, and whether to open wider. Expansion follows actual revenue, and no spending increase, permanent membership cap or wider access happens without your approval.</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Three questions</div><h2>The only things waiting on you right now</h2><p>None of them block the build.</p></div>
       <div class="steps">
-        <div class="step"><div class="num">01</div><h3>How many members in six months?</h3><p>A few hundred, 1,000, or more? That is the one number that decides whether $500 covers it.</p></div>
-        <div class="step"><div class="num">02</div><h3>First paid feature</h3><p>Should event deposits be the first paid feature, with The Perfect Bestie pricing decided after beta?</p></div>
-        <div class="step"><div class="num">03</div><h3>If the budget stays at $500</h3><p>Are you okay opening wider once payments or dues bring money in?</p></div>
+        <div class="step"><div class="num">01</div><h3>A monthly spending ceiling</h3><p>Do you want a hard monthly limit written down now (for example, $80 a month) that no plan upgrade can pass without your approval?</p></div>
+        <div class="step"><div class="num">02</div><h3>Ready for the real app build</h3><p>Are you ready for the real app build to begin with the 100 founding testers first, once the three pre-beta checks pass?</p></div>
+        <div class="step"><div class="num">03</div><h3>How each opening step happens</h3><p>Should each expansion wait for a short review of results and costs, or one gradual opening as revenue comes in?</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Answered earlier</div><h2>From your December 27 and 28 replies</h2></div>
       <ol class="checks" style="margin-top:14px;list-style:none;padding:0">
         <li>${svg('check',18)}Budget: up to $500 for technology over six months. Independent human security review removed, no quotes gathered, the in-budget checks in its place</li>
+        <li>${svg('check',18)}Six months at 100 to 1,000 members fits in $500. 3,000 is about $750 and 5,000 about $1,100</li>
         <li>${svg('check',18)}Your ChatGPT plan: $20 a month, guide written for copy and paste or upload, no coding credits needed</li>
         <li>${svg('check',18)}Nightly backups with failure alerts and restore tests. Seven emergencies in two layers</li>
         <li>${svg('check',18)}Three levels of maintenance and everything documented in your private repository, no dependence on Dad's AI account or chat history</li>
-        <li>${svg('check',18)}No coding bill, every account and the code in your own repo, standard data exports, and a clean handoff to a new developer or AI builder</li>
+        <li>${svg('check',18)}No coding bill to the club, every account and the code in your own repo, standard data exports, and a clean handoff to a new developer or AI builder</li>
         <li>${svg('check',18)}Beta stays completely free with payments off until the LLC is through and your policies are reviewed</li>
         <li>${svg('check',18)}Domain purchase and payment account are yours. buffalobesties716.com connects the moment it is yours</li>
         <li>${svg('check',18)}Free icebreakers first, no AI service needed. The $25 database plan goes on right before real testers join</li>
@@ -1104,7 +1117,7 @@ function startView(){
       </ol>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">Accounts and costs</div><h2>You handle the domain and the payment account</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open. Planning total at the start: about $45 to $65 a month, and about $87 to $171 a month at 5,000 members.</p><p style="margin-top:12px"><a class="btn secondary" href="#/costs" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the cost at every size ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/budget" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the $500 budget check ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the full cost and sign-up list ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/handover" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the Ownership and upkeep page ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/runbook" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the Emergency guide and maintenance levels ${svg('arrow',16)}</a></p></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">Accounts and costs</div><h2>You handle the domain and the payment account</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open. Planning total for your 100 to 1,000 growth scenario: about $328 to $465 for six months, inside $500.</p><p style="margin-top:12px"><a class="btn secondary" href="#/aidev" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the AI and development costs ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/costs" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the cost at every size ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/budget" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the $500 budget check ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the full cost and sign-up list ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/handover" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the Ownership and upkeep page ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/runbook" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the Emergency guide and maintenance levels ${svg('arrow',16)}</a></p></div>
     </section>
     <p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data. Prices are planning numbers, checked December 28, 2026.</p>
   </div>`;
@@ -1632,12 +1645,26 @@ function costsView(){
     + row('$500 covers it', ['Yes, with $64 to $184 left', 'Yes at the low end, $8 over at the top', 'No, $70 to $200 over', 'No, $68 to $572 over'], 'small')
     + row('Active in a month (assumed)', ['About 50', 'About 500', 'About 1,500', 'About 2,500'], 'small')
     + '</tbody></table></div>';
+  const rampRows = [
+    ['Month 1', '100 founding testers', '$45 to $65', '$45 to $65'],
+    ['Month 2', '150', '$45 to $66', '$90 to $131'],
+    ['Month 3', '300', '$46 to $68', '$136 to $198'],
+    ['Month 4', '500', '$47 to $70', '$184 to $269'],
+    ['Month 5', '750', '$49 to $74', '$232 to $342'],
+    ['Month 6', '1,000', '$50 to $77', '$282 to $419']
+  ];
+  const rampTbl = '<div class="costwrap"><table class="costtbl">'
+    + '<thead><tr><th>Six month growth path</th><th>Approved members</th><th>Cost that month</th><th>Running total</th></tr></thead><tbody>'
+    + rampRows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('')
+    + '<tr class="tot"><td>Six months all in, $46 domain included</td><td>100 to 1,000</td><td>&nbsp;</td><td>$328 to $465</td></tr>'
+    + '<tr class="small"><td>Left under $500</td><td>&nbsp;</td><td>&nbsp;</td><td>$35 to $172</td></tr>'
+    + '</tbody></table></div>';
 
   return `
   <div class="page wide">
     <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
     <h1>Six month cost at 100 to 5,000 members</h1>
-    <p class="lede">Your December 28 8:59 PM email asked for realistic six month and monthly numbers at 100, 1,000, 3,000 and 5,000 approved members, the assumptions about active users behind them, usage costs separated from unavoidable costs, what live payments need beyond the card fee, what serious risks remain, and a plain answer on $500. Every number is here. Planning ranges checked December 28, 2026. Not quotes.</p>
+    <p class="lede">Your December 29 9:58 AM email set the planning scenario: 100 founding beta testers, then growth toward 1,000 approved members over six months. It also confirmed event deposits as the first live paid feature, funded expansion from real revenue, and that nothing expands or spends more without your approval. All three are in section 9 below. The AI cost question is answered on the new <a href="#/aidev">AI and development costs page</a>. Every number here is a planning range checked December 28, 2026. Not quotes.</p>
     <div class="note-grid" style="margin-top:24px">
 
       <section class="notecard" style="grid-column:1/-1">
@@ -1727,15 +1754,119 @@ function costsView(){
       </section>
 
       <section class="notecard" style="grid-column:1/-1">
+        <h2>9. Your scenario: 100 founding testers, then growth to 1,000</h2><div class="src">Your December 29 9:58 AM planning scenario. Not a forecast, not a membership cap</div>
+        ${rampTbl}
+        <p class="fineprint" style="margin-top:10px">Plan: the first 100 founding beta testers, then growth toward 1,000 approved members over six months. Each month is placed between the 100 member column ($45 to $65) and the 1,000 member column ($50 to $77). Half of approved members assumed active monthly. Planning ranges, not quotes.</p>
+        <ul style="margin-top:14px">
+          <li>${svg('check',17)}<span><strong>The total: about $328 to $465 for six months,</strong> with the $46 domain included. That leaves $35 to $172 of the $500.</span></li>
+          <li>${svg('check',17)}<span><strong>If all six months ran at 1,000 members</strong> instead of ramping: $346 to $508, about $8 over $500 at the top of the range.</span></li>
+          <li>${svg('check',17)}<span><strong>Payments, your decision:</strong> event deposits are the first live paid feature, switched on only after testing, your required policies and your approval. The Perfect Bestie pricing and monetization are decided after beta. No real payments during the private beta.</span></li>
+          <li>${svg('check',17)}<span><strong>Expansion, your decision:</strong> gradual expansion funded by actual revenue. No automatic spending increase, no permanent membership cap and no wider access without your approval. You assess the results first.</span></li>
+          <li>${svg('info',17)}<span><strong>Not in the total:</strong> AI development (Dad's own paid account, separate from the club), the attorney, LLC, insurance, accounting, and card fees (taken from each payment when money moves). See the new <a href="#/aidev">AI and development costs page</a>.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard" style="grid-column:1/-1">
         <h2>If you remember three things</h2><div class="src">The one screen summary</div>
         <ul>
           <li>${svg('check',17)}<span><strong>$500 covers six months at 100 to 1,000 members,</strong> which is beta plus a modest public launch. At 3,000 the six month cost is $430 to $700; at 5,000, $568 to $1,072.</span></li>
           <li>${svg('check',17)}<span><strong>Live payments add no monthly fee.</strong> They need your refund policy, tests in test mode, and your approval to switch on.</span></li>
-          <li>${svg('check',17)}<span><strong>Nothing needed for a modest launch is cut.</strong> The only thing deferred is opening past about 1,000 members until the budget is there.</span></li>
+          <li>${svg('check',17)}<span><strong>Your 100 to 1,000 growth scenario fits in $500 at about $328 to $465.</strong> Nothing needed for a modest launch is cut, and no spending increase, permanent cap or wider access happens without your approval.</span></li>
         </ul>
       </section>
     </div>
     <p class="fineprint">Planning numbers checked December 28, 2026, not quotes. Member counts and activity levels are assumptions, not forecasts. Static prototype only: no live backend, logins, payments or email.</p>
+  </div>`;
+}
+
+function aidevView(){
+  return `
+  <div class="page wide">
+    <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
+    <h1>Is the AI development really free?</h1>
+    <p class="lede">Your December 29 9:58 AM email asked a fair question: is the AI development genuinely free, or is it being paid for by someone else? Which plan, what does it include, could finishing the platform cost more, and could you maintain the code later with your existing $20 a month ChatGPT plan. Straight answers below, in plain words.</p>
+    <div class="note-grid" style="margin-top:24px">
+
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>1. The plain answer</h2><div class="src">Your question first, then the detail</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Development is not free, and it is not billed to the club.</strong> It runs on an existing paid AI assistant account that Dad pays for personally, separate from your $500.</span></li>
+          <li>${svg('check',17)}<span><strong>Club cost for coding and maintenance: $0.</strong> No invoice, no hourly rate, and no coding credits come out of the $500.</span></li>
+          <li>${svg('check',17)}<span><strong>The app itself needs no AI to run.</strong> The free icebreaker version costs $0 a month, and no AI subscription is needed for the site to stay online.</span></li>
+          <li>${svg('info',17)}<span><strong>The honest wording:</strong> development is paid for by Dad, through his own AI account. It is not free to the world, and it is not a bill the club carries.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>2. Which plan, and what is included</h2><div class="src">The setup behind the build</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>The plan:</strong> a paid monthly AI assistant plan in Dad's name, the assistant used for all of this work (Hermes, running on the Nous Research service). It sits on his personal account, not the club's.</span></li>
+          <li>${svg('info',17)}<span><strong>What is included:</strong> a monthly usage allowance for everyday use of the assistant. A heavy stretch of building uses it faster, and usage past the allowance can add charges.</span></li>
+          <li>${svg('info',17)}<span><strong>Is he incurring extra charges?</strong> Sometimes, yes, when a build day runs long. Those charges are paid by him personally. None of it is billed to the club or counted in your $500.</span></li>
+          <li>${svg('info',17)}<span><strong>The exact dollar figure:</strong> that is a personal bill that changes month to month, so I am not putting a number in your budget. If you want the monthly figure, ask and I will send it.</span></li>
+          <li>${svg('check',17)}<span><strong>Not a free tier.</strong> Calling this free would be wrong. Calling it a club cost would also be wrong. It is a paid tool Dad already uses, put to work on the club's build at his own cost.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>3. Could finishing cost more, and who covers it</h2><div class="src">Your question about more paid usage</div>
+        <ul>
+          <li>${svg('info',17)}<span><strong>Possibly yes.</strong> Building the real app takes more assistant time than this review prototype, so more usage goes with it. A fixed number in advance is not possible, because it depends on how much work the build takes.</span></li>
+          <li>${svg('check',17)}<span><strong>Who pays:</strong> Dad. Any extra AI usage needed to finish the platform is his personal cost, not the club's, and your $500 does not change.</span></li>
+          <li>${svg('check',17)}<span><strong>The club is never asked for AI money.</strong> No line in the budget depends on it, and nothing stops working if the plan pauses.</span></li>
+          <li>${svg('info',17)}<span><strong>The one cost that is yours to choose:</strong> a paid human developer, about $65 to $175 an hour. Nothing in the plan assumes you hire one.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>4. After Dad stops: your $20 ChatGPT plan</h2><div class="src">Your question about maintaining and updating the code yourself</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Yes for routine upkeep.</strong> The maintenance guide is written for your $20 a month ChatGPT plan. You paste the problem or upload the file, and it walks you through the fix. No coding credits are needed for the common jobs.</span></li>
+          <li>${svg('check',17)}<span><strong>Day to day work needs no AI at all:</strong> approving members, editing events and announcements, pausing a broken feature and restoring a backup are buttons in the dashboards you own.</span></li>
+          <li>${svg('info',17)}<span><strong>If a future job is bigger</strong> (a new feature, a scoring rule change, a live database change), a stronger plan, additional coding credits, or a human developer may be worth it. That is a choice you make when the need is real, and it is optional.</span></li>
+          <li>${svg('check',17)}<span><strong>Nothing about running the app depends on any AI plan.</strong> No monthly AI bill is required to keep the site and the app online.</span></li>
+          <li>${svg('info',17)}<span><strong>Proven, not assumed:</strong> before the build counts as done, a fresh AI session with no history, given only your private repository, must pass a sample repair. That test repeats when the guide changes.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>5. What your $500 at 1,000 members includes</h2><div class="src">Your confirmation question, line by line</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Domain:</strong> $46 once, the one time cost in the total.</span></li>
+          <li>${svg('check',17)}<span><strong>Hosting:</strong> $10 to $20 a month at 1,000 members.</span></li>
+          <li>${svg('check',17)}<span><strong>Storage and backups:</strong> included. The $25 database plan carries daily database backups and 100 GB of file storage; a separate nightly photo copy adds $0 to $2 a month.</span></li>
+          <li>${svg('check',17)}<span><strong>Email:</strong> $15 to $30 a month for confirmations and reminders.</span></li>
+          <li>${svg('check',17)}<span><strong>Distance lookups:</strong> $0. Each ZIP pair is saved, so a few hundred pairs stay inside the free tier.</span></li>
+          <li>${svg('check',17)}<span><strong>Monitoring:</strong> $0 at 1,000 members. A paid monitoring tier, $0 to $10, is optional and off.</span></li>
+          <li>${svg('check',17)}<span><strong>Reasonable maintenance:</strong> $0 in cash. Fixes are done with AI the same way as the build, with no paid developer and no club invoice. The work happens; there is simply no cash bill for it.</span></li>
+          <li>${svg('info',17)}<span><strong>Not in the $500:</strong> AI development (Dad's own account), the attorney, LLC formation, New York publication, event insurance, and accounting. Those stay separate.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>6. Assumptions, and what could push it above $500</h2><div class="src">Read this part as the honest fine print</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Your scenario fits:</strong> 100 founding testers growing toward 1,000 over six months is about $328 to $465, leaving $35 to $172 of the $500. See the month by month table on the <a href="#/costs">cost page</a>.</span></li>
+          <li>${svg('info',17)}<span><strong>Six months flat at 1,000 from day one</strong> instead of ramping: $346 to $508, about $8 over $500 at the top of the range.</span></li>
+          <li>${svg('info',17)}<span><strong>Growth past about 1,000:</strong> 3,000 members for six months is about $750; 5,000 is about $1,100.</span></li>
+          <li>${svg('info',17)}<span><strong>Much higher activity than assumed:</strong> if every member is active monthly instead of half, or emails run past 10,000 a month, email moves up at $1.80 per 1,000. Even at 16,000 emails a month it is about $26.</span></li>
+          <li>${svg('info',17)}<span><strong>A paid driving plan:</strong> up to about $120 over six months, only at high lookup volume.</span></li>
+          <li>${svg('info',17)}<span><strong>Optional extras:</strong> the AI writer, a paid monitoring tier, text messages (none in Version 1), a hired developer. All off unless you approve them.</span></li>
+          <li>${svg('info',17)}<span><strong>Card fees:</strong> only when money moves, 2.9% plus 30 cents per payment, taken out of each payment rather than the $500.</span></li>
+          <li>${svg('info',17)}<span><strong>Year two and provider prices:</strong> the domain renews (about $10 to $25 a year), and the planning ranges were checked December 28, 2026. They are not locked for six months.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>If you remember three things</h2><div class="src">The one screen summary</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Development is paid for by Dad, not the club.</strong> It runs on his own paid AI account, extra usage is his cost, and the club's coding bill is $0.</span></li>
+          <li>${svg('check',17)}<span><strong>Your $20 ChatGPT plan covers routine upkeep,</strong> and the app needs no AI plan to run. A bigger future job is optional and your choice.</span></li>
+          <li>${svg('check',17)}<span><strong>The $500 at 1,000 members includes all seven lines,</strong> and your 100 to 1,000 growth scenario lands at about $328 to $465.</span></li>
+        </ul>
+      </section>
+    </div>
+    <p class="fineprint">Plain answers to your December 29 9:58 AM email. Planning numbers checked December 28, 2026, not quotes. Member counts and activity levels are assumptions, not forecasts. Static prototype only: no live backend, logins, payments or email.</p>
   </div>`;
 }
 
@@ -2134,7 +2265,7 @@ function accountantView(){
   </div>`;
 }
 
-var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, handover:handoverView, runbook:runbookView, budget:budgetView, costs:costsView, surveys:surveysView, icebreakers:icebreakersView, accountant:accountantView, discover:discoverPreviewView, attorney:attorneyView};
+var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, handover:handoverView, runbook:runbookView, budget:budgetView, costs:costsView, aidev:aidevView, surveys:surveysView, icebreakers:icebreakersView, accountant:accountantView, discover:discoverPreviewView, attorney:attorneyView};
 
 /* ---------- sierra bundle ---------- */
 var sierraBlob = null;
