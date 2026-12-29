@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 3.2</title>
+<title>Buffalo Besties · Prototype 3.3</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -391,7 +391,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 3.2 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 3.3 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -408,6 +408,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
     <a href="#/accounts" data-rv="accounts">What to sign up for</a>
     <a href="#/handover" data-rv="handover">Ownership and upkeep</a>
     <a href="#/runbook" data-rv="runbook">Emergency guide</a>
+    <a href="#/budget" data-rv="budget">$500 budget check</a>
     <a href="#/notes" data-rv="notes">Build notes</a>
   </nav>
 </div>
@@ -513,7 +514,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 3.2, December 28. New in this build: your 8:33 PM answers are wired in. Automatic nightly backups confirmed with failure alerts and scheduled restore tests; a seven part emergency guide, each one in plain steps for you and technical steps for another AI; three levels of maintenance; everything documented inside your private repository with no dependence on Dad's AI account or chat history; the three security checks before private beta; and an independent security review before public launch with a cost estimate approved first.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 3.3, December 28. New in this build: your $500 budget email is answered on a new Budget check page. Yes, $316 to $436 is realistic for the technology over six months, with the assumptions, the missing lines, and what could push you past $500 spelled out. The independent human security review is removed for now, no quotes gathered, replaced by automated tests, permission checks, backup restore tests, and a fresh AI code review by a separate session. A safe public launch inside $500 keeps payments off until you are ready.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -698,8 +699,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 3.2</h1>'
-  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Prototype 2.5 wires her December 28 2:56 PM reply: the first 18 icebreaker samples are retired and the free version is rebuilt around her nine examples as one short, playful question drawn from a curated bank of 360 across 36 interest areas, with no names, no commonality preamble, and no repeats; every survey rating question uses a five point scale plus a separate I haven\'t tested this yet / Not applicable option; and the accountant and attorney question sets each come in a short one page version and a comprehensive version. Static only: no server, no database, no payments, no email. Prototype 2.6 wires her December 28 3:29 PM review: the public welcome page and the free beta reservation now match the private beta, the scoring method is removed from every public page, the icebreaker bank is rebuilt with varied phrasing and four new areas plus a mutual favorite intro message, the favorites prompt and the new surveys are inside the embedded app, the accountant and attorney lists are revised, and the cost page carries the overlooked expense lines. Prototype 2.7 wires her December 28 4:33 PM reply: the separate beta reservation page is removed so the private invitation link is the only step and lifetime access activates on approval; the icebreaker bank is cleaned up with the merged video game question split, the duplicate worst roommate question removed from Reading, every prompt formatted as a complete question, and the four sports areas rewritten; and the mutual favorite message is confirmed as its own message with the icebreaker directly underneath as a separate Buffalo Besties message. Prototype 2.8 answers her December 28 7:09 PM email on the cost page: no coding bill and no AI subscription required for the club, how photos and files get their own nightly backup to a second location with 30 days of history and a restore test, and full ownership of every account plus a clean handoff if she ever switches developers or AI builders. Prototype 2.9 wires her December 28 7:25 PM reply: yes to the accounts and code repo in her name from day one and to the one page ownership and handover sheet, her own AI later is planned for on the cost page, and emails to her stay short. The photo backup choice and the tester questions are still open. Prototype 3.0 answers her December 28 7:34 PM question about bugs and maintenance: yes, her own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons she owns, safety nets are built in, and a developer can step in for bigger problems. The photo backup choice, the invitation link, and tester sign in stay open. Prototype 3.1 answers her December 28 7:49 PM list of seven question groups on a new Ownership and upkeep page: development costs and what is real versus simulated; what the services handle automatically and what she handles, with how often; a checklist for upkeep by her own AI plus the tasks that still need a human developer; backups and disaster recovery with costs from 100 to 10,000 members; ownership, switching and vendor lock-in; security and emergency steps; and conservative, moderate and high cost projections separated into mandatory and optional. Her $20 a month ChatGPT plan is noted. The photo backup, the invitation link, tester sign in, and the emergency guide and security review questions stay open. Prototype 3.2 wires her December 28 8:33 PM answers on a new Emergency guide page: automatic nightly backups confirmed with failure alerts and scheduled restore tests; the seven emergencies in two layers (the three she picked plus failed payments, a suspected security breach, a failed backup, and a software update problem), plain for her and detailed for another AI; the three levels of maintenance (automatic, her AI, professional human); everything documented in her private repository with no dependence on Dad\'s AI account or chat history and a fresh eyes test; the three security checks before private beta; and the independent security review before public launch with an estimated cost first. The photo backup, invitation link and tester sign in picks stay open.</p>'
+  +     '<h1>What is in prototype 3.3</h1>'
+  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Prototype 2.5 wires her December 28 2:56 PM reply: the first 18 icebreaker samples are retired and the free version is rebuilt around her nine examples as one short, playful question drawn from a curated bank of 360 across 36 interest areas, with no names, no commonality preamble, and no repeats; every survey rating question uses a five point scale plus a separate I haven\'t tested this yet / Not applicable option; and the accountant and attorney question sets each come in a short one page version and a comprehensive version. Static only: no server, no database, no payments, no email. Prototype 2.6 wires her December 28 3:29 PM review: the public welcome page and the free beta reservation now match the private beta, the scoring method is removed from every public page, the icebreaker bank is rebuilt with varied phrasing and four new areas plus a mutual favorite intro message, the favorites prompt and the new surveys are inside the embedded app, the accountant and attorney lists are revised, and the cost page carries the overlooked expense lines. Prototype 2.7 wires her December 28 4:33 PM reply: the separate beta reservation page is removed so the private invitation link is the only step and lifetime access activates on approval; the icebreaker bank is cleaned up with the merged video game question split, the duplicate worst roommate question removed from Reading, every prompt formatted as a complete question, and the four sports areas rewritten; and the mutual favorite message is confirmed as its own message with the icebreaker directly underneath as a separate Buffalo Besties message. Prototype 2.8 answers her December 28 7:09 PM email on the cost page: no coding bill and no AI subscription required for the club, how photos and files get their own nightly backup to a second location with 30 days of history and a restore test, and full ownership of every account plus a clean handoff if she ever switches developers or AI builders. Prototype 2.9 wires her December 28 7:25 PM reply: yes to the accounts and code repo in her name from day one and to the one page ownership and handover sheet, her own AI later is planned for on the cost page, and emails to her stay short. The photo backup choice and the tester questions are still open. Prototype 3.0 answers her December 28 7:34 PM question about bugs and maintenance: yes, her own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons she owns, safety nets are built in, and a developer can step in for bigger problems. The photo backup choice, the invitation link, and tester sign in stay open. Prototype 3.1 answers her December 28 7:49 PM list of seven question groups on a new Ownership and upkeep page: development costs and what is real versus simulated; what the services handle automatically and what she handles, with how often; a checklist for upkeep by her own AI plus the tasks that still need a human developer; backups and disaster recovery with costs from 100 to 10,000 members; ownership, switching and vendor lock-in; security and emergency steps; and conservative, moderate and high cost projections separated into mandatory and optional. Her $20 a month ChatGPT plan is noted. The photo backup, the invitation link, tester sign in, and the emergency guide and security review questions stay open. Prototype 3.2 wires her December 28 8:33 PM answers on a new Emergency guide page: automatic nightly backups confirmed with failure alerts and scheduled restore tests; the seven emergencies in two layers (the three she picked plus failed payments, a suspected security breach, a failed backup, and a software update problem), plain for her and detailed for another AI; the three levels of maintenance (automatic, her AI, professional human); everything documented in her private repository with no dependence on Dad\'s AI account or chat history and a fresh eyes test; the three security checks before private beta; and the independent security review before public launch with an estimated cost first. The photo backup, invitation link and tester sign in picks stay open. Prototype 3.3 answers her December 28 8:49 PM budget email on a new Budget check page: yes, $316 to $436 is realistic for the technology over six months, with the assumptions, missing lines, what could push past $500, the $64 to $184 cushion, and the paid human security review removed for now (no quotes gathered) in favor of automated tests, permission checks, dependency and secret scanning, restore tests, and a fresh AI code review by a separate session. The safe launch inside $500 keeps real payments off until she is ready.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -708,6 +709,17 @@ function notesView(){
   +     '<div class="stat"><strong>41 prompts</strong><span>39 scored categories in The Perfect Bestie</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
+  +     '<section class="notecard">'
+  +         '<h2>From her December 28 8:49 PM email</h2><div class="src">Dec 28, 8:49 PM ET, message 1a2bf7ccf43e0a34. Recorded in 3.3</div>'
+  +     '<ul>'
+  +         '<li>'+svg('check',17)+'<span>Budget: up to $500 for technology over the first six months, assuming the business makes no money. LLC, insurance, legal and accounting are budgeted separately. She already pays $20 a month for ChatGPT Plus</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Her six month estimate: $316 to $436 (domain about $46, hosting $5 to $20 a month, Supabase $25 a month, email $15 a month, photo backups $0 to $5 a month), leaving $64 to $184 for unexpected technical costs</span></li>'
+  +         '<li>'+svg('check',17)+'<span>She asked for an honest check: is it realistic for the build, private beta, fixes, public launch and operating; what technical costs are missing; what membership and usage assumptions it depends on; what could cause going past $500; what security checks, automated tests and AI assisted code reviews fit inside the budget; and what a more affordable safe version looks like</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Independent security review: not affordable at $2,500 to $5,500, so do not gather quotes or book one. Removed from the plan and recorded as parked</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Answered on the new Budget check page (#/budget): yes for the technology with assumptions; the missing lines (card fees only when money moves, driving time free at beta size, AI writer off, monitoring $0, no coding bill); the risks (a hired developer, a paid driving plan, high volume email or storage); the removed review and the in budget checks; and the safe free beta then free public launch path with payments off</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Short reply sent with this build: the 30,000 foot plan and three questions (free public launch first; fresh AI review by a separate session as the outside check; optional extras off unless she asks)</span></li>'
+  +       '</ul>'
+  +       '</section>'
   +     '<section class="notecard">'
   +         '<h2>From her December 28 8:33 PM email</h2><div class="src">Dec 28, 8:33 PM ET, message 1a2bf6e6cf217cd6. Recorded in 3.2</div>'
   +     '<ul>'
@@ -1002,11 +1014,11 @@ function notesView(){
 
 function startView(){
   var stops = [
-    {n:'01', h:'Seven emergencies, two layers each', tag:'New', t:'The three you approved, plus failed payments, a suspected security breach, a failed backup, and a problem after a software update. Plain steps for you, technical steps for another AI.', l:'Open the Emergency guide page', href:'#/runbook'},
-    {n:'02', h:'Three levels of maintenance', tag:'New', t:'Automatic from the services, your AI can handle it with your repository in front of it, or a professional human is needed. Every job in the guide names its level.', l:'See the three levels', href:'#/runbook'},
-    {n:'03', h:'Your private repository, no dependence on Dad', tag:'New', t:'Everything needed lives in the repo you own: README, handover, runbook, emergency card, architecture and tests. A fresh AI session with no history must pass a sample repair before the build is done.', l:'See what lives in the repo', href:'#/runbook'},
+    {n:'01', h:'Your $500 budget, checked honestly', tag:'New', t:'Yes, $316 to $436 is realistic for the technology over six months. The page lists your lines, what is missing, the assumptions, what could push you past $500, and the $64 to $184 cushion.', l:'Open the $500 budget check', href:'#/budget'},
+    {n:'02', h:'Security checks that fit the budget', tag:'New', t:'The paid human review is removed and no quotes will be gathered. In its place: automated tests, permission tests across every role, dependency and secret scanning, restore tests, and a fresh AI code review by a separate session.', l:'See the checks inside the budget', href:'#/budget'},
+    {n:'03', h:'The safe launch inside $500', tag:'New', t:'Free invitation only beta first, every check passes, then public launch free to approved members with real payments still off. Payments switch on later, when you say so.', l:'See the safe launch path', href:'#/budget'},
     {n:'04', h:'Community app', tag:'Yours, unchanged', t:'The V17 community app is still embedded here with the cleaned icebreaker bank and the final mutual favorite message.', l:'Open the community app', href:'#/app'},
-    {n:'05', h:'Build notes', tag:'Updated', t:'The top card records your 8:33 PM answers, and the full history stays on the build notes page.', l:'Open build notes', href:'#/notes'}
+    {n:'05', h:'Build notes', tag:'Updated', t:'The top card records your 8:49 PM budget email, and the full history stays on the build notes page.', l:'Open build notes', href:'#/notes'}
   ];
   var list = stops.map(function(st){
     return '<div class="stop"><div class="n">' + st.n + '</div>'
@@ -1014,13 +1026,12 @@ function startView(){
       + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
   }).join('');
   var answers = [
-    ['Answered', 'Backups with alerts and restore tests', 'Automatic nightly backups confirmed, if the costs stay reasonable. A failed or missed backup sends an email to your club address. A restore test runs on a schedule and before each big step, and only passes when a photo opens and member data comes back.'],
-    ['Answered', 'Seven plain emergencies', 'The three you picked by name, plus failed payments, a suspected security breach, a failed backup, and a problem after a software update. Each page is plain for you and detailed enough for another AI to troubleshoot.'],
-    ['Answered', 'Security before private beta', 'Comprehensive security checks, permission testing, and a successful backup restoration test, all passing before the first tester is invited, with dated results in your repository.'],
-    ['Answered', 'Independent security review before public launch', 'Yes, planned. Estimated cost first: planning range about $2,500 to $5,500 from 2026 rate guides. Real written quotes compared, and nothing booked until you approve one.'],
-    ['Answered', 'Your private repository, no dependence on Dad', 'Everything needed is documented in the repository you own. No reliance on Dad\'s AI account or conversation history. A fresh AI session with no history has to pass a sample repair.'],
-    ['Answered', 'Three levels of maintenance', 'Automatic, your AI can handle it, or a professional human is needed. Automated: the services. Her AI: common bugs, library updates, restoring a file, wording. Human: a suspected breach, scoring changes, live database changes, payment rules, big features, a locked account.'],
-    ['Noted', 'Your bill at the start', 'The services only, about $20 to $50 a month. No coding bill. Optional extras stay separate.']
+    ['Answered', 'Is $500 enough for six months?', 'Yes for the technology. Your $316 to $436 covers the services at beta size, and $64 to $184 stays back as a cushion. It assumes the beta stays free, the plans stay small, and no developer is hired.'],
+    ['Answered', 'What is missing from your list?', 'Card fees only when money moves, so $0 in a free beta. Driving time lookups fit the free tiers at beta size. Monitoring, texts, AI coding credits and maintenance are $0. The optional AI writer stays off.'],
+    ['Answered', 'What could push you past $500?', 'Hiring a human developer (about $65 to $175 an hour), a paid driving time plan at high volume (up to about $120 over six months), or large email and storage use, which is not realistic at beta size.'],
+    ['Answered', 'Security review: removed', 'The $2,500 to $5,500 independent review is not affordable, so no quotes and no booking. In its place: automated tests, permission tests across five roles, dependency and secret scanning, restore tests, and a fresh AI code review by a separate session.'],
+    ['Noted', 'The safe launch inside $500', 'Free invitation only beta, then public launch free to approved members, with real payments switched off until you are ready. The in budget checks catch the common problems, and they are not a human review.'],
+    ['Noted', 'Your bill at the start', 'The services only, about $20 to $50 a month. Your ChatGPT Plus at $20 a month is already paid outside the $500.']
   ];
   var ansList = answers.map(function(c){
     return '<li>' + svg('check',18) + '<span><strong>' + c[0] + ' · ' + c[1] + '.</strong> ' + c[2] + '</span></li>';
@@ -1030,37 +1041,38 @@ function startView(){
   <div class="page wide">
     <a class="back" href="#/">${svg('back',16)}Back to the landing page</a>
     <h1>Start here</h1>
-    <p class="lede">Prototype 3.2, December 28. Your 8:33 PM answers are wired in. A new Emergency guide page holds the seven emergencies in two layers, the three levels of maintenance, the private repository rule, the three security checks before private beta, and the independent review before public launch with a cost estimate first. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
+    <p class="lede">Prototype 3.3, December 28. Your $500 budget email is answered on a new Budget check page: an honest yes with the assumptions, the missing lines, what could push you past $500, and the security checks that fit. The paid human review is removed, and the safe launch keeps payments off. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
     <section id="stops" style="margin-top:30px">
       <h2 class="band-head" style="display:block">Five stops</h2>
       <div class="stoplist">${list}</div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 8:33 PM email</div><h2>What you asked, answered</h2></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 8:49 PM email</div><h2>What you asked, answered</h2></div>
       <ul class="checks" style="margin-top:14px">${ansList}</ul>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Three blocks, nothing overwhelming.</p></div>
       <div class="steps">
         <div class="step"><div class="num">01</div><h3>Before the build</h3><p>You buy buffalobesties716.com and open the payment account in the club name when ready. Your attorney review and your accountant review run on their own tracks. I set up hosting, the email sender, the database and sign in, and the code account, turn on caps and backups, and connect your domain as soon as it is yours.</p></div>
-        <div class="step"><div class="num">02</div><h3>The real app, then the checks</h3><p>Version 1 behind the Private beta in progress welcome page, on your permanent domain, free, invitation only. The real scoring engine, real logins, backend permission checks, the full event lifecycle, real payments built and switched off until you say so. Then the three checks pass before the first tester: comprehensive security checks, permission testing, and a successful backup restoration test. The runbook, the emergency card, the handover, the restore tests and the fresh eyes test ship in your repository.</p></div>
-        <div class="step"><div class="num">03</div><h3>Private beta, then your go or no-go</h3><p>Invited testers try the real app and the real scoring engine, answer the two surveys and send feedback through the Help Center. You decide on Perfect Bestie pricing, the tax settings with your accountant, and whether to open wider. Before public launch, the independent security review runs at a quoted cost you approve first.</p></div>
+        <div class="step"><div class="num">02</div><h3>The real app, then the checks</h3><p>Version 1 behind the Private beta in progress welcome page, on your permanent domain, free, invitation only. The real scoring engine, real logins, backend permission checks, the full event lifecycle, real payments built and switched off until you say so. Then the checks pass before the first tester: comprehensive security checks, permission testing, a successful backup restoration test, the automated test suite, dependency and secret scanning, and the fresh AI code review. The runbook, the emergency card, the handover, the restore tests and the fresh eyes test ship in your repository.</p></div>
+        <div class="step"><div class="num">03</div><h3>Private beta, then your go or no-go</h3><p>Invited testers try the real app and the real scoring engine, answer the two surveys and send feedback through the Help Center. You decide on Perfect Bestie pricing, the tax settings with your accountant, and whether to open wider. Public launch opens free to approved members, with real payments staying off until you are ready.</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Three questions</div><h2>The only things waiting on you right now</h2><p>None of them block the build.</p></div>
       <div class="steps">
-        <div class="step"><div class="num">01</div><h3>Security review quotes</h3><p>For the independent review before public launch, should I gather two or three written quotes so you can compare before choosing?</p></div>
-        <div class="step"><div class="num">02</div><h3>Guide shape</h3><p>One page per emergency with the technical steps below the plain steps, or two separate files: one plain, one technical?</p></div>
-        <div class="step"><div class="num">03</div><h3>Account recovery details</h3><p>Should recovery details live in your private repository as a separate sealed note, or in a password manager only you can open?</p></div>
+        <div class="step"><div class="num">01</div><h3>Free public launch first?</h3><p>Should public launch stay free for members at first, with real payments switched on later?</p></div>
+        <div class="step"><div class="num">02</div><h3>The outside check</h3><p>Is a fresh AI review by a separate session, plus the automated tests and permission checks, right as the before-launch check?</p></div>
+        <div class="step"><div class="num">03</div><h3>Optional extras</h3><p>Should optional extras stay off unless you ask, so the cushion is kept for real needs?</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Answered earlier</div><h2>From your December 27 and 28 replies</h2></div>
       <ol class="checks" style="margin-top:14px;list-style:none;padding:0">
         <li>${svg('check',18)}Your ChatGPT plan: $20 a month, guide written for copy and paste or upload, no coding credits needed</li>
+        <li>${svg('check',18)}Nightly backups with failure alerts and restore tests. Seven emergencies in two layers</li>
+        <li>${svg('check',18)}Three levels of maintenance and everything documented in your private repository, no dependence on Dad's AI account or chat history</li>
         <li>${svg('check',18)}No coding bill, every account and the code in your own repo, standard data exports, and a clean handoff to a new developer or AI builder</li>
-        <li>${svg('check',18)}No AI subscription needed to run the app. Services only, about $20 to $50 a month at the start</li>
         <li>${svg('check',18)}Beta stays completely free with payments off until the LLC is through and your policies are reviewed</li>
         <li>${svg('check',18)}Domain purchase and payment account are yours. buffalobesties716.com connects the moment it is yours</li>
         <li>${svg('check',18)}Free icebreakers first, no AI service needed. The $25 database plan goes on right before real testers join</li>
@@ -1068,7 +1080,7 @@ function startView(){
       </ol>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">Accounts and costs</div><h2>You handle the domain and the payment account</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open. Planning total at the start: about $20 to $50 a month, and about $150 to $330 a month at 10,000 members.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the full cost and sign-up list ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/handover">See the Ownership and upkeep page ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/runbook" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the Emergency guide and maintenance levels ${svg('arrow',16)}</a></p></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">Accounts and costs</div><h2>You handle the domain and the payment account</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open. Planning total at the start: about $20 to $50 a month, and about $150 to $330 a month at 10,000 members.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the full cost and sign-up list ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/handover">See the Ownership and upkeep page ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/runbook" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the Emergency guide and maintenance levels ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/budget" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the $500 budget check ${svg('arrow',16)}</a></p></div>
     </section>
     <p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data. Prices are planning numbers, checked December 28, 2026.</p>
   </div>`;
@@ -1083,9 +1095,10 @@ function accountsView(){
     <div class="note-grid" style="margin-top:24px">
       <section class="notecard" style="grid-column:1/-1">
         <h2>Your December 28 7:49 PM list: all seven answers</h2><div class="src">Development costs, upkeep, your own AI, backups, ownership, security, and the full budget</div>
-        <p style="font-size:15px;color:#54424F;margin:0 0 12px">Your seven question groups are answered in your own order on one page: what is real versus simulated, who handles what and how often, the upkeep checklist for your own ChatGPT, backups and disaster recovery, ownership and lock-in, security and emergencies, and the conservative, moderate and high budget. Your $20 a month ChatGPT plan is recorded there too. Your 8:33 PM answers are on the new Emergency guide page: seven emergencies in two layers, three levels of maintenance, the private repository rule, the security checks before private beta, and the independent review before public launch.</p>
+        <p style="font-size:15px;color:#54424F;margin:0 0 12px">Your seven question groups are answered in your own order on one page: what is real versus simulated, who handles what and how often, the upkeep checklist for your own ChatGPT, backups and disaster recovery, ownership and lock-in, security and emergencies, and the conservative, moderate and high budget. Your $20 a month ChatGPT plan is recorded there too. Your 8:33 PM answers are on the new Emergency guide page: seven emergencies in two layers, three levels of maintenance, the private repository rule, the security checks before private beta, and the independent review before public launch. Your 8:49 PM budget email is answered on the new $500 budget page: the honest check, what is missing from your estimate, what could push you past $500, and the checks that fit inside the budget, with the paid security review removed for now.</p>
         <p style="margin:0 0 10px"><a class="btn secondary" href="#/handover" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">Open the Ownership and upkeep page ${svg('arrow',16)}</a></p>
-        <p style="margin:0"><a class="btn secondary" href="#/runbook" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">Open the Emergency guide and maintenance levels ${svg('arrow',16)}</a></p>
+        <p style="margin:0 0 10px"><a class="btn secondary" href="#/runbook" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">Open the Emergency guide and maintenance levels ${svg('arrow',16)}</a></p>
+        <p style="margin:0"><a class="btn secondary" href="#/budget" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">Open the $500 budget check ${svg('arrow',16)}</a></p>
       </section>
       <section class="notecard">
         <h2>Yours to handle</h2><div class="src">Per your Dec 28 replies: domain and payment account</div>
@@ -1335,7 +1348,7 @@ function handoverView(){
           <li>${svg('check',17)}<span><strong>Pause one feature or the whole platform: yes.</strong> The pause switch turns off one broken feature and shows a Known Issue notice, without turning off the rest. The whole site can go into maintenance mode from the hosting dashboard, two clicks listed in the handover.</span></li>
           <li>${svg('info',17)}<span><strong>App down, and Dad and his AI are not around:</strong> 1) open the hosting and database status pages from the handover links; if they report an outage, the provider is on it. 2) Check the monitoring email. 3) Follow the site down steps in the guide: restart the service, or step back to the last good version with one click. 4) If it is still down, open a support ticket with the hosting provider; platform outages are theirs. 5) If it is still down, call the developer named in the handover sheet. None of these steps needs Dad or his AI.</span></li>
           <li>${svg('check',17)}<span><strong>Before private beta, the three checks you asked for:</strong> comprehensive security checks, permission testing, and a successful backup restoration test. All three pass before the first tester is invited, with dated results in your repository.</span></li>
-          <li>${svg('check',17)}<span><strong>Independent security review before public launch: yes, planned.</strong> Your answer December 28 8:33 PM. Planning range from 2026 rate guides: about $2,500 to $5,500 for a human led review of a small web app; a full penetration test runs higher. Estimated cost first, real written quotes compared, and nothing booked until you approve one. The full plan is on the <a href="#/runbook">Emergency guide and maintenance levels</a> page.</span></li>
+          <li>${svg('check',17)}<span><strong>Independent security review before public launch: removed for now.</strong> Your December 28 8:49 PM email: the $2,500 to $5,500 planning range is not affordable, so no quotes will be gathered and nothing booked. In its place: automated tests, permission tests across every role, dependency and secret scanning, backup restore tests, and a fresh AI code review by a separate session. The full list and the safe launch path are on the <a href="#/budget">$500 budget check</a> page.</span></li>
         </ul>
       </section>
       <section class="notecard" style="grid-column:1/-1">
@@ -1345,7 +1358,7 @@ function handoverView(){
           <li>${svg('check',17)}<span><strong>Conservative (lean): about $20 to $22 a month.</strong> Free database plan, free photo backup, email at $15, hosting $5, domain set aside. The free database skips daily backups.</span></li>
           <li>${svg('check',17)}<span><strong>Moderate (as planned before real testers): about $45 to $50 a month.</strong> Adds the $25 database plan with daily backups and no idle pause.</span></li>
           <li>${svg('check',17)}<span><strong>High (with optional extras): about $55 to $65 a month.</strong> Adds the optional AI writer at the start ($0 to $1) and a little headroom on hosting and email.</span></li>
-          <li>${svg('info',17)}<span><strong>Optional, your choice:</strong> the AI icebreaker writer ($0.10 to $1 per 1,000 questions); your own ChatGPT at $20 a month (you already have it); a paid developer for big jobs (planning range from 2026 US rate guides: about $65 to $175 an hour, median about $105; ask for a quote); an independent security review before public launch (about $2,500 to $5,500; ask for a quote); extra monitoring (the free tier covers a small app).</span></li>
+          <li>${svg('info',17)}<span><strong>Optional, your choice:</strong> the AI icebreaker writer ($0.10 to $1 per 1,000 questions); your own ChatGPT at $20 a month (you already have it); a paid developer for big jobs (planning range from 2026 US rate guides: about $65 to $175 an hour, median about $105; ask for a quote); an independent security review before public launch (parked: not affordable for now, about $2,500 to $5,500, no quotes gathered); extra monitoring (the free tier covers a small app).</span></li>
           <li>${svg('info',17)}<span><strong>Yours, separate from software:</strong> attorney, LLC formation, New York publication, and event insurance.</span></li>
           <li>${svg('info',17)}<span><strong>Only when money moves:</strong> card fee 2.9% plus 30 cents per payment, plus about 0.7% for recurring billing and 0.5% for automatic sales tax, if a paid plan launches.</span></li>
           <li>${svg('info',17)}<span><strong>By club size, all mandatory services:</strong> 100 members about $20 to $50 a month; 1,000 about $50 to $80; 5,000 about $85 to $175; 10,000 about $150 to $330.</span></li>
@@ -1434,12 +1447,12 @@ function runbookView(){
       </section>
 
       <section class="notecard">
-        <h2>6. Independent security review before public launch</h2><div class="src">Your answer, December 28 8:33 PM: plan for it, with an estimated cost first. Nothing is committed without your approval.</div>
+        <h2>6. Independent security review: removed for now, checks inside the budget instead</h2><div class="src">Your email, December 28 8:49 PM: the review is not affordable, so no quotes and no booking.</div>
         <ul>
-          <li>${svg('check',17)}<span><strong>Planned: yes, before public launch.</strong> After the private beta fixes, before the club opens to the public and before real payments switch on.</span></li>
-          <li>${svg('info',17)}<span><strong>Estimated cost, planning range:</strong> about $2,500 to $5,500 from 2026 rate guides for a human led review of a small web app. A full penetration test runs higher. This is a planning range, not a quote.</span></li>
-          <li>${svg('info',17)}<span><strong>How the cost gets real:</strong> ask two or three firms for a written quote for the same short scope: sign in, permissions, payment flow, data handling, and a written report with fixes. You see every quote and approve one before anything is booked.</span></li>
-          <li>${svg('info',17)}<span><strong>What it covers:</strong> an outside person tries to break in and to reach another member's data, reviews the payment flow, and hands over a written report ranked by severity. You choose which findings to fix, and the pre launch checklist records each one as fixed or accepted.</span></li>
+          <li>${svg('check',17)}<span><strong>Removed from the plan, as you asked.</strong> The planning range was about $2,500 to $5,500, far past a $500 technology budget. No quotes will be gathered and nothing will be booked.</span></li>
+          <li>${svg('info',17)}<span><strong>What replaces it inside the budget:</strong> automated tests for the scoring engine and every main journey, permission tests across visitor, applicant, member, moderator and founder, dependency and secret scanning, backup restore tests, and a fresh AI code review by a separate session that did not write the code. The full list is on the <a href="#/budget">$500 budget check</a> page.</span></li>
+          <li>${svg('info',17)}<span><strong>Being straight with you:</strong> those checks catch the common web app problems, and they are not the same as a human led review. The low cost path stays safe by opening the public site with real payments off until you are ready to revisit a review.</span></li>
+          <li>${svg('check',17)}<span><strong>The pre-beta gate stays:</strong> comprehensive security checks, permission testing, and a successful backup restoration test all pass before the first tester is invited, with dated results in your repository.</span></li>
         </ul>
       </section>
 
@@ -1448,11 +1461,120 @@ function runbookView(){
         <ul>
           <li>${svg('check',17)}<span><strong>Seven emergencies, each in two layers:</strong> plain steps for you, technical steps for another AI, and a one page card on top.</span></li>
           <li>${svg('check',17)}<span><strong>Everything lives in your private repository,</strong> so a fresh AI with no history can pick up the maintenance, and nothing depends on Dad's account.</span></li>
-          <li>${svg('check',17)}<span><strong>Two security gates:</strong> the three checks you listed pass before private beta, and an independent review happens before public launch at a quoted cost you approve first.</span></li>
+          <li>${svg('check',17)}<span><strong>Two security gates:</strong> the three checks you listed pass before private beta, and before public launch the checks that fit the budget pass, with the paid human review removed for now.</span></li>
         </ul>
       </section>
     </div>
-    <p class="fineprint">This page records the plan. The guide, the card, the restore tests, the security checks and the independent review are deliverables of the real build, not present in this static prototype. Cost figures are planning ranges checked December 28, 2026, not quotes.</p>
+    <p class="fineprint">This page records the plan. The guide, the card, the restore tests, the security checks and the fresh AI review are deliverables of the real build, not present in this static prototype. Cost figures are planning ranges checked December 28, 2026, not quotes.</p>
+  </div>`;
+}
+
+function budgetView(){
+  return `
+  <div class="page wide">
+    <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
+    <h1>Your $500 budget: an honest check</h1>
+    <p class="lede">Your December 28 8:49 PM email asked whether $316 to $436 over six months is realistic for building the app, private beta, fixes, public launch and running it, what might be missing, and what security work fits inside $500. Short answer: yes for the technology, assuming the beta stays free and no paid developer is hired. The independent human security review does not fit, so it is out of the plan and no quotes will be gathered. Every line is below.</p>
+    <div class="note-grid" style="margin-top:24px">
+
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>1. The short answer</h2><div class="src">Planning numbers checked December 28, 2026. Not quotes.</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Yes, $500 is realistic for the technology over six months.</strong> Your $316 to $436 estimate matches our own moderate to high monthly ranges plus the one time domain: about $53 to $73 a month once the domain is spread across six months. The $64 to $184 left over is a fair cushion.</span></li>
+          <li>${svg('check',17)}<span><strong>It covers the whole arc you named:</strong> building the real app, private beta testing, bug fixes, public launch and running the app, at beta size, with the plans you already picked and no hired developer.</span></li>
+          <li>${svg('info',17)}<span><strong>What it does not cover:</strong> the independent human security review (removed, about $2,500 to $5,500), LLC, insurance, legal and accounting (your separate budget), and your $20 a month ChatGPT Plus (already paid outside the $500, about $120 over six months).</span></li>
+          <li>${svg('info',17)}<span><strong>There is no coding bill.</strong> The build and the fixes are done on Dad's side at no charge to the club, and the running app needs no AI subscription.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>2. Your estimate, line by line</h2><div class="src">Your figures, December 28 8:49 PM email</div>
+        <ul>
+          <li>${svg('info',17)}<span><strong>Domain: about $46, once.</strong> Yours to buy. No renewal inside six months.</span></li>
+          <li>${svg('info',17)}<span><strong>Hosting: $5 to $20 a month, so $30 to $120.</strong> $5 Hobby, $20 Pro.</span></li>
+          <li>${svg('info',17)}<span><strong>Database: $25 a month, so $150.</strong> The Pro plan goes on right before real testers join.</span></li>
+          <li>${svg('info',17)}<span><strong>Email: $15 a month, so $90.</strong> Basic covers 10,000 emails a month.</span></li>
+          <li>${svg('info',17)}<span><strong>Photo backups: $0 to $5 a month, so $0 to $30.</strong></span></li>
+          <li>${svg('check',17)}<span><strong>Total: $316 to $436 for six months.</strong> That leaves $184 at the low end and $64 at the high end, which is 13 to 37 percent of $500 held back for surprises.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>3. What is missing from your list</h2><div class="src">Every line you asked about, checked December 28, 2026</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Payment processing: $0 while the beta is free.</strong> Card fees are 2.9% plus 30 cents per payment, plus about 0.7% for recurring billing and 0.5% for automatic sales tax only if a paid plan launches. They apply only when money moves, so revenue covers them.</span></li>
+          <li>${svg('info',17)}<span><strong>Driving time lookups: $0 at beta size.</strong> Each ZIP pair is worked out once and saved. Free tiers cover that volume. Only at high lookup volume does it become a cost, planning range up to about $20 a month, which the cushion would absorb for a while.</span></li>
+          <li>${svg('check',17)}<span><strong>AI coding credits: none needed.</strong> No coding bill from Dad's side, and your ChatGPT Plus plan is already paid, so the maintenance guide costs nothing more.</span></li>
+          <li>${svg('info',17)}<span><strong>Optional AI icebreaker writer: $0 unless you turn it on.</strong> The free version is the plan through beta. If added, about $0.10 to $1 per 1,000 opening questions, with a monthly hard cap.</span></li>
+          <li>${svg('check',17)}<span><strong>Monitoring and uptime alerts: $0.</strong> Free tiers cover a small app. Text messages: $0, Version 1 sends none, email and in-app notices only.</span></li>
+          <li>${svg('check',17)}<span><strong>Maintenance and bug fixes: $0 from me.</strong> A human developer is only a cost if you choose to hire one.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>4. What the estimate depends on</h2><div class="src">The membership and usage assumptions behind the numbers</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>The beta stays free and invitation only,</strong> with real payments switched off. Card fees stay at $0.</span></li>
+          <li>${svg('check',17)}<span><strong>Up to a few hundred testers.</strong> At 500 members, photos at about 300 KB and four each come to roughly 0.6 GB, far under the 100 GB the database plan includes. Emails stay under 10,000 a month.</span></li>
+          <li>${svg('check',17)}<span><strong>The plans you already picked:</strong> $25 database from before real testers, $15 email once testers pass the free 100 emails a month, $5 hosting (up to $20 if needed, already in the high end), backup copy $0 to $5.</span></li>
+          <li>${svg('check',17)}<span><strong>One time domain at $46, no renewal inside six months.</strong> Check what term your domain purchase includes.</span></li>
+          <li>${svg('check',17)}<span><strong>No paid developer, no AI writer, no paid monitoring, no texts, no paid driving plan.</strong> Optionals stay off unless you ask.</span></li>
+          <li>${svg('info',17)}<span><strong>Your ChatGPT Plus at $20 a month is outside the $500,</strong> already paid, so it does not use the cushion.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>5. What could push you past $500</h2><div class="src">In order of how likely each one is</div>
+        <ul>
+          <li>${svg('info',17)}<span><strong>Hiring a human developer: about $65 to $175 an hour.</strong> Two or three hours can use the whole cushion. The plan keeps developer time at $0 unless you choose to hire someone.</span></li>
+          <li>${svg('info',17)}<span><strong>A paid driving time plan for six months: up to about $120.</strong> Only if lookup volume leaves the free tiers. Drive times are saved per ZIP pair, which keeps volume low.</span></li>
+          <li>${svg('info',17)}<span><strong>Hosting on the $20 plan the whole six months: about $90 more than $5.</strong> Already inside your high end. Email at $15 from month one is also already counted.</span></li>
+          <li>${svg('info',17)}<span><strong>Extra email past 10,000 a month, extra storage past 100 GB, or the AI writer at large scale.</strong> None of these is realistic at beta size, and each has a cap or alert.</span></li>
+          <li>${svg('info',17)}<span><strong>Card fees once money moves.</strong> Not a budget risk: they come out of payments received.</span></li>
+          <li>${svg('info',17)}<span><strong>Year two: domain renewal, about $10 to $25.</strong> Outside the six months.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>6. Security review: removed, no quotes</h2><div class="src">Your email, December 28 8:49 PM</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Removed from the plan, as you asked.</strong> The planning range was about $2,500 to $5,500. No quotes will be gathered and nothing will be booked.</span></li>
+          <li>${svg('info',17)}<span><strong>Recorded as parked, not cancelled forever.</strong> If you ever want to revisit it, you raise it and we look at a short scope then.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>7. What we can do within the $500</h2><div class="src">The checks that fit the budget, all free or already included</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Automated tests, run on every change:</strong> the scoring engine (41 prompts, importance effects, no score floor, recalculation), sign up and approval, matching, favorites and chat, events and refunds, and account deletion.</span></li>
+          <li>${svg('check',17)}<span><strong>Permission tests across five roles:</strong> visitor, applicant, member, moderator and founder each try every restricted action. The server refuses what the screen hides.</span></li>
+          <li>${svg('check',17)}<span><strong>Dependency and secret scanning:</strong> automated vulnerability alerts on the code repo, a secret scan before each release, and a check that no key or password sits in the code.</span></li>
+          <li>${svg('check',17)}<span><strong>A fresh AI code review by a separate session</strong> that did not write the code, working from your repository and a plain checklist: sign in and sessions, permission checks, data isolation, uploads, secrets, error messages, payment flow. Findings logged and fixed, then reviewed again before launch.</span></li>
+          <li>${svg('check',17)}<span><strong>A backup restoration test</strong> that passes only when a photo opens and member data comes back, plus a separate staging copy with test accounts for the beta.</span></li>
+          <li>${svg('check',17)}<span><strong>Guardrails already in the build:</strong> spending caps and alerts, a pause switch for one broken feature, the seven part emergency guide, and real payments off.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard">
+        <h2>8. Straight talk and the safe launch inside $500</h2><div class="src">What these checks are, and what they are not</div>
+        <ul>
+          <li>${svg('info',17)}<span><strong>They catch the common web app problems,</strong> and they are not the same as an independent human review. I will not call them a substitute.</span></li>
+          <li>${svg('check',17)}<span><strong>The risk stays low by design:</strong> invitation only free beta, payments off, limited personal data, manual approval of every member, and dated results in your repository.</span></li>
+          <li>${svg('check',17)}<span><strong>The safe path:</strong> invitation only beta first. Every check passes and every finding is fixed. Public launch opens free to approved members, with real payments still off until you are ready. Payments switch on later, when you choose.</span></li>
+          <li>${svg('info',17)}<span><strong>What would change the answer:</strong> a paid developer, a paid review, texts, or a big membership jump in six months. None is planned.</span></li>
+        </ul>
+      </section>
+
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>If you remember three things</h2><div class="src">The one screen summary</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Yes, $500 is enough for the technology over six months,</strong> with $64 to $184 held back, as long as the beta stays free and no developer is hired.</span></li>
+          <li>${svg('check',17)}<span><strong>The paid human security review is out, no quotes gathered,</strong> replaced by automated tests, permission checks, scanning, restore tests, and a fresh AI review.</span></li>
+          <li>${svg('check',17)}<span><strong>The safe version is a free invitation only beta, then a free public launch, with real payments switched on only when you say so.</strong></span></li>
+        </ul>
+      </section>
+    </div>
+    <p class="fineprint">Planning numbers checked December 28, 2026, not quotes. The tests, permission checks, scanning, fresh AI review, staging copy, caps and backups are planned deliverables of the real build, not present in this static prototype.</p>
   </div>`;
 }
 
@@ -1851,7 +1973,7 @@ function accountantView(){
   </div>`;
 }
 
-var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, handover:handoverView, runbook:runbookView, surveys:surveysView, icebreakers:icebreakersView, accountant:accountantView, discover:discoverPreviewView, attorney:attorneyView};
+var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, handover:handoverView, runbook:runbookView, budget:budgetView, surveys:surveysView, icebreakers:icebreakersView, accountant:accountantView, discover:discoverPreviewView, attorney:attorneyView};
 
 /* ---------- sierra bundle ---------- */
 var sierraBlob = null;
