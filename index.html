@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buffalo Besties · Prototype 3.0</title>
+<title>Buffalo Besties · Prototype 3.1</title>
 <style>
 :root{
   --pink:#EB2D99; --deep:#B51F72; --deep-hover:#9C1A63; --pale:#FFD4DF; --wash:#FFF5F8;
@@ -391,7 +391,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
 </head>
 <body data-view="home">
 <div class="reviewbar" id="reviewbar">
-  <span class="rb-label"><span class="rb-dot"></span>Prototype 3.0 · review build</span>
+  <span class="rb-label"><span class="rb-dot"></span>Prototype 3.1 · review build</span>
   <nav class="rb-links" aria-label="Prototype views">
     <a href="#/start" data-rv="start">Start here</a>
     <a href="#/" data-rv="home">Welcome</a>
@@ -406,6 +406,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px;margin-top:8px}
     <a href="#/attorney" data-rv="attorney">Attorney summary</a>
     <a href="#/inbox" data-rv="inbox">Support inbox</a>
     <a href="#/accounts" data-rv="accounts">What to sign up for</a>
+    <a href="#/handover" data-rv="handover">Ownership and upkeep</a>
     <a href="#/notes" data-rv="notes">Build notes</a>
   </nav>
 </div>
@@ -511,7 +512,7 @@ function homeView(){
   }).join('');
 
   return `
-  <div class="reviewhint"><span>Prototype 3.0, December 28. New in this build: your 7:34 PM question is answered. Bugs and upkeep do not depend on Dad: your own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons you own, and safety nets are built in. One small choice is still open: the photo backup.</span><a href="#/start">Start here: what changed and where to click</a></div>
+  <div class="reviewhint"><span>Prototype 3.1, December 28. New in this build: your 7:49 PM list of seven question groups is answered on a new Ownership and upkeep page. Development cost and what is real versus simulated, who handles upkeep and how often, upkeep by your own AI, backups, ownership and lock-in, security and emergencies, and conservative, moderate and high costs. Your $20 ChatGPT plan is noted. One small choice is still open from earlier: the photo backup.</span><a href="#/start">Start here: what changed and where to click</a></div>
   <div class="wv">
     <header class="wv-head">
       <div class="wv-brand">
@@ -696,8 +697,8 @@ function notesView(){
   + '<div class="page wide notes">'
   +   '<div>'
   +     '<a class="back" href="#/">'+svg('back',16)+'Back to home</a>'
-  +     '<h1>What is in prototype 3.0</h1>'
-  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Prototype 2.5 wires her December 28 2:56 PM reply: the first 18 icebreaker samples are retired and the free version is rebuilt around her nine examples as one short, playful question drawn from a curated bank of 360 across 36 interest areas, with no names, no commonality preamble, and no repeats; every survey rating question uses a five point scale plus a separate I haven\'t tested this yet / Not applicable option; and the accountant and attorney question sets each come in a short one page version and a comprehensive version. Static only: no server, no database, no payments, no email. Prototype 2.6 wires her December 28 3:29 PM review: the public welcome page and the free beta reservation now match the private beta, the scoring method is removed from every public page, the icebreaker bank is rebuilt with varied phrasing and four new areas plus a mutual favorite intro message, the favorites prompt and the new surveys are inside the embedded app, the accountant and attorney lists are revised, and the cost page carries the overlooked expense lines. Prototype 2.7 wires her December 28 4:33 PM reply: the separate beta reservation page is removed so the private invitation link is the only step and lifetime access activates on approval; the icebreaker bank is cleaned up with the merged video game question split, the duplicate worst roommate question removed from Reading, every prompt formatted as a complete question, and the four sports areas rewritten; and the mutual favorite message is confirmed as its own message with the icebreaker directly underneath as a separate Buffalo Besties message. Prototype 2.8 answers her December 28 7:09 PM email on the cost page: no coding bill and no AI subscription required for the club, how photos and files get their own nightly backup to a second location with 30 days of history and a restore test, and full ownership of every account plus a clean handoff if she ever switches developers or AI builders. Prototype 2.9 wires her December 28 7:25 PM reply: yes to the accounts and code repo in her name from day one and to the one page ownership and handover sheet, her own AI later is planned for on the cost page, and emails to her stay short. The photo backup choice and the tester questions are still open. Prototype 3.0 answers her December 28 7:34 PM question about bugs and maintenance: yes, her own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons she owns, safety nets are built in, and a developer can step in for bigger problems. The photo backup choice, the invitation link, and tester sign in stay open.</p>'
+  +     '<h1>What is in prototype 3.1</h1>'
+  +     '<p class="lede">Sierra\'s updated review prototype V17, wrapped in the reusable shell from the TalkToTV web app, and wired with her December 25 answers, her December 26 replies, her quiz and scoring handoff, the 24 changes from her Post-Prototype 1.5 update log, the 15 changes from her Update Log for V7, the 15 changes from her Post-Prototype V14 update log, the 12 changes from her Post-Prototype V15 update log, and the 13 changes from her V17 developer handoff. This build bundles her V17 app, so all 13 V17 changes show in the app screens, and records her new V17 update log: three changes plus two reconfirmations. Prototype 2.2 wires her December 28 answers: she handles the domain purchase and the payment account herself, both survey drafts are ready at about 10 questions each with a final anything else box, the cost list carries real prices and a total, and the beta before the LLC question is answered. Prototype 2.3 wires her December 28 2:03 PM reply: the beta stays free with payments built and off until the LLC, policies, and Stripe are ready; buffalobesties716.com connects right away once bought; her revised 10-question survey is on the Survey drafts page; and the cost page now carries costs at 100, 1,000, 5,000, and 10,000 members plus answers on caps, AI icebreakers, photos, backups, ownership, extra fees, and upgrading. Prototype 2.4 wires her December 28 2:21 PM reply: the paid database plan goes on right before real beta testers join, free icebreakers come first with 18 samples on the Icebreaker examples page, both beta surveys are in full, an accountant review page holds all 22 of her questions, and the Stripe setup is prepared for automatic sales tax and separate tax classes while live charges stay off. Prototype 2.5 wires her December 28 2:56 PM reply: the first 18 icebreaker samples are retired and the free version is rebuilt around her nine examples as one short, playful question drawn from a curated bank of 360 across 36 interest areas, with no names, no commonality preamble, and no repeats; every survey rating question uses a five point scale plus a separate I haven\'t tested this yet / Not applicable option; and the accountant and attorney question sets each come in a short one page version and a comprehensive version. Static only: no server, no database, no payments, no email. Prototype 2.6 wires her December 28 3:29 PM review: the public welcome page and the free beta reservation now match the private beta, the scoring method is removed from every public page, the icebreaker bank is rebuilt with varied phrasing and four new areas plus a mutual favorite intro message, the favorites prompt and the new surveys are inside the embedded app, the accountant and attorney lists are revised, and the cost page carries the overlooked expense lines. Prototype 2.7 wires her December 28 4:33 PM reply: the separate beta reservation page is removed so the private invitation link is the only step and lifetime access activates on approval; the icebreaker bank is cleaned up with the merged video game question split, the duplicate worst roommate question removed from Reading, every prompt formatted as a complete question, and the four sports areas rewritten; and the mutual favorite message is confirmed as its own message with the icebreaker directly underneath as a separate Buffalo Besties message. Prototype 2.8 answers her December 28 7:09 PM email on the cost page: no coding bill and no AI subscription required for the club, how photos and files get their own nightly backup to a second location with 30 days of history and a restore test, and full ownership of every account plus a clean handoff if she ever switches developers or AI builders. Prototype 2.9 wires her December 28 7:25 PM reply: yes to the accounts and code repo in her name from day one and to the one page ownership and handover sheet, her own AI later is planned for on the cost page, and emails to her stay short. The photo backup choice and the tester questions are still open. Prototype 3.0 answers her December 28 7:34 PM question about bugs and maintenance: yes, her own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons she owns, safety nets are built in, and a developer can step in for bigger problems. The photo backup choice, the invitation link, and tester sign in stay open. Prototype 3.1 answers her December 28 7:49 PM list of seven question groups on a new Ownership and upkeep page: development costs and what is real versus simulated; what the services handle automatically and what she handles, with how often; a checklist for upkeep by her own AI plus the tasks that still need a human developer; backups and disaster recovery with costs from 100 to 10,000 members; ownership, switching and vendor lock-in; security and emergency steps; and conservative, moderate and high cost projections separated into mandatory and optional. Her $20 a month ChatGPT plan is noted. The photo backup, the invitation link, tester sign in, and the emergency guide and security review questions stay open.</p>'
   +   '</div>'
   +   '<div class="statrow">'
   +     '<div class="stat"><strong>9,492</strong><span>Facebook group members</span></div>'
@@ -706,6 +707,15 @@ function notesView(){
   +     '<div class="stat"><strong>41 prompts</strong><span>39 scored categories in The Perfect Bestie</span></div>'
   +   '</div>'
   +   '<div class="note-grid">'
+  +     '<section class="notecard">'
+  +         '<h2>From her December 28 7:49 PM email</h2><div class="src">Dec 28, 7:49 PM ET, message 1a2bf46556b5051c. Recorded in 3.1</div>'
+  +     '<ul>'
+  +         '<li>'+svg('info',17)+'<span>Her answer: her ChatGPT plan is $20 a month. Noted: the maintenance guide is written for that plan, by pasting the problem or uploading a file, with no coding credits needed</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Seven question groups: development costs and what is real versus simulated; what the services handle automatically and what she handles, with how often; a checklist for upkeep by her own AI plus the tasks that still need a human developer; backups and disaster recovery with costs from 100 to 10,000 members; ownership, switching and vendor lock-in; security and emergency steps; and conservative, moderate and high cost projections separated into mandatory and optional</span></li>'
+  +         '<li>'+svg('check',17)+'<span>Answered on the new Ownership and upkeep page (#/handover): no coding bill and no extra AI subscription needed to run the app; development and first testing on free plans; nightly encrypted database and photo copies to a separate account with a restore test and failure alerts; every account and the code are hers; the honest limits on AI upkeep and the short list of jobs that still need a developer; and the 2026 planning ranges for a developer and a security review</span></li>'
+  +         '<li>'+svg('info',17)+'<span>Short reply sent with this build: the 30,000 foot plan and three questions (security review before launch; the three plain emergencies the guide should open with; the photo backup pick)</span></li>'
+  +       '</ul>'
+  +       '</section>'
   +     '<section class="notecard">'
   +         '<h2>From her December 28 7:34 PM email</h2><div class="src">Dec 28, 7:34 PM ET, message 1a2bf388a1de6b43. Recorded in 3.0</div>'
   +     '<ul>'
@@ -979,11 +989,11 @@ function notesView(){
 
 function startView(){
   var stops = [
-    {n:'01', h:'Bugs and maintenance with your own ChatGPT: yes', tag:'New', t:'Bugs and upkeep do not depend on Dad. The handover sheet carries a plain maintenance guide for your own AI, day to day upkeep is buttons you own, and the build carries safety nets: backups with a restore test, spending caps, and a pause switch for one broken feature.', l:'See the bugs and maintenance answer', href:'#/accounts'},
-    {n:'02', h:'Ownership in your name from day one: yes', tag:'Your answer', t:'The club GitHub repo, hosting, database, email, payment account, and photo backup open in your name or the club name at the start of the real build.', l:'See the ownership answer', href:'#/accounts'},
-    {n:'03', h:'One page ownership and handover sheet: yes', tag:'Your answer', t:'Written before the build starts: every account, who owns it, how to log in, where the code and data live, the maintenance guide, and how to hand off to a developer or your own AI.', l:'See the ownership answer', href:'#/accounts'},
+    {n:'01', h:'Your seven questions answered', tag:'New', t:'Development costs, who handles upkeep and how often, upkeep by your own AI, backups, ownership and lock-in, security and emergencies, and the full budget, all on one page in your order.', l:'Open the Ownership and upkeep page', href:'#/handover'},
+    {n:'02', h:'Your ChatGPT plan: $20 a month, noted', tag:'Your answer', t:'The maintenance guide is written for your plan: paste the problem or upload a file, and it walks you through the common fixes. No coding credits, no extra subscription.', l:'See the upkeep answers', href:'#/handover'},
+    {n:'03', h:'What is real right now, stated plainly', tag:'New', t:'You have a static review prototype: the screens, wording, flows and costs are worked through. No live server, database, logins, payments or email exist yet. The real build is the next step.', l:'Read the status answer', href:'#/handover'},
     {n:'04', h:'Community app', tag:'Yours, unchanged', t:'The V17 community app is still embedded here with the cleaned icebreaker bank and the final mutual favorite message.', l:'Open the community app', href:'#/app'},
-    {n:'05', h:'Build notes', tag:'Updated', t:'The top card records your 7:34 PM question about bugs and maintenance, and the full history stays on the build notes page.', l:'Open build notes', href:'#/notes'}
+    {n:'05', h:'Build notes', tag:'Updated', t:'The top card records your 7:49 PM list of seven question groups, and the full history stays on the build notes page.', l:'Open build notes', href:'#/notes'}
   ];
   var list = stops.map(function(st){
     return '<div class="stop"><div class="n">' + st.n + '</div>'
@@ -991,11 +1001,12 @@ function startView(){
       + '<p>' + st.t + '</p><a href="' + st.href + '">' + st.l + ' ' + svg('arrow',14) + '</a></div></div>';
   }).join('');
   var answers = [
-    ['Answered', 'Bugs and maintenance with your own ChatGPT', 'Yes. Your own ChatGPT can handle most bugs and small fixes: the handover sheet includes a short maintenance guide in plain words, and day to day upkeep is buttons in the dashboards you own. Safety nets are built in: nightly backups with a restore test, spending caps, and a pause switch for one broken feature.'],
-    ['Noted', 'Upkeep cannot rest on Dad', 'From your question: Dad built the app, so the build has to stand on its own after handover. Standard documented code, a written maintenance guide, and a clean handoff to any developer cover it.'],
-    ['Answered', 'Accounts and the code repo in your name from day one', 'Yes. Every account opens in your name or the club\'s name with you as owner and admin, and any access I hold is an invite you can remove.'],
-    ['Answered', 'One page ownership and handover sheet before the build', 'Yes. It lists every account, who owns it, how to log in, where the code and data live, the maintenance guide, and how to hand off to a new developer.'],
-    ['Noted', 'Emails stay short', 'Your 7:25 PM reply was short and to the point, and every email from here on will match.']
+    ['Answered', 'Your ChatGPT plan', 'You are on the $20 a month plan. The maintenance guide is written for it: paste the problem or upload a file, and it walks you through the fix. No coding credits and no extra subscription.'],
+    ['Answered', 'Your seven question groups', 'Development costs, who handles upkeep and how often, upkeep by your own AI, backups and disaster recovery, ownership and vendor lock-in, security and emergencies, and the complete budget are answered on the Ownership and upkeep page, in your order.'],
+    ['Answered', 'Development costs and what is real', 'No coding bill and no AI subscription needed to run the app. What you have now is a static review prototype; no live backend, logins, payments or email exist yet. Development and first testing run on free plans.'],
+    ['Answered', 'Backups and disaster recovery', 'Profile, friendship application and event photos are all covered by a nightly copy to a separate account, plus an encrypted nightly database copy. Restore tested before testers join, failure alerts by email, 30 days kept. About $0 a month at 100 and 1,000 members.'],
+    ['Answered', 'Ownership and lock-in', 'Every account, the code, the domain and the data are yours. No license restriction and no rebuild if you switch builders. Two moves need a developer: member sign in accounts, and saved cards after real payments start.'],
+    ['Noted', 'Conservative, moderate and high budget', 'Mandatory at the start is the services only, about $20 to $50 a month. Optional extras, a developer, and a security review are listed separately with planning ranges.']
   ];
   var ansList = answers.map(function(c){
     return '<li>' + svg('check',18) + '<span><strong>' + c[0] + ' · ' + c[1] + '.</strong> ' + c[2] + '</span></li>';
@@ -1005,20 +1016,20 @@ function startView(){
   <div class="page wide">
     <a class="back" href="#/">${svg('back',16)}Back to the landing page</a>
     <h1>Start here</h1>
-    <p class="lede">Prototype 3.0, December 28. Your 7:34 PM question about bugs and maintenance is answered: yes, your own ChatGPT can handle most of it, with a plain maintenance guide in the handover, safety nets in the build, and a developer next step for big problems. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
+    <p class="lede">Prototype 3.1, December 28. Your 7:49 PM list of seven question groups is answered on the new Ownership and upkeep page: development costs and what is real versus simulated, who handles upkeep and how often, upkeep by your own AI, backups, ownership and lock-in, security and emergencies, and the conservative, moderate and high budget. Your $20 ChatGPT plan is noted. Five stops, about five minutes. The dark bar at the top jumps between them at any time.</p>
     <section id="stops" style="margin-top:30px">
       <h2 class="band-head" style="display:block">Five stops</h2>
       <div class="stoplist">${list}</div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 7:34 PM email</div><h2>What you asked, answered</h2></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">From your December 28 7:49 PM email</div><h2>What you asked, answered</h2></div>
       <ul class="checks" style="margin-top:14px">${ansList}</ul>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">What comes next</div><h2>The short version</h2><p>Full record is on the Build notes page. Three blocks, nothing overwhelming.</p></div>
       <div class="steps">
         <div class="step"><div class="num">01</div><h3>Before the build</h3><p>You buy buffalobesties716.com and open the payment account in the club name when ready. Your attorney review and your accountant review run on their own tracks. I set up hosting, the email sender, the database and sign in, and the code account, turn on caps and backups, and connect your domain as soon as it is yours.</p></div>
-        <div class="step"><div class="num">02</div><h3>The real app and the private beta</h3><p>Version 1 behind the Private beta in progress welcome page, on your permanent domain, free, invitation only. The invitation link is the only way in: apply, get approved, and lifetime access activates. Built with the review items that belong in the backend: the real scoring engine with no sample scores, backend permission checks, the full event lifecycle, real payments built and switched off until you say so, and nightly photo backups with a restore test. The handover sheet and plain maintenance guide are written before testers join.</p></div>
+        <div class="step"><div class="num">02</div><h3>The real app and the private beta</h3><p>Version 1 behind the Private beta in progress welcome page, on your permanent domain, free, invitation only. The invitation link is the only way in: apply, get approved, and lifetime access activates. Built with the backend the review prototype does not have: the real scoring engine with no sample scores, real logins, backend permission checks, the full event lifecycle, real payments built and switched off until you say so, nightly encrypted database and photo backups with a restore test, and the plain maintenance guide and handover sheet written before testers join.</p></div>
         <div class="step"><div class="num">03</div><h3>Your go or no-go</h3><p>Invited testers try the real app and the real scoring engine, answer the two surveys and send feedback through the Help Center. You decide on Perfect Bestie pricing, the tax settings with your accountant, and whether to open wider. Then Discover Buffalo and the Bestie owned listings.</p></div>
       </div>
     </section>
@@ -1027,15 +1038,15 @@ function startView(){
       <div class="steps">
         <div class="step"><div class="num">01</div><h3>Which photo backup do you prefer?</h3><p>An automated nightly copy to a second location at about $0 to $5 a month, or a simple monthly export you run yourself for now?</p></div>
         <div class="step"><div class="num">02</div><h3>One link or one per tester?</h3><p>One private shared link you can switch off, or a personal invitation link for each tester? And sign in by email and password, or a one time email link?</p></div>
-        <div class="step"><div class="num">03</div><h3>Your ChatGPT and the maintenance guide</h3><p>Is your ChatGPT on a paid plan that can connect to files or a code repo, or should the guide assume copy and paste? And should the guide open with three plain emergencies: site down, a lost photo, a member locked out?</p></div>
+        <div class="step"><div class="num">03</div><h3>Security review and the emergency guide</h3><p>Do you want a short independent security review before public launch (optional, paid, about $2,500 to $5,500), or the built in checks only for now? And should the maintenance guide open with three plain emergencies: site down, a lost photo, a member locked out?</p></div>
       </div>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
       <div class="band-head" style="max-width:none"><div class="kicker">Answered earlier</div><h2>From your December 27 and 28 replies</h2></div>
       <ol class="checks" style="margin-top:14px;list-style:none;padding:0">
-        <li>${svg('check',18)}Bugs and maintenance: your own ChatGPT can handle most fixes with a plain maintenance guide in the handover, day to day upkeep is buttons you own, and the build carries backups with a restore test, spending caps, and a pause switch</li>
-        <li>${svg('check',18)}Full ownership of every account, the code in your own repo, standard data exports, and a clean handoff to a new developer or AI builder</li>
-        <li>${svg('check',18)}No coding bill and no AI subscription needed to run the app. Services only, about $20 to $50 a month at the start</li>
+        <li>${svg('check',18)}Your ChatGPT plan: $20 a month, guide written for copy and paste or upload, no coding credits needed</li>
+        <li>${svg('check',18)}No coding bill, every account and the code in your own repo, standard data exports, and a clean handoff to a new developer or AI builder</li>
+        <li>${svg('check',18)}No AI subscription needed to run the app. Services only, about $20 to $50 a month at the start</li>
         <li>${svg('check',18)}Beta stays completely free with payments off until the LLC is through and your policies are reviewed</li>
         <li>${svg('check',18)}Domain purchase and payment account are yours. buffalobesties716.com connects the moment it is yours</li>
         <li>${svg('check',18)}Free icebreakers first, no AI service needed. The $25 database plan goes on right before real testers join</li>
@@ -1043,7 +1054,7 @@ function startView(){
       </ol>
     </section>
     <section class="band" style="padding-left:0;padding-right:0">
-      <div class="band-head" style="max-width:none"><div class="kicker">Accounts and costs</div><h2>You handle the domain and the payment account</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open. Planning total at the start: about $20 to $50 a month, and about $150 to $330 a month at 10,000 members.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the full cost and sign-up list ${svg('arrow',16)}</a></p></div>
+      <div class="band-head" style="max-width:none"><div class="kicker">Accounts and costs</div><h2>You handle the domain and the payment account</h2><p>All in the club name. Nothing to install. You own every login. Your club email is already open. Planning total at the start: about $20 to $50 a month, and about $150 to $330 a month at 10,000 members.</p><p style="margin-top:12px"><a class="btn secondary" href="#/accounts">See the full cost and sign-up list ${svg('arrow',16)}</a></p><p style="margin-top:12px"><a class="btn secondary" href="#/handover" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">See the Ownership and upkeep page ${svg('arrow',16)}</a></p></div>
     </section>
     <p class="fineprint">No sign-in needed anywhere. Every member, event, score and price is sample data. Prices are planning numbers, checked December 28, 2026.</p>
   </div>`;
@@ -1056,6 +1067,11 @@ function accountsView(){
     <h1>What it costs and what to sign up for</h1>
     <p class="lede">You told me you are handling the domain purchase and the payment account yourself, so nothing is waiting on you to open today. Your club email buffalobestieswny@gmail.com is already open. I set up hosting, the email sender, the database and sign-in, and the code account, and send you a quick invite to approve each. Everything lands in the club name and you own every login. Prices below are planning numbers checked on December 28, 2026, and I will always confirm the price before anything is opened.</p>
     <div class="note-grid" style="margin-top:24px">
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>Your December 28 7:49 PM list: all seven answers</h2><div class="src">Development costs, upkeep, your own AI, backups, ownership, security, and the full budget</div>
+        <p style="font-size:15px;color:#54424F;margin:0 0 12px">Your seven question groups are answered in your own order on one page: what is real versus simulated, who handles what and how often, the upkeep checklist for your own ChatGPT, backups and disaster recovery, ownership and lock-in, security and emergencies, and the conservative, moderate and high budget. Your $20 a month ChatGPT plan is recorded there too.</p>
+        <p style="margin:0"><a class="btn secondary" href="#/handover" style="white-space:normal;height:auto;min-height:44px;padding:10px 16px;line-height:1.3;text-align:left">Open the Ownership and upkeep page ${svg('arrow',16)}</a></p>
+      </section>
       <section class="notecard">
         <h2>Yours to handle</h2><div class="src">Per your Dec 28 replies: domain and payment account</div>
         <ul>
@@ -1131,7 +1147,7 @@ function accountsView(){
           <li>${svg('check',17)}<span><strong>Safety nets are part of the build:</strong> nightly photo backups with a restore test before testers join, daily database backups on the $25 plan, spending caps and alerts, and a pause switch for one broken feature without turning off the rest, with Known Issue notices so testers do not report the same bug twice.</span></li>
           <li>${svg('check',17)}<span><strong>Bigger problems have a next step:</strong> the same handover sheet lets any developer pick up the code with no lost data, and you choose that cost only if you ever want it.</span></li>
           <li>${svg('info',17)}<span><strong>Written for copy and paste, and for a connected AI.</strong> The guide names the exact file and the one change for each common problem, so your AI can help whether it reads the code repo directly or you paste the text in by hand.</span></li>
-          <li>${svg('info',17)}<span><strong>Open question to you:</strong> is your current ChatGPT on a plan that can connect to files or a code repo, and should the guide open with three plain emergencies (site down, a lost photo, a member locked out)?</span></li>
+          <li>${svg('check',17)}<span><strong>Your ChatGPT plan: answered, $20 a month.</strong> The maintenance guide is written for that plan: paste the problem or upload a file, and it walks you through the fix. No coding credits needed. <strong>Still open:</strong> should the guide open with three plain emergencies (site down, a lost photo, a member locked out)?</span></li>
         </ul>
       </section>
       <section class="notecard">
@@ -1214,6 +1230,131 @@ function accountsView(){
       </section>
     </div>
     <p class="fineprint">Your club email is open. You are handling the domain purchase, the payment account, the attorney, and business setup yourself. Prices are planning numbers from the providers on December 28, 2026, and I will always show the price before anything is opened.</p>
+  </div>`;
+}
+
+function handoverView(){
+  return `
+  <div class="page wide">
+    <a class="back" href="#/start">${svg('back',16)}Back to Start here</a>
+    <h1>Ownership, upkeep and costs</h1>
+    <p class="lede">Your December 28 7:49 PM email asked seven groups of questions about development cost, upkeep, backups, ownership, security, and the full budget. Each section below answers the questions in your order, in plain words. Every figure is a planning range checked on December 28, 2026, not a quote.</p>
+    <div class="note-grid" style="margin-top:24px">
+      <section class="notecard">
+        <h2>1. Development costs</h2><div class="src">From your December 28 7:49 PM email. Your ChatGPT plan recorded: $20 a month.</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>No coding bill to the club.</strong> The real app is built by the AI assistant on Dad's side, so there is no developer invoice. The only coding cost would be one you choose later if you hire your own developer.</span></li>
+          <li>${svg('check',17)}<span><strong>Your ChatGPT plan, $20 a month, is enough for the maintenance guide.</strong> You paste the problem and the guide's steps, or upload a file or screenshot, and it walks you through the fix. No coding credits and no extra subscription are needed. A direct connection from ChatGPT to the code repo is optional.</span></li>
+          <li>${svg('check',17)}<span><strong>No other AI subscription or development fee is required to run the app.</strong> The free icebreaker version costs $0. An AI writer is optional, about $0.10 to $1 per 1,000 questions.</span></li>
+          <li>${svg('info',17)}<span><strong>What is real and what is simulated right now:</strong> you have a static review prototype. The screens, wording, flows and costs are worked through. No live server, database, logins, payments or email exist yet. The real build is the next step, and it uses the same standard stack as the TalkToTV app (React, Vite, Express, Postgres, Supabase, Stripe, Postmark, Railway).</span></li>
+          <li>${svg('check',17)}<span><strong>Development and first testing can run on free plans: yes.</strong> Hosting, database and email have free tiers, payments run in test mode, and the $25 database plan goes on right before real testers join, as you decided.</span></li>
+          <li>${svg('check',17)}<span><strong>The finished app runs without any AI: yes.</strong> It is standard code on standard services. ChatGPT is a helper for fixes, not part of the running app.</span></li>
+        </ul>
+      </section>
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>2. Who handles what in upkeep, and how often</h2><div class="src">Automatic from the services, or yours. Plain words.</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Software and dependency updates.</strong> Automatic: each provider updates and patches its own servers and platform. Yours: updates for the app's add-on libraries arrive as alert emails; applying one is a small change, tested on a staging copy first. Attention: a short look once a month, or right away when an alert arrives.</span></li>
+          <li>${svg('check',17)}<span><strong>Security patches and vulnerabilities.</strong> Automatic: server, database and platform security patches are the providers' job. Yours: automated vulnerability alerts on the app code. A real security incident goes to a developer.</span></li>
+          <li>${svg('check',17)}<span><strong>Database performance and optimization.</strong> Automatic: the database provider runs the servers, storage and daily backups. Yours: slow queries or a new index are a developer job, only if the app gets slow.</span></li>
+          <li>${svg('check',17)}<span><strong>Server errors and outages.</strong> Automatic: the hosting provider keeps the servers running and posts outage notices. Yours: an email alert when the app logs an error; common errors have a listed fix in the guide.</span></li>
+          <li>${svg('check',17)}<span><strong>Failed payments and refunds.</strong> Automatic: the payment processor handles card charges, retries, receipts and disputes. Yours: you click Refund in your dashboard and reply to the member from the shared inbox. No code.</span></li>
+          <li>${svg('check',17)}<span><strong>Email and notification failures.</strong> Automatic: the email service tracks delivery, bounces and spam complaints. Yours: the bounce notice lands in your inbox and you click Resend. No code.</span></li>
+          <li>${svg('check',17)}<span><strong>Failed backups and data restoration.</strong> Automatic: daily database backups on the $25 plan and the nightly photo and database copy. Yours: an email alert if a run fails or misses a night; a test restore runs before testers join and after any storage change.</span></li>
+          <li>${svg('check',17)}<span><strong>Bug fixes and future features.</strong> Yours, with your ChatGPT and the guide for common bugs. New features are a project you choose, not routine upkeep.</span></li>
+          <li>${svg('check',17)}<span><strong>The Perfect Bestie scoring.</strong> Stays stable through beta, verified fixes only. Any change to the scoring rules is a developer job and needs your review.</span></li>
+          <li>${svg('check',17)}<span><strong>Scaling as membership grows.</strong> Automatic within a plan: providers scale servers and storage, and a plan upgrade is a click with the data in place. Large growth changes get a developer review.</span></li>
+        </ul>
+        <p style="margin-top:14px;font-size:15px;color:#54424F"><strong>How often in real life:</strong> most weeks, nothing. Once a month, a short look at the backup and update alerts. When something breaks, an email alert tells you first.</p>
+      </section>
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>3. Upkeep by your own AI later</h2><div class="src">All 11 items on your list are part of the real build. Yes.</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Clean, organized and documented source code:</strong> standard code, a README in each folder, and comments on the parts that matter.</span></li>
+          <li>${svg('check',17)}<span><strong>Private GitHub repository:</strong> in your name, with the full version history.</span></li>
+          <li>${svg('check',17)}<span><strong>Automated testing:</strong> a smoke test suite and scoring engine tests run on every change.</span></li>
+          <li>${svg('check',17)}<span><strong>Automated dependency and security vulnerability alerts:</strong> turned on at the repository.</span></li>
+          <li>${svg('check',17)}<span><strong>Error and outage monitoring:</strong> an uptime check and app error alerts by email.</span></li>
+          <li>${svg('check',17)}<span><strong>Backup failure notifications:</strong> an email alert if the nightly copy fails or misses a night.</span></li>
+          <li>${svg('check',17)}<span><strong>A separate development and testing environment:</strong> a staging copy, so changes are tried before they reach members.</span></li>
+          <li>${svg('check',17)}<span><strong>Safe deployment procedures:</strong> staging first, tested, then live, written down step by step.</span></li>
+          <li>${svg('check',17)}<span><strong>The ability to reverse a bad update:</strong> one step back to the last good version, with the exact steps in the guide.</span></li>
+          <li>${svg('check',17)}<span><strong>Detailed troubleshooting instructions:</strong> the plain maintenance guide lists the common problems and the exact fix for each.</span></li>
+          <li>${svg('check',17)}<span><strong>Documentation of all integrations and dependencies:</strong> every service, what it does, where its key lives, and close alternatives.</span></li>
+        </ul>
+        <p style="margin-top:14px;font-size:15px;color:#54424F"><strong>Your $20 ChatGPT plan fits this:</strong> paste the problem or upload the file. A direct link from ChatGPT to the code repo is optional; the guide works without one.</p>
+        <p style="margin-top:10px;font-size:15px;color:#54424F"><strong>What still needs a qualified human developer:</strong></p>
+        <ul>
+          <li>${svg('info',17)}<span>Changes to The Perfect Bestie scoring rules or question weights</span></li>
+          <li>${svg('info',17)}<span>Database structure changes on live member data</span></li>
+          <li>${svg('info',17)}<span>A suspected security breach or hacked staff account</span></li>
+          <li>${svg('info',17)}<span>New payment rules or changes to subscriptions and refunds</span></li>
+          <li>${svg('info',17)}<span>Big new features</span></li>
+          <li>${svg('info',17)}<span>Recovering a provider account that is locked or lost, and any outage whose cause the guide does not cover</span></li>
+        </ul>
+      </section>
+      <section class="notecard">
+        <h2>4. Backups and disaster recovery</h2><div class="src">Continues the photo backup answer from earlier. Built before the first tester joins.</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>All three photo kinds are covered:</strong> profile pictures, friendship application photos and event photos use the same file storage and the same nightly copy.</span></li>
+          <li>${svg('check',17)}<span><strong>Automated nightly copy to separate storage: yes.</strong> A separate account from the database, so a database problem and a photo problem never affect each other.</span></li>
+          <li>${svg('check',17)}<span><strong>Independent encrypted database backup: yes.</strong> The nightly job also takes a database copy, encrypted before it leaves the server, and stores it with the photo backup.</span></li>
+          <li>${svg('check',17)}<span><strong>How long backups are kept:</strong> 30 days of deleted and replaced photos and files. The $25 database plan keeps daily database backups 7 days, and the encrypted nightly copy is kept 30 days.</span></li>
+          <li>${svg('check',17)}<span><strong>Account deletion and privacy:</strong> deleting an account removes the member's photos and profile from the live app right away, and backup copies age out within the 30 day window. The privacy policy will say exactly that.</span></li>
+          <li>${svg('check',17)}<span><strong>Failure alert: yes.</strong> An email to your club address if the copy fails or misses a night.</span></li>
+          <li>${svg('check',17)}<span><strong>Restore tests:</strong> before the first tester joins, after any storage change, and on a set schedule listed in the handover. Each test proves the database and the photos actually come back, not just that the copy ran.</span></li>
+          <li>${svg('check',17)}<span><strong>If a whole database or hosting account becomes inaccessible:</strong> the backup copy sits on a separate account, so it survives. The handover has the restore steps onto a fresh account. In the worst case a developer helps with the restore, and member data and photos come back. The domain and the code live on separate accounts too.</span></li>
+          <li>${svg('info',17)}<span><strong>Backup cost by size</strong> (planning ranges for compressed photos of about 300 KB, about four per member): 100 members, $0; 1,000 members, $0; 5,000 members, $0 to $1; 10,000 members, about $0 to $5. The backup services include 10 GB free, then about $0.007 per GB. Real cost depends on how many photos members upload.</span></li>
+        </ul>
+      </section>
+      <section class="notecard">
+        <h2>5. Ownership, switching and vendor lock-in</h2><div class="src">You own every piece, and nothing blocks a move.</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Yours, in your name or the club's, with you as owner and admin:</strong> domain registration; private GitHub repository and full source history; hosting; database and sign in; email service; payment processing; external backup storage; the compatibility algorithm; and every other service. Developer access is an invite you can remove.</span></li>
+          <li>${svg('check',17)}<span><strong>Switching developers or AI assistants: no rebuild.</strong> The next person reads the code and the account notes, takes the access you give, and carries on.</span></li>
+          <li>${svg('check',17)}<span><strong>Switching a service provider: a documented migration.</strong> Data exports in standard formats: database dump, spreadsheet, original photos. The handover lists the steps for each service.</span></li>
+          <li>${svg('check',17)}<span><strong>No license restrictions.</strong> The code uses standard open source libraries and no locked builder. The code is yours to keep.</span></li>
+          <li>${svg('info',17)}<span><strong>Possible dependencies, and how hard each is to move:</strong> data (standard Postgres, easy), photos (plain image files, easy), hosting (standard app, easy), email sending (swap provider, change keys, easy), domain (yours, transfer code available, easy).</span></li>
+          <li>${svg('info',17)}<span><strong>Two real migration steps if you ever switch:</strong> member sign in accounts need a developer to carry logins over, and saved card numbers cannot leave the payment processor (true of every processor). Members would re-enter a card. That only matters once real payments start.</span></li>
+        </ul>
+      </section>
+      <section class="notecard">
+        <h2>6. Security and emergencies</h2><div class="src">What protects members, what alerts you, and what to do when something breaks.</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Protecting member information, private messages and questionnaire answers:</strong> encrypted connections everywhere (the padlock in the browser); passwords never stored, only a scrambled check; each member sees only her own data and what is shared; questionnaire answers stay private and never show on profiles or matches; staff access is limited, with founder only areas for sensitive items; secrets stay out of the code; backups are encrypted.</span></li>
+          <li>${svg('check',17)}<span><strong>Detecting problems:</strong> automated alerts for code vulnerabilities, app errors, uptime, missed backups, and unusual sign in attempts. A founder only audit log records staff actions.</span></li>
+          <li>${svg('check',17)}<span><strong>Automated alerts reach you: yes</strong>, by email to your club address. First alert, not a 24/7 human watch; the alert tells you before a member does.</span></li>
+          <li>${svg('check',17)}<span><strong>Pause one feature or the whole platform: yes.</strong> The pause switch turns off one broken feature and shows a Known Issue notice, without turning off the rest. The whole site can go into maintenance mode from the hosting dashboard, two clicks listed in the handover.</span></li>
+          <li>${svg('info',17)}<span><strong>App down, and Dad and his AI are not around:</strong> 1) open the hosting and database status pages from the handover links; if they report an outage, the provider is on it. 2) Check the monitoring email. 3) Follow the site down steps in the guide: restart the service, or step back to the last good version with one click. 4) If it is still down, open a support ticket with the hosting provider; platform outages are theirs. 5) If it is still down, call the developer named in the handover sheet. None of these steps needs Dad or his AI.</span></li>
+          <li>${svg('info',17)}<span><strong>Independent security review before beta or public launch:</strong> for the free private beta, the built in protections, automated scans and the pre launch checklist are reasonable. Before public launch and before real payments, a short independent review is worth doing. It is optional and paid by the club. Planning range from 2026 rate guides: about $2,500 to $5,500 for a human led review of a small web app; full penetration tests run higher. Ask for a quote first.</span></li>
+        </ul>
+      </section>
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>7. Complete cost picture: conservative, moderate, high</h2><div class="src">Planning ranges from published prices checked December 28, 2026. Not quotes. Mandatory and optional are separated.</div>
+        <ul>
+          <li>${svg('info',17)}<span><strong>Mandatory every month at the start:</strong> hosting $5; database free until real testers join, then $25 on Pro; email sender $0 to $15 (free to 100 emails a month, then $15 for 10,000); photo and database backup copy $0 to $5; domain about $1 to $2 a month set aside ($10 to $25 a year).</span></li>
+          <li>${svg('check',17)}<span><strong>Conservative (lean): about $20 to $22 a month.</strong> Free database plan, free photo backup, email at $15, hosting $5, domain set aside. The free database skips daily backups.</span></li>
+          <li>${svg('check',17)}<span><strong>Moderate (as planned before real testers): about $45 to $50 a month.</strong> Adds the $25 database plan with daily backups and no idle pause.</span></li>
+          <li>${svg('check',17)}<span><strong>High (with optional extras): about $55 to $65 a month.</strong> Adds the optional AI writer at the start ($0 to $1) and a little headroom on hosting and email.</span></li>
+          <li>${svg('info',17)}<span><strong>Optional, your choice:</strong> the AI icebreaker writer ($0.10 to $1 per 1,000 questions); your own ChatGPT at $20 a month (you already have it); a paid developer for big jobs (planning range from 2026 US rate guides: about $65 to $175 an hour, median about $105; ask for a quote); an independent security review before public launch (about $2,500 to $5,500; ask for a quote); extra monitoring (the free tier covers a small app).</span></li>
+          <li>${svg('info',17)}<span><strong>Yours, separate from software:</strong> attorney, LLC formation, New York publication, and event insurance.</span></li>
+          <li>${svg('info',17)}<span><strong>Only when money moves:</strong> card fee 2.9% plus 30 cents per payment, plus about 0.7% for recurring billing and 0.5% for automatic sales tax, if a paid plan launches.</span></li>
+          <li>${svg('info',17)}<span><strong>By club size, all mandatory services:</strong> 100 members about $20 to $50 a month; 1,000 about $50 to $80; 5,000 about $85 to $175; 10,000 about $150 to $330.</span></li>
+          <li>${svg('info',17)}<span><strong>Private beta vs public launch:</strong> the free private beta is the conservative to moderate line, plus the yearly domain. Public launch adds card fees only on paid events or paid plans, and the email and storage growth as membership grows.</span></li>
+          <li>${svg('info',17)}<span><strong>Emergency technical support:</strong> optional and pay as needed. The handover names a developer to call, and the hourly rate is a quote you agree to first.</span></li>
+          <li>${svg('check',17)}<span><strong>What AI can realistically handle, and what still needs a person:</strong> AI can write code, follow the guide, fix common bugs, apply a library update, and walk through a restore. A person is still needed for a live security incident, a scoring rule change, live database changes, and any fault whose cause is not clear from the guide.</span></li>
+        </ul>
+      </section>
+      <section class="notecard" style="grid-column:1/-1">
+        <h2>If you remember three things</h2><div class="src">The one screen summary</div>
+        <ul>
+          <li>${svg('check',17)}<span><strong>Your bill at the start is the services only, about $20 to $50 a month.</strong> Everything else is optional, yours, or only applies when money moves.</span></li>
+          <li>${svg('check',17)}<span><strong>Every account, the code, the data and the backups are yours,</strong> and the running app needs no AI.</span></li>
+          <li>${svg('check',17)}<span><strong>Routine upkeep is alerts plus buttons.</strong> Your ChatGPT can walk you through the common fixes, and the guide names the few jobs that still need a person.</span></li>
+        </ul>
+      </section>
+    </div>
+    <p class="fineprint">Planning ranges, checked December 28, 2026, not quotes. The real build, the maintenance guide, the handover sheet, the backups and the restore tests are planned deliverables; this review prototype records the answers and the plan.</p>
   </div>`;
 }
 
@@ -1612,7 +1753,7 @@ function accountantView(){
   </div>`;
 }
 
-var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, surveys:surveysView, icebreakers:icebreakersView, accountant:accountantView, discover:discoverPreviewView, attorney:attorneyView};
+var VIEWS = {start:startView, home:homeView, apply:applyView, login:loginView, checkout:checkoutView, app:appView, inbox:inboxView, notes:notesView, accounts:accountsView, handover:handoverView, surveys:surveysView, icebreakers:icebreakersView, accountant:accountantView, discover:discoverPreviewView, attorney:attorneyView};
 
 /* ---------- sierra bundle ---------- */
 var sierraBlob = null;
